@@ -1,0 +1,5 @@
+model,eval_text,n,n_flips,flips_pred_REAL_to_FAKE,flips_pred_FAKE_to_REAL,flips_became_wrong,flips_became_right
+FINAL_LR (train V0),Q,4846,282,0,282,205,77
+FINAL_LR (train V0),M,4846,107,43,64,89,18
+FINAL_LR (train V0),MQ,4846,414,11,403,334,80
+FINAL_LR (train V0),V4,4846,386,23,363,312,74

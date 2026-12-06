@@ -1,0 +1,36 @@
+test,mode,value,pass,note
+CLI == Predictor API (20 dev samples): label identical,detector,1.0,True,
+CLI == Predictor API: max |p diff|,detector,0.0,True,
+Predictor == direct model call: label identical,detector,1.0,True,
+Predictor == direct model call: max |p diff|,detector,0.00010514475271017343,True,direct = fp32 per-sample; API = batched (fp16 autocast on GPU)
+same input twice: CLI output files byte-identical,detector,True,True,
+CLI == Predictor API (20 dev samples): label identical,std,1.0,True,
+CLI == Predictor API: max |p diff|,std,2.2159576396063585e-08,True,
+Predictor == direct model call: label identical,std,1.0,True,
+Predictor == direct model call: max |p diff|,std,1.0917638235796723e-05,True,direct = fp32 per-sample; API = batched (fp16 autocast on GPU)
+same input twice: CLI output files byte-identical,std,True,True,
+CLI == Predictor API (20 dev samples): label identical,robust,1.0,True,
+CLI == Predictor API: max |p diff|,robust,2.7057647677963814e-08,True,
+Predictor == direct model call: label identical,robust,1.0,True,
+Predictor == direct model call: max |p diff|,robust,3.2997568351119527e-06,True,direct = fp32 per-sample; API = batched (fp16 autocast on GPU)
+same input twice: CLI output files byte-identical,robust,True,True,
+CLI == Predictor API (20 dev samples): label identical,lr,1.0,True,
+CLI == Predictor API: max |p diff|,lr,0.0,True,
+Predictor == direct model call: label identical,lr,1.0,True,
+Predictor == direct model call: max |p diff|,lr,4.732154643694031e-07,True,direct = fp32 per-sample; API = batched (fp16 autocast on GPU)
+same input twice: CLI output files byte-identical,lr,True,True,
+CPU vs GPU label agreement (100 dev samples),detector,1.0,True,max |p diff| = 5.57e-04
+"single-sample latency on cpu (ms, median of 5)",detector,66.8,,body length 4526 chars
+"single-sample latency on cuda (ms, median of 5)",detector,13.1,,body length 4526 chars
+CPU vs GPU label agreement (100 dev samples),std,1.0,True,max |p diff| = 1.10e-05
+"single-sample latency on cpu (ms, median of 5)",std,67.1,,body length 4526 chars
+"single-sample latency on cuda (ms, median of 5)",std,13.3,,body length 4526 chars
+CPU vs GPU label agreement (100 dev samples),robust,1.0,True,max |p diff| = 1.99e-03
+"single-sample latency on cpu (ms, median of 5)",robust,68.9,,body length 4526 chars
+"single-sample latency on cuda (ms, median of 5)",robust,10.7,,body length 4526 chars
+CPU vs GPU label agreement (100 dev samples),lr,1.0,True,max |p diff| = 0.00e+00
+"single-sample latency on cpu (ms, median of 5)",lr,3.5,,body length 4526 chars
+"single-sample latency on cuda (ms, median of 5)",lr,4.0,,body length 4526 chars
+"detector quote invariance: 20 dev samples with curly quotes, labels identical after straightening quotes",detector,1.0,True,
+"std on the same 20 samples (reference, no threshold): label agreement",std,1.0,,
+detector UNCERTAIN rule (delta = 0.465),detector,True,True,

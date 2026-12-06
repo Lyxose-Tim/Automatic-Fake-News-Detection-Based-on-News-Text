@@ -1,0 +1,5 @@
+example,true_label,detector_label,detector_p_fake,std_p_fake
+REAL example (dev set),REAL,REAL,0.013855,0.000897
+FAKE example (dev set),FAKE,FAKE,0.988211,0.999114
+Quote-style demo A: original (curly quotes),FAKE,FAKE,0.992913,0.999479
+"Quote-style demo B: same text, straight quotes",FAKE,FAKE,0.992913,0.004521

@@ -1,0 +1,4 @@
+model_new,original_best,acc_original_mean,acc_new_mean,acc_new_std,d_mean,d_std,d_se,d_se_corr,wins,wins_corr,convergence_warnings,note
+LR|C=1000,LR|C=100,0.93585,0.93647,0.0117,0.00062,0.00214,0.00096,0.00144,False,False,0,原最优值不受网格限制
+LinearSVC|C=100 (max_iter=10000),LinearSVC|C=10,0.93833,0.93771,0.01355,-0.00062,0.00139,0.00062,0.00093,False,False,0,原最优值不受网格限制
+PassiveAggressive|C=0.001,PassiveAggressive|C=0.01,0.93997,0.91685,0.0117,-0.02312,0.00982,0.00439,0.00659,False,False,0,原最优值不受网格限制

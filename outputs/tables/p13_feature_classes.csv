@@ -1,0 +1,161 @@
+set,rank,feature,coef,direction,df_V0,df_M,df_Q,df_S,is_content,is_quote,is_space,classes
+top100_abs,1,"' , '",8.3491,FAKE,936,947,936,2,False,False,True,space
+top100_abs,2,' . ',7.3497,FAKE,1115,1105,1115,112,False,False,True,space
+top100_abs,3,"""'s """,-6.1233,REAL,1964,1943,4392,1964,False,True,False,quote
+top100_abs,4,' 0 ',5.774,FAKE,239,198,239,239,False,False,False,other
+top100_abs,5,"'."" '",-5.1761,REAL,1388,1388,3309,1384,False,True,False,quote
+top100_abs,6,"',"" '",-4.7438,REAL,1293,1301,2978,1293,False,True,False,quote
+top100_abs,7,'016 ',4.4621,FAKE,1584,9,1584,1580,True,False,False,content
+top100_abs,8,'2016 ',4.4137,FAKE,1584,7,1584,1580,True,False,False,content
+top100_abs,9,'16 ',4.4053,FAKE,1748,255,1748,1742,True,False,False,content
+top100_abs,10,'016',4.2694,FAKE,1833,12,1833,1833,True,False,False,content
+top100_abs,11,'-- ',-4.2525,REAL,699,686,699,699,False,False,False,other
+top100_abs,12,'2016',4.2243,FAKE,1833,10,1833,1833,True,False,False,content
+top100_abs,13,' -- ',-4.2073,REAL,689,677,689,689,False,False,False,other
+top100_abs,14,' --',-4.1659,REAL,693,681,693,693,False,False,False,other
+top100_abs,15,' oct',3.8754,FAKE,997,232,997,997,True,False,False,content
+top100_abs,16,' — ',-3.8188,REAL,1528,1511,1528,1528,False,False,False,other
+top100_abs,17,' - ',3.8177,FAKE,387,409,387,387,False,False,False,other
+top100_abs,18,' “ ',3.7481,FAKE,282,309,0,281,False,True,False,quote
+top100_abs,19,' : ',3.6875,FAKE,268,261,268,0,False,False,True,space
+top100_abs,20,' 2016',3.5748,FAKE,1743,2,1743,1743,True,False,False,content
+top100_abs,21,'’s ',3.3591,FAKE,3136,3134,0,3136,False,True,False,quote
+top100_abs,22,'oct',3.304,FAKE,1227,501,1227,1227,True,False,False,content
+top100_abs,23,'ber ',3.2408,FAKE,2490,1518,2490,2487,False,False,False,other
+top100_abs,24,' nov',3.203,FAKE,1003,220,1003,1003,True,False,False,content
+top100_abs,25,' oc',3.0818,FAKE,1561,955,1561,1561,False,False,False,other
+top100_abs,26,'nov',2.9299,FAKE,1111,363,1111,1111,True,False,False,content
+top100_abs,27,'obe',2.8226,FAKE,1383,676,1383,1383,True,False,False,content
+top100_abs,28,' octo',2.7655,FAKE,838,11,838,838,True,False,False,content
+top100_abs,29,'ober ',2.7534,FAKE,771,21,771,771,True,False,False,content
+top100_abs,30,'ctobe',2.6834,FAKE,842,3,842,842,True,False,False,content
+top100_abs,31,'octob',2.6834,FAKE,842,3,842,842,True,False,False,content
+top100_abs,32,'tober',2.6834,FAKE,842,3,842,842,True,False,False,content
+top100_abs,33,'ctob',2.6834,FAKE,842,3,842,842,True,False,False,content
+top100_abs,34,'tobe',2.6702,FAKE,845,6,845,845,True,False,False,content
+top100_abs,35,"' ""t'",-2.6601,REAL,1053,1053,2593,1053,False,True,False,quote
+top100_abs,36,'m. ',-2.5479,REAL,2183,2164,2183,2211,False,False,False,other
+top100_abs,37,'icl',2.5316,FAKE,1013,993,1013,1013,False,False,False,other
+top100_abs,38,'ticl',2.5012,FAKE,640,622,640,640,False,False,False,other
+top100_abs,39,'ticle',2.5012,FAKE,640,622,640,640,False,False,False,other
+top100_abs,40,'rticl',2.5007,FAKE,638,620,638,638,False,False,False,other
+top100_abs,41,'icle',2.4866,FAKE,811,792,811,811,False,False,False,other
+top100_abs,42,"""t's """,-2.462,REAL,1192,1187,3093,1192,False,True,False,quote
+top100_abs,43,'octo',2.4525,FAKE,1000,201,1000,1000,True,False,False,content
+top100_abs,44,'said.',-2.4524,REAL,1555,1574,1555,1561,False,False,False,other
+top100_abs,45,"""t's""",-2.4516,REAL,1196,1191,3097,1196,False,True,False,quote
+top100_abs,46,'id. ',-2.4476,REAL,1717,1737,1717,1727,False,False,False,other
+top100_abs,47,'tob',2.4462,FAKE,880,50,880,880,True,False,False,content
+top100_abs,48,' us ',2.4379,FAKE,1664,1654,1664,1660,False,False,False,other
+top100_abs,49,'aid. ',-2.4354,REAL,1574,1593,1574,1581,False,False,False,other
+top100_abs,50,'nove',2.4193,FAKE,908,71,908,908,True,False,False,content
+top100_abs,51,"' ""i'",-2.415,REAL,1028,1027,2417,1028,False,True,False,quote
+top100_abs,52,' shar',2.4108,FAKE,1356,1316,1356,1356,False,False,False,other
+top100_abs,53,' nove',2.3816,FAKE,882,48,882,882,True,False,False,content
+top100_abs,54,'vembe',2.3752,FAKE,850,3,850,850,True,False,False,content
+top100_abs,55,'vemb',2.3752,FAKE,850,3,850,850,True,False,False,content
+top100_abs,56,'ovemb',2.3752,FAKE,850,3,850,850,True,False,False,content
+top100_abs,57,'novem',2.3752,FAKE,850,3,850,850,True,False,False,content
+top100_abs,58,'lecti',2.3427,FAKE,2021,2018,2021,2021,False,False,False,other
+top100_abs,59,'hare',2.3415,FAKE,1074,1033,1074,1074,False,False,False,other
+top100_abs,60,'share',2.3217,FAKE,1067,1026,1067,1067,False,False,False,other
+top100_abs,61,'shar',2.2826,FAKE,1434,1394,1434,1434,False,False,False,other
+top100_abs,62,"""y's """,-2.2815,REAL,751,651,1946,751,False,True,False,quote
+top100_abs,63,"""y's""",-2.2759,REAL,754,654,1955,754,False,True,False,quote
+top100_abs,64,'elect',2.2721,FAKE,2239,2237,2239,2239,False,False,False,other
+top100_abs,65,'print',2.2704,FAKE,363,321,363,363,False,False,False,other
+top100_abs,66,'elec',2.2472,FAKE,2255,2253,2255,2255,False,False,False,other
+top100_abs,67,'aid.',-2.237,REAL,1588,1610,1588,1599,False,False,False,other
+top100_abs,68,' elec',2.2295,FAKE,2057,2055,2057,2057,False,False,False,other
+top100_abs,69,'tise',2.228,FAKE,214,159,214,214,False,False,False,other
+top100_abs,70,' sha',2.193,FAKE,1901,1866,1901,1901,False,False,False,other
+top100_abs,71,'ober',2.1915,FAKE,1113,329,1113,1113,True,False,False,content
+top100_abs,72,'id.',-2.1781,REAL,1745,1768,1745,1757,False,False,False,other
+top100_abs,73,' – ',2.1763,FAKE,1105,1105,1105,1105,False,False,False,other
+top100_abs,74,' us',2.1642,FAKE,3162,3158,3162,3162,False,False,False,other
+top100_abs,75,'rint ',2.1499,FAKE,218,178,218,218,False,False,False,other
+top100_abs,76,'rtise',2.142,FAKE,180,124,180,180,False,False,False,other
+top100_abs,77,' by',2.1387,FAKE,4064,4017,4064,4064,False,False,False,other
+top100_abs,78,"' ""th'",-2.1174,REAL,942,942,2308,942,False,True,False,quote
+top100_abs,79,' art',2.1027,FAKE,894,878,894,894,False,False,False,other
+top100_abs,80,'sha',2.0939,FAKE,2170,2136,2170,2170,False,False,False,other
+top100_abs,81,'rint',2.0853,FAKE,391,349,391,391,False,False,False,other
+top100_abs,82,' sour',2.0622,FAKE,790,763,790,772,False,False,False,other
+top100_abs,83,' by ',2.0474,FAKE,4050,3994,4050,4049,False,False,False,other
+top100_abs,84,'mber ',2.0324,FAKE,2039,1421,2039,2035,False,False,False,other
+top100_abs,85,'cle ',2.0323,FAKE,804,788,804,800,False,False,False,other
+top100_abs,86,"""n't""",-2.0195,REAL,1205,1205,3095,1205,False,True,False,quote
+top100_abs,87,"' ""a'",-2.0152,REAL,674,673,1759,674,False,True,False,quote
+top100_abs,88,'fox',-2.0105,REAL,589,228,589,589,True,False,False,content
+top100_abs,89,"""n't """,-2.0074,REAL,1200,1200,3074,1200,False,True,False,quote
+top100_abs,90,'ource',2.0045,FAKE,1023,998,1023,1023,False,False,False,other
+top100_abs,91,'urce',2.0015,FAKE,1027,1002,1027,1027,False,False,False,other
+top100_abs,92,'sourc',1.9933,FAKE,1031,1006,1031,1031,False,False,False,other
+top100_abs,93,'ourc',1.9921,FAKE,1032,1007,1032,1032,False,False,False,other
+top100_abs,94,' i ',1.984,FAKE,2305,2305,2305,2305,False,False,False,other
+top100_abs,95,'by ',1.9812,FAKE,4082,4029,4082,4080,False,False,False,other
+top100_abs,96,"""'t """,-1.9667,REAL,1203,1203,3079,1203,False,True,False,quote
+top100_abs,97,"""e's """,-1.9589,REAL,983,993,2521,983,False,True,False,quote
+top100_abs,98,' ( ',1.9548,FAKE,175,186,175,0,False,False,True,space
+top100_abs,99,"""e's""",-1.9543,REAL,984,995,2525,984,False,True,False,quote
+top100_abs,100,'.) ',-1.9509,REAL,576,580,576,582,False,False,False,other
+top30_FAKE,1,"' , '",8.3491,FAKE,936,947,936,2,False,False,True,space
+top30_FAKE,2,' . ',7.3497,FAKE,1115,1105,1115,112,False,False,True,space
+top30_FAKE,3,' 0 ',5.774,FAKE,239,198,239,239,False,False,False,other
+top30_FAKE,4,'016 ',4.4621,FAKE,1584,9,1584,1580,True,False,False,content
+top30_FAKE,5,'2016 ',4.4137,FAKE,1584,7,1584,1580,True,False,False,content
+top30_FAKE,6,'16 ',4.4053,FAKE,1748,255,1748,1742,True,False,False,content
+top30_FAKE,7,'016',4.2694,FAKE,1833,12,1833,1833,True,False,False,content
+top30_FAKE,8,'2016',4.2243,FAKE,1833,10,1833,1833,True,False,False,content
+top30_FAKE,9,' oct',3.8754,FAKE,997,232,997,997,True,False,False,content
+top30_FAKE,10,' - ',3.8177,FAKE,387,409,387,387,False,False,False,other
+top30_FAKE,11,' “ ',3.7481,FAKE,282,309,0,281,False,True,False,quote
+top30_FAKE,12,' : ',3.6875,FAKE,268,261,268,0,False,False,True,space
+top30_FAKE,13,' 2016',3.5748,FAKE,1743,2,1743,1743,True,False,False,content
+top30_FAKE,14,'’s ',3.3591,FAKE,3136,3134,0,3136,False,True,False,quote
+top30_FAKE,15,'oct',3.304,FAKE,1227,501,1227,1227,True,False,False,content
+top30_FAKE,16,'ber ',3.2408,FAKE,2490,1518,2490,2487,False,False,False,other
+top30_FAKE,17,' nov',3.203,FAKE,1003,220,1003,1003,True,False,False,content
+top30_FAKE,18,' oc',3.0818,FAKE,1561,955,1561,1561,False,False,False,other
+top30_FAKE,19,'nov',2.9299,FAKE,1111,363,1111,1111,True,False,False,content
+top30_FAKE,20,'obe',2.8226,FAKE,1383,676,1383,1383,True,False,False,content
+top30_FAKE,21,' octo',2.7655,FAKE,838,11,838,838,True,False,False,content
+top30_FAKE,22,'ober ',2.7534,FAKE,771,21,771,771,True,False,False,content
+top30_FAKE,23,'ctob',2.6834,FAKE,842,3,842,842,True,False,False,content
+top30_FAKE,24,'tober',2.6834,FAKE,842,3,842,842,True,False,False,content
+top30_FAKE,25,'ctobe',2.6834,FAKE,842,3,842,842,True,False,False,content
+top30_FAKE,26,'octob',2.6834,FAKE,842,3,842,842,True,False,False,content
+top30_FAKE,27,'tobe',2.6702,FAKE,845,6,845,845,True,False,False,content
+top30_FAKE,28,'icl',2.5316,FAKE,1013,993,1013,1013,False,False,False,other
+top30_FAKE,29,'ticl',2.5012,FAKE,640,622,640,640,False,False,False,other
+top30_FAKE,30,'ticle',2.5012,FAKE,640,622,640,640,False,False,False,other
+top30_REAL,1,"""'s """,-6.1233,REAL,1964,1943,4392,1964,False,True,False,quote
+top30_REAL,2,"'."" '",-5.1761,REAL,1388,1388,3309,1384,False,True,False,quote
+top30_REAL,3,"',"" '",-4.7438,REAL,1293,1301,2978,1293,False,True,False,quote
+top30_REAL,4,'-- ',-4.2525,REAL,699,686,699,699,False,False,False,other
+top30_REAL,5,' -- ',-4.2073,REAL,689,677,689,689,False,False,False,other
+top30_REAL,6,' --',-4.1659,REAL,693,681,693,693,False,False,False,other
+top30_REAL,7,' — ',-3.8188,REAL,1528,1511,1528,1528,False,False,False,other
+top30_REAL,8,"' ""t'",-2.6601,REAL,1053,1053,2593,1053,False,True,False,quote
+top30_REAL,9,'m. ',-2.5479,REAL,2183,2164,2183,2211,False,False,False,other
+top30_REAL,10,"""t's """,-2.462,REAL,1192,1187,3093,1192,False,True,False,quote
+top30_REAL,11,'said.',-2.4524,REAL,1555,1574,1555,1561,False,False,False,other
+top30_REAL,12,"""t's""",-2.4516,REAL,1196,1191,3097,1196,False,True,False,quote
+top30_REAL,13,'id. ',-2.4476,REAL,1717,1737,1717,1727,False,False,False,other
+top30_REAL,14,'aid. ',-2.4354,REAL,1574,1593,1574,1581,False,False,False,other
+top30_REAL,15,"' ""i'",-2.415,REAL,1028,1027,2417,1028,False,True,False,quote
+top30_REAL,16,"""y's """,-2.2815,REAL,751,651,1946,751,False,True,False,quote
+top30_REAL,17,"""y's""",-2.2759,REAL,754,654,1955,754,False,True,False,quote
+top30_REAL,18,'aid.',-2.237,REAL,1588,1610,1588,1599,False,False,False,other
+top30_REAL,19,'id.',-2.1781,REAL,1745,1768,1745,1757,False,False,False,other
+top30_REAL,20,"' ""th'",-2.1174,REAL,942,942,2308,942,False,True,False,quote
+top30_REAL,21,"""n't""",-2.0195,REAL,1205,1205,3095,1205,False,True,False,quote
+top30_REAL,22,"' ""a'",-2.0152,REAL,674,673,1759,674,False,True,False,quote
+top30_REAL,23,'fox',-2.0105,REAL,589,228,589,589,True,False,False,content
+top30_REAL,24,"""n't """,-2.0074,REAL,1200,1200,3074,1200,False,True,False,quote
+top30_REAL,25,"""'t """,-1.9667,REAL,1203,1203,3079,1203,False,True,False,quote
+top30_REAL,26,"""e's """,-1.9589,REAL,983,993,2521,983,False,True,False,quote
+top30_REAL,27,"""e's""",-1.9543,REAL,984,995,2525,984,False,True,False,quote
+top30_REAL,28,'.) ',-1.9509,REAL,576,580,576,582,False,False,False,other
+top30_REAL,29,'march',-1.9451,REAL,551,158,551,551,True,False,False,content
+top30_REAL,30,' marc',-1.9356,REAL,871,548,871,871,False,False,False,other

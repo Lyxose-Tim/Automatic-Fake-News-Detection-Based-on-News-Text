@@ -1,0 +1,4 @@
+check,value,pass
+LR (CUMCM) test predictions identical to FINAL_LR (final_test_predictions),1.0,True
+max |decision LR (CUMCM) - FINAL_LR| on test,5.5392890094818625e-06,
+"STD seed 42 vs E10 T3 seed 42: test prediction agreement (reproduction, no threshold)",0.995049504950495,

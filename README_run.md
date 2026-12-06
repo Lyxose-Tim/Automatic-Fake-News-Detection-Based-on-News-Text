@@ -1,0 +1,168 @@
+# 复现说明（选题二 真假新闻识别）
+
+所有命令都在项目根目录（即本仓库根目录）下、PowerShell 中运行，统一加 `-I`（隔离模式）。`news.csv` 不在仓库中，放在 `data/news.csv` 或项目根目录的上一级目录均可（见 `src/config.py`），只读，任何脚本都不会写它。设计文件 `实验设计.md` 已冻结，执行结果与偏离记录见 `RESULTS.md`。
+
+## 1. 环境
+
+| 名称 | python.exe | 版本要点 | 用途 |
+|---|---|---|---|
+| base | Anaconda 基础环境的 `python.exe` | Python 3.13.9、scikit-learn 1.7.2、pandas 2.3.3、numpy 2.3.5、scipy 1.16.3、matplotlib 3.10.6 | s01–s10、s13、s14、s16 |
+| task_adapter_pp | `<conda 目录>\envs\task_adapter_pp\python.exe` | Python 3.9.25、torch 2.0.1（CUDA 11.8）、scikit-learn 1.2.2、pandas 2.0.3 | s11、s17 |
+| CUMCM | `<conda 目录>\envs\CUMCM\python.exe` | Python 3.11.15、torch 2.14.1+cu130、transformers 5.26.0、scikit-learn 1.5.2、pandas 2.2.3 | s12、s15 |
+
+- 完整包清单：`env/base_pip_freeze.txt`、`env/task_adapter_pp_pip_freeze.txt`、`env/CUMCM_pip_freeze.txt`（`pip freeze` 导出；conda 安装的包会显示为本地路径）。
+- CUMCM 的 torch 与 transformers 是阶段 1 安装的，安装时钉住了原有全部包，见 `_eval_scripts/out/env_cumcm.txt`。
+- DistilBERT 权重离线读取自 `%USERPROFILE%\.cache\huggingface\hub\models--distilbert-base-uncased`；s12 / s15 会设置 `HF_HUB_OFFLINE=1` 和 `USE_HUB_KERNELS=NO`。
+- GPU：RTX 4060 Laptop 8 GB。s11、s12、s15、s17 需要 CUDA。
+
+下文用 `$base`、`$tap`、`$cumcm` 指代上表三个 python.exe 路径，例如 `$base = "<Anaconda 目录>\python.exe"`、`$cumcm = "<conda 目录>\envs\CUMCM\python.exe"`。
+
+## 2. 主线实验（按顺序）
+
+"读测试集"一列为"是"的脚本会调用 `load_test()` 并写 `outputs/logs/test_access.log`；它们在结果文件已存在时拒绝运行（除非加 `--force`），**不要重复运行**。
+
+| 顺序 | 命令 | 输入 | 主要输出（`outputs/tables/` 除非另注） | 耗时 | 读测试集 |
+|---|---|---|---|---|---|
+| 1 | `& $base -I src\s01_clean.py` | `news.csv` | `data/news_clean.csv`、`data/news_dropped.csv`、`eda_*`、fig01–02 | 约 11 s | 否 |
+| 2 | `& $base -I src\s02_split.py` | news_clean | `data/splits.csv`、`data/splits.md5`、`split_sizes` | 约 1 s | 否 |
+| 3 | `& $base -I src\s03_baselines.py` | 开发集 | `e1_*` | 约 34 s | 否 |
+| 4 | `& $base -I src\s04_leakage.py` | 开发集、news_dropped | `e2_*` | 约 22 s | 否 |
+| 5 | `& $base -I src\s05_models.py` | 开发集 | `e3_*`、fig03 | 约 54 s | 否 |
+| 6 | `& $base -I src\s06_features.py` | 开发集、e3_best | `e4_*`、`outputs/f_best.json`、fig04 | 约 4 min | 否 |
+| 7 | `& $base -I src\s07_tuning.py` | 开发集、f_best | `e5_*`、`outputs/c_best.json`、fig05–06 | 约 11 min | 否 |
+| 8 | `& $base -I src\s08_shortcuts.py --jobs "same:V0,same:V1,same:V2"`，再依次 `--jobs "same:V3,same:V4"`、`--jobs "transfer:V0->V4,truncate:50,truncate:100"`、`--jobs "truncate:200,truncate:400"`（最后一批齐全后自动汇总） | 开发集、f_best、c_best | `outputs/e6_parts/`、`e6_*`、`outputs/finalists.json`、fig07、fig10 | 合计约 16 min | 否 |
+| 9 | `& $base -I src\s09_final_test.py` | 开发集、**测试集**、finalists | `final_test`、`final_test_predictions`、fig08 | 约 2 min | **是** |
+| 10 | `& $base -I src\s10_interpret.py` | 开发集、**测试集**、s09 预测 | `e8_*`、fig09 | 约 1 min | **是** |
+| 11 | `& $tap -I src\s11_textcnn.py --stage cv` | 开发集 | `e9_cv_epochs`、`e9_summary` | 约 1 min | 否 |
+| 12 | `& $tap -I src\s11_textcnn.py --stage final` | 开发集、**测试集** | `final_test_textcnn*`、fig11 | 约 40 s | **是** |
+| 13 | `& $cumcm -I src\s12_bert.py --stage smoke` | 开发集 | `e10_smoke` | 约 2.5 min | 否 |
+| 14 | `& $cumcm -I src\s12_bert.py --stage run --variant T1 --seed 42`，变体 T1/T2/T3 × 种子 42/43/44 共 9 条命令 | 开发集、**测试集** | `outputs/e10_parts/` | 每条约 3 min | **是** |
+| 15 | `& $cumcm -I src\s12_bert.py --stage report` | e10_parts、s09 / s11 结果 | `e10_runs`、`e10_summary`、`e10_error_overlap`、`final_test_bert_predictions`、fig12 | <10 s | 否 |
+| 16 | `& $base -I src\s13_key_numbers.py` | 已有结果表 | `key_numbers`（主线部分） | <5 s | 否 |
+
+## 3. 事后补充分析（设计冻结后新增，只用开发集 CV 和已有预测）
+
+| 顺序 | 命令 | 输出 | 耗时 | 读测试集 |
+|---|---|---|---|---|
+| 17 | `& $base -I src\s14_posthoc.py --jobs "p2_flip,p2_spacing,p1:20000"`，再 `--jobs "p1:100000,p1:None"`、`--jobs "typo:V5,typo:V6"`、`--jobs "typo:V5->V6,assemble"` | `outputs/p_parts/`、`p1_*`、`p2_*`，追加 `key_numbers` | 合计约 12 min | 否 |
+| 18 | `& $cumcm -I _eval_scripts\check_bert_tokenizer.py "$PWD\src"` | `p2_bert_tokenizer_check` | <30 s | 否 |
+| 19 | `& $base -I src\s16_posthoc2.py --jobs p3_cache`，再 `--jobs p3_decomp`、`--jobs "p3_retrain,p3_assemble"` | `outputs/p_parts/masked_dev_*.csv`、`p3_*` | 约 40 s + 3.5 min + 2.5 min | 否 |
+| 20 | `& $cumcm -I src\s15_bert_cv.py --config T1cv --fold 0`，配置 T1cv/T3cv/T2cv/T4cv × 折 0–4 共 20 条命令；最后 `--stage assemble` | `outputs/p4_parts/`、`p4_*` | 每条约 2.5 min，合计约 50 min | 否 |
+| 21 | `& $tap -I src\s17_textcnn_epochs.py` | `p5_*` | 约 2 min | 否 |
+| 22 | `& $base -I src\s16_posthoc2.py --jobs "p6,p7,keynumbers"` | `p6_*`、fig13，追加 `key_numbers` | <5 s | 否 |
+
+| 23 | `& $base -I src\s18_posthoc3.py --jobs p8` | `p8_*` | <5 s | 否 |
+| 24 | `& $cumcm -I src\s19_cut_positions.py` | `p9_cut_positions` | 约 1.5 min | 否 |
+| 25 | `& $base -I src\s18_posthoc3.py --jobs "p9_lr,p9_assemble,p10"` | `p9_*`、`p10_*` | 约 2 min | 否 |
+| 26 | `& $base -I src\s18_posthoc3.py --jobs p11` | `p11_grid_edge` | 约 40 s | 否 |
+| 27 | `& $tap -I src\s20_textcnn_converge.py --folds 0,1,2`，再 `--folds 3,4`，最后 `--assemble` | `outputs/p12_parts/`、`p12_*`、fig15 | 约 6.5 min | 否 |
+| 28 | `& $base -I src\s18_posthoc3.py --jobs "p13,figs,keynumbers"` | `p13_*`、fig13、fig14、fig16–fig18，追加 `key_numbers` | 约 1.5 min | 否 |
+| 29 | `& $base -I src\s21_figure_qc.py` | 重绘 fig01、fig03–fig12（只读结果表） | <30 s | 否 |
+| 30 | `& $base -I _eval_scripts\freeze_results.py "$PWD"`（加 `verify` 只核对） | `outputs/logs/results_freeze.txt` | <5 s | 否 |
+
+依赖：19 必须在 20 之前（s15 读 s16 生成的掩码缓存）；22 需要 19–21 的结果；24 必须在 25 之前；28 的 `figs` 需要 22–27 的结果。
+
+## 3b. 最终模型与交付（F0–F5；输出在 `outputs/final/` 与 `deliver/`）
+
+预注册计划：`outputs/final/final_plan.md`（SHA256 见 `outputs/logs/final_plan.sha256`，写于任何训练之前）。
+
+| 顺序 | 命令 | 输出 | 耗时 | 读测试集 |
+|---|---|---|---|---|
+| 31 | `& $cumcm -I src\s22_f1_candidates.py --job c2` | `outputs/final/f1_parts/c2_*` | 约 30 s | 否 |
+| 32 | `& $cumcm -I src\s22_f1_candidates.py --job c3 --fold 0`，折 0–4 共 5 条命令 | `f1_parts/c3_f*` | 每条约 5.5 min | 否 |
+| 33 | `& $cumcm -I src\s22_f1_candidates.py --job decide` | `f1_candidates_folds`、`f1_candidates_summary`、`f1_decision`、`f1_ensemble_weights` | <5 s | 否 |
+| 34 | `& $base -I src\s23_f2_train.py --job lr_base`，再 `& $cumcm -I src\s23_f2_train.py --job lr` | `models/lr_final.joblib`、`f2_lr_checks` | 约 1 min | 否 |
+| 35 | `& $cumcm -I src\s23_f2_train.py --job std --seed 42`；同样 `--job robust`，种子 42 / 43 / 44 共 6 条命令 | `outputs/final/models/{std,robust}_s{seed}/` | 每条约 3 min | 否 |
+| 36 | `& $cumcm -I src\s24_final_confirm.py`（**只运行一次**；结果文件已存在时拒绝运行） | `f3_confirm`、`f3_predictions`、`f3_checks` | 约 1 min | **是**（标签 `final_confirm`） |
+| 37 | `& $cumcm -I deliver\build_examples.py` | `deliver/examples.json`、`f4_examples` | 约 15 s | 否 |
+| 38 | `& $cumcm -I deliver\tests\test_deliver.py` | `deliver/tests/test_report.csv`、`f4_test_report` | 约 1 min | 否 |
+| 39 | `& $base -I src\s25_f_key_numbers.py` | `f_key_numbers` | <5 s | 否 |
+
+`test_access.log` 在 F3 之后应为 13 条。
+
+## 3c. 识别模型优化（O 阶段；表格在 `outputs/opt/`，模型在 `outputs/opt/models/`，图 fig19–fig22）
+
+预注册计划：`outputs/opt/opt_plan.md`（SHA256 见 `outputs/logs/opt_plan.sha256`，写于任何 O 阶段训练之前）。中间结果与文本缓存在 `outputs/o_parts/`。
+
+| 顺序 | 命令 | 输出 | 耗时 | 读测试集 |
+|---|---|---|---|---|
+| 40 | `& $cumcm -I src\s26_opt.py --job cache`（再 `--job selfcheck`，可选） | `o_parts/cache_*.csv`、`o1_checks`（`o_selfcheck`） | 约 1 min | 否 |
+| 41 | `& $cumcm -I src\s26_opt.py --job cv --model P3 --fold 0`；`--model P3 / P5 / P6` × 折 0–4 共 15 条命令 | `o_parts/distil_*` | 每条约 2.7 min | 否 |
+| 42 | `& $cumcm -I src\s26_opt.py --job o1` | `o1_folds`、`o1_summary`、`o1_oof`、`o1_decision`、fig19 | <30 s | 否 |
+| 43 | 下载并校验 `bert-base-uncased`（revision `86b5e093…`，见 `opt_plan.md` 第 2 节），然后 `& $cumcm -I src\s26_opt.py --job cv --model <O1 选中方案的模型> --fold 0 --backbone bertbase`，折 0–4 共 5 条命令 | `o_parts/bertbase_*`、`o_parts/o2_batch.json` | 每条约 5–6 min | 否 |
+| 44 | `& $cumcm -I src\s26b_opt_post.py --job o2` | `o2_folds`、`o2_summary`、`o2_decision`、`o2_oof` | 约 1 min | 否 |
+| 45 | `& $cumcm -I src\s26b_opt_post.py --job o3`，再 `--job o4` | `o3_calibration`、`o3_abstention`、fig20、fig21；`o4_errors_by_group`、`o4_top_errors`、fig22 | 约 1 min | 否 |
+| 46 | `& $cumcm -I src\s26b_opt_post.py --job final --seed 42`，种子 42 / 43 / 44 共 3 条命令 | `outputs/opt/models/detector_s{seed}/` | 每条约 3 min（DistilBERT） | 否 |
+| 47 | `& $cumcm -I src\s27_opt_confirm.py`（**只运行一次**；结果文件已存在时拒绝运行；之前用开发集第 0 折彩排） | `o_confirm`、`o_predictions`、`o_checks` | 约 2 min | **是**（标签 `opt_confirm`） |
+| 48 | `& $cumcm -I deliver\tests\test_deliver.py` | `deliver/tests/test_report.csv`、`o_test_report` | 约 2 min | 否 |
+| 49 | `& $base -I _eval_scripts\freeze_results.py "$PWD" v3`（`verify-v1-data`、`verify-v2-data` 只核对） | `outputs/logs/snapshot_v3.txt` | <30 s | 否 |
+
+`test_access.log` 在 s27 之后应为 14 条。v1 / v2 为里程碑快照，优化继续进行。
+
+## 3d. 跨来源评估与收尾（X 阶段；表格在 `outputs/ext/`，图 fig23–fig24；不训练、不读测试集）
+
+预注册计划：`outputs/ext/ext_plan.md`（SHA256 见 `outputs/logs/ext_plan.sha256`，写于第一次运行模型预测之前）。外部数据放在 `external/`（不进快照、不进交付包、不再分发）。
+
+| 顺序 | 命令 | 输出 | 耗时 | 读测试集 |
+|---|---|---|---|---|
+| 50 | 把 ISOT 的 `True.csv`、`Fake.csv` 放到 `external/isot/`（来源与 SHA256 见 `x1_provenance`；用户提供的原件在 `external/isot_user_original/`，官方压缩包在 `external/isot_official/`），然后 `& $cumcm -I src\s28_ext.py --job prep` | `x1_provenance_local`、`x1_dedup`、`x1_strata`、`x1_sample`、`x1_cues`；`outputs/x_parts/sample_text.csv` | 约 20 s | 否 |
+| 51 | `& $cumcm -I src\s28_ext.py --job predict`（核对 `ext_plan.md` 的哈希后才运行） | `outputs/x_parts/x1_predictions.csv` | 约 5 min | 否 |
+| 52 | `& $cumcm -I src\s28_ext.py --job assemble` | `x1_results`、`x1_calibration`、`x1_mcnemar`、`x1_by_group`、`x1_interpretation`、fig23、fig24 | <1 min | 否 |
+| 52b | `& $cumcm -I src\s28_ext.py --job seeds`（Y1 补充：STD、ROBUST 种子 43 / 44） | `x1b_seed_results`、`x1b_seed_mcnemar`、fig25；`outputs/x_parts/x1b_predictions.csv` | 约 3 min | 否 |
+| 53 | `& $cumcm -I src\s29_x2_review.py --job collect`；逐条阅读 `outputs/x_parts/x2_reading.txt` 后写 `x2_labels.csv`；再 `--job finalize` | `x2_error_review`、`x2_summary` | 阅读约 30 条 | 否 |
+| 54 | `& $base -I _eval_scripts\freeze_results.py "$PWD" v4`（`verify-v3-data` 只核对）；Y 阶段之后用 `v5`（`verify-v4-data` 只核对） | `outputs/logs/snapshot_v4.txt`、`snapshot_v5.txt` | <30 s | 否 |
+
+## 6. 使用交付模型（CUMCM 环境，在 `fake_news` 目录下）
+
+单条预测（输出一行 JSON：标签、P(FAKE)、模式、模型版本）：
+
+```powershell
+& $cumcm -I deliver\predict.py --title "Some headline" --text "Some body text."
+```
+
+批量预测（CSV 需含 `title`、`text` 列；输出在原列后追加 `label`、`p_fake`、`mode`、`model_version`、`device`）：
+
+```powershell
+& $cumcm -I deliver\predict.py --mode robust --csv input.csv --out output.csv
+```
+
+- `--mode detector`（默认，O 阶段识别模型：输出 FAKE / REAL / UNCERTAIN 与校准后的 P(FAKE)）/ `std`（v2 交付模型，对照用，对引号风格敏感）/ `robust`（v2 稳健模型）/ `lr`（FINAL_LR）；`--device auto|cpu|cuda`。
+- PowerShell 5.1 会把命令行里的弯引号（“ ”）当作字符串分隔符；含弯引号的文本请用 `--csv` 传入。
+- 模型说明、性能与局限见 `deliver/model_card.md`。
+
+本地演示页面（只监听 127.0.0.1，不引用外部资源）：
+
+```powershell
+& $cumcm -I deliver\demo_server.py --port 8765
+```
+
+然后浏览器打开 `http://127.0.0.1:8765/`。页面以 DETECTOR 的结果为主（FAKE / REAL / UNCERTAIN 与校准后的 P(FAKE)），同时显示 STD 作为对照（另附 ROBUST、LR 参考）、LR 贡献最大的 10 个字符 n-gram，可展开查看 DETECTOR 预处理后的文本；下拉框内置 4 个开发集示例，其中"Quote-style demo A / B"是同一篇 FAKE 文章的原文与"只把弯引号换成直引号"的版本：STD 的判断翻转，DETECTOR 不变。
+
+## 4. 核对脚本（`_eval_scripts/`）
+
+| 命令 | 作用 |
+|---|---|
+| `& $base -I _eval_scripts\fulltext_hash.py "$PWD\src" compare outputs\p_parts\fulltext_hash_before.csv` | 核对 `common.full_text(V0..V4)` 在开发集上的输出与修改 `common.py` 之前逐样本相同 |
+| `& $base -I _eval_scripts\check_results_numbers.py "$PWD"` | 核对 `RESULTS.md` 中每个小数都能在 `outputs/tables/` 找到 |
+
+## 5. 测试集访问记录
+
+`outputs/logs/test_access.log` 应为 14 条：s09 1、s10 1、s11（final）1、s12（run）9、s24（`final_confirm`）1、s27（`opt_confirm`）1。事后分析脚本（s13–s23、s25、s26、s26b、核对脚本）都不调用 `load_test()`。
+
+## 7. 课程结束后可以清理的文件（课堂演示结束前全部保留）
+
+大小为 X 阶段结束时的测量值。删除前请确认不再需要复现对应步骤。
+
+| 路径 | 大小 | 内容 | 删除后的影响 |
+|---|---|---|---|
+| `outputs/final/models/std_s43/`、`std_s44/` | 各约 128 MB | v2 STD 的种子 43、44 权重 | F3 / O 阶段的 3 种子均值无法复算；交付与演示不受影响（使用种子 42） |
+| `outputs/final/models/robust_s43/`、`robust_s44/` | 各约 128 MB | v2 ROBUST 的种子 43、44 权重 | 同上 |
+| `outputs/opt/models/detector_s43/`、`detector_s44/` | 各约 128 MB | detector 的种子 43、44 权重 | O 阶段与 X1 的 3 种子均值无法复算；交付与演示不受影响 |
+| `outputs/o_parts/` | 约 283 MB | O 阶段的文本缓存与各折中间结果 | `s26_opt.py --job o1`、`s26b_opt_post.py --job o2/o3/o4` 需先重跑 `--job cache` 与各折训练（约 70 min）；`outputs/opt/` 的结果表不受影响 |
+| `outputs/p_parts/` | 约 113 MB | 第 8 节事后分析的掩码缓存与哈希基线 | 第 8 节脚本需要重建缓存；**其中 `fulltext_hash_before_r4.csv` 是 9 个变体哈希核对的基线，建议保留** |
+| `outputs/x_parts/` | 约 25 MB | X 阶段的外部样本正文、逐条预测、X2 阅读材料与标注 | `s28_ext.py --job assemble` 需先重跑 `prep` 与 `predict`；**`x2_labels.csv` 是 X2 的人工可复核标注，删除后无法复现 `x2_` 表，建议保留** |
+| `external/` | 约 265 MB | ISOT 外部数据（`isot/` 评估用副本、`isot_user_original/` 用户提供的原件、`isot_official/` 官方压缩包） | X1 无法复现；按许可本就不应再分发，课程结束后建议删除 |
+| `%USERPROFILE%\.cache\huggingface\hub\models--bert-base-uncased` | 约 421 MB | bert-base 预训练权重（只用于 O2） | O2 无法重跑；交付与演示不受影响 |
+| `%USERPROFILE%\.cache\huggingface\hub\models--distilbert-base-uncased` | 约 476 MB | DistilBERT 预训练权重（只在训练时需要） | 所有 BERT 训练脚本无法离线重跑；交付与演示不受影响（模型目录内已保存 tokenizer 与权重） |
+
+不要删除：`outputs/tables/`、`outputs/final/`（种子 42 模型与表）、`outputs/opt/`（种子 42 模型与表）、`outputs/ext/`、`outputs/figures/`、`outputs/logs/`、`deliver/`、`src/`、`data/`。

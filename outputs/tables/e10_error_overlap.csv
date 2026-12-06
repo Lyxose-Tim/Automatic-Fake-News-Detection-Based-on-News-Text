@@ -1,0 +1,2 @@
+bert_run,lr_model,n_test,bert_errors,lr_errors,both_wrong,bert_only_wrong,lr_only_wrong,both_right,mcnemar_p
+T1_s42,FINAL_LR,1212,32,70,9,23,61,1119,4.0771265506603356e-05

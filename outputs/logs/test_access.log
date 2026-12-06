@@ -1,0 +1,14 @@
+2026-12-05T05:14:38	s09_final_test.py	E7 final evaluation (all finalists)	1212
+2026-12-05T05:16:40	s10_interpret.py	E8 error analysis (read-only, after E7)	1212
+2026-12-05T05:18:43	s11_textcnn.py	E9 TextCNN final (E*=8, seeds 42/43/44)	1212
+2026-12-05T05:25:33	s12_bert.py	E10 T1 seed 42	1212
+2026-12-05T05:28:49	s12_bert.py	E10 T1 seed 43	1212
+2026-12-05T05:31:58	s12_bert.py	E10 T1 seed 44	1212
+2026-12-05T05:35:28	s12_bert.py	E10 T2 seed 42	1212
+2026-12-05T05:38:40	s12_bert.py	E10 T2 seed 43	1212
+2026-12-05T05:41:52	s12_bert.py	E10 T2 seed 44	1212
+2026-12-05T05:45:24	s12_bert.py	E10 T3 seed 42	1212
+2026-12-05T05:48:27	s12_bert.py	E10 T3 seed 43	1212
+2026-12-05T05:51:31	s12_bert.py	E10 T3 seed 44	1212
+2026-12-05T13:17:15	s24_final_confirm.py	final_confirm	1212
+2026-12-05T23:18:14	s27_opt_confirm.py	opt_confirm	1212

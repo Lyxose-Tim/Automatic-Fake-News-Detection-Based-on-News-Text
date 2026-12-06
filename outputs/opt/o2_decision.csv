@@ -1,0 +1,6 @@
+item,value,note
+O1 selected scheme,P6,MIX
+bert-base batch setting,16 x 1,
+MQ: bert-base - DistilBERT (d_mean),0.001860807266679454,se_corr 0.00378; bert-base wins: False
+V0: DistilBERT - bert-base (d_mean),-0.0026778822576174477,se_corr 0.00391; DistilBERT wins: False
+adopted backbone,distil,rule: bert-base wins on MQ and DistilBERT does not win on V0

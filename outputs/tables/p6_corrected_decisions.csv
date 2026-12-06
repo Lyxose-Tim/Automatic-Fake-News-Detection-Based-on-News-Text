@@ -1,0 +1,23 @@
+n_val_over_n_train_mean,source,group,cfg_a,cfg_b,d_mean,se,se_corrected,b_wins,b_wins_corrected,changed
+0.25,e4_decisions,A_field,A:title,A:text,0.17234,0.00565,0.00847,True,True,False
+0.25,e4_decisions,A_field,A:text,A:title+text,0.00084,0.00205,0.00308,False,False,False
+0.25,e4_decisions,A_field,A:text,A:title+text+consistency,0.00332,0.0029,0.00435,False,False,False
+0.25,e4_decisions,B_weighting,B:binary,B:count,-0.00332,0.00579,0.00868,False,False,False
+0.25,e4_decisions,B_weighting,B:binary,B:tfidf,-2e-05,0.00503,0.00755,False,False,False
+0.25,e4_decisions,B_weighting,B:binary,B:tfidf+sublinear,0.00722,0.00223,0.00335,True,True,False
+0.25,e4_decisions,C_ngram,"C:word(1,1)","C:word(1,2)",0.00019,0.00315,0.00473,False,False,False
+0.25,e4_decisions,C_ngram,"C:word(1,1)","C:word(1,3)",-0.00146,0.0023,0.00345,False,False,False
+0.25,e4_decisions,C_ngram,"C:word(1,1)","C:char_wb(3,5)",0.0097,0.00471,0.00707,True,False,True
+0.25,e4_decisions,D_max_features,D:1000,D:5000,0.03817,0.00264,0.00396,True,True,False
+0.25,e4_decisions,D_max_features,D:5000,D:20000,0.00743,0.00223,0.00335,True,True,False
+0.25,e4_decisions,D_max_features,D:20000,D:unlimited,-0.00082,0.00119,0.00179,False,False,False
+0.25,e4_decisions,E_stopwords,E:none,E:english,-0.00248,0.0024,0.0036,False,False,False
+0.25,e5_c_decisions,,L2|C=10,L2|C=31.62,0.00144,0.00125,0.00187,False,False,False
+0.25,e5_c_decisions,,L2|C=3.162,L2|C=31.62,0.00763,0.00282,0.00423,True,False,True
+0.25,p1_decisions,,mf=20000|C=10,mf=20000|C=100,0.00144,0.00155,0.00233,False,False,False
+0.25,p1_decisions,,mf=20000|C=10,mf=100000|C=10,0.00021,0.00192,0.00288,False,False,False
+0.25,p1_decisions,,mf=20000|C=10,mf=100000|C=100,0.00702,0.0014,0.0021,True,True,False
+0.25,p1_decisions,,mf=20000|C=10,mf=None|C=10,-0.00103,0.00092,0.00139,False,False,False
+0.25,p1_decisions,,mf=20000|C=10,mf=None|C=100,0.00516,0.00131,0.00196,True,True,False
+0.25,p4_t3_vs_t1,"train V0, eval V0: T3cv vs T1cv",T1cv,T3cv,0.00516,0.00104,0.00155,True,True,False
+0.25,p4_t3_vs_t1,"train V4, eval V4: T4cv vs T2cv",T2cv,T4cv,0.00971,0.00138,0.00208,True,True,False

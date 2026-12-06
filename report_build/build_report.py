@@ -1,0 +1,146 @@
+# -*- coding: utf-8 -*-
+"""由 报告正文_src.md 生成 报告正文.md（base 环境，只用标准库 + pandas）：
+  1) 引用键【ref:key】按正文中首次出现的顺序编号（GB/T 7714 顺序编码制），连续编号压缩为范围；
+  2) 生成参考文献表与新旧编号对照表（report_build/ref_mapping.md）；核对正文中每个标号都在文献表中、每条文献都被引用；
+  3) 填入第 7 章代码全文与附录 F 的复核表；图片路径改为相对文稿目录（仓库的上一级目录）。
+用法: python -I build_report.py [--no-code]
+  --no-code  不生成第 7 章（代码全文），正文中指向第 7 章的引用改为指向代码仓库。"""
+import os
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent              # <仓库>/report_build
+FN = HERE.parent                                    # 仓库根目录（fake_news）
+ROOT = Path(os.environ.get("REPORT_DOC_DIR", FN.parent)).resolve()   # 文稿目录：模板与生成的报告放在这里
+REPO_URL = "https://github.com/Lyxose-Tim/Automatic-Fake-News-Detection-Based-on-News-Text"
+REPO_NAME = FN.name
+
+# key: (任务点 1 / 大纲中的旧编号, GB/T 7714 条目)
+REFS = {
+    "lazer": (1, "Lazer D M J, Baum M A, Benkler Y, et al. The science of fake news[J]. Science, 2018, 359(6380): 1094-1096. DOI: 10.1126/science.aao2998."),
+    "vosoughi": (2, "Vosoughi S, Roy D, Aral S. The spread of true and false news online[J]. Science, 2018, 359(6380): 1146-1151. DOI: 10.1126/science.aap9559."),
+    "shu": (3, "Shu K, Sliva A, Wang S, Tang J, Liu H. Fake news detection on social media: a data mining perspective[J]. ACM SIGKDD Explorations Newsletter, 2017, 19(1): 22-36. DOI: 10.1145/3137597.3137600."),
+    "zhouz": (4, "Zhou X, Zafarani R. A survey of fake news: fundamental theories, detection methods, and opportunities[J]. ACM Computing Surveys, 2020, 53(5): 109. DOI: 10.1145/3395046."),
+    "zhang": (5, "Zhang X, Ghorbani A A. An overview of online fake news: characterization, detection, and discussion[J]. Information Processing & Management, 2020, 57(2): 102025. DOI: 10.1016/j.ipm.2019.03.004."),
+    "mcintire": (6, "McIntire G. How to build a \"fake news\" classification model[EB/OL]. ODSC, (2017-03-22)[2026-11-30]. https://opendatascience.com/how-to-build-a-fake-news-classification-model/."),
+    "risdal": (7, "Risdal M. Getting real about fake news[DB/OL]. Kaggle, 2016[2026-11-30]. https://www.kaggle.com/datasets/mrisdal/fake-news."),
+    "zhoub": (8, "Zhou X, Elfardy H, Christodoulopoulos C, Butler T, Bansal M. Hidden biases in unreliable news detection datasets[C]//Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume. Online: ACL, 2021: 2482-2492. DOI: 10.18653/v1/2021.eacl-main.211."),
+    "geirhos": (9, "Geirhos R, Jacobsen J H, Michaelis C, Zemel R, Brendel W, Bethge M, Wichmann F A. Shortcut learning in deep neural networks[J]. Nature Machine Intelligence, 2020, 2(11): 665-673. DOI: 10.1038/s42256-020-00257-z."),
+    "granik": (10, "Granik M, Mesyura V. Fake news detection using naive Bayes classifier[C]//2017 IEEE First Ukraine Conference on Electrical and Computer Engineering (UKRCON). Kyiv: IEEE, 2017: 900-903. DOI: 10.1109/UKRCON.2017.8100379."),
+    "ahmed18": (11, "Ahmed H, Traore I, Saad S. Detecting opinion spams and fake news using text classification[J]. Security and Privacy, 2018, 1(1): e9. DOI: 10.1002/spy2.9."),
+    "ozbay": (12, "Ozbay F A, Alatas B. Fake news detection within online social media using supervised artificial intelligence algorithms[J]. Physica A: Statistical Mechanics and its Applications, 2020, 540: 123174. DOI: 10.1016/j.physa.2019.123174."),
+    "crammer": (13, "Crammer K, Dekel O, Keshet J, Shalev-Shwartz S, Singer Y. Online passive-aggressive algorithms[J]. Journal of Machine Learning Research, 2006, 7: 551-585."),
+    "perez": (14, "Pérez-Rosas V, Kleinberg B, Lefevre A, Mihalcea R. Automatic detection of fake news[C]//Proceedings of the 27th International Conference on Computational Linguistics. Santa Fe: ACL, 2018: 3391-3401."),
+    "potthast": (15, "Potthast M, Kiesel J, Reinartz K, Bevendorff J, Stein B. A stylometric inquiry into hyperpartisan and fake news[C]//Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics. Melbourne: ACL, 2018: 231-240. DOI: 10.18653/v1/P18-1022."),
+    "horne": (16, "Horne B D, Adalı S. This just in: fake news packs a lot in title, uses simpler, repetitive content in text body, more similar to satire than real news[C]//Proceedings of the International AAAI Conference on Web and Social Media, 2017, 11(1): 759-766. DOI: 10.1609/icwsm.v11i1.14976."),
+    "glove": (17, "Pennington J, Socher R, Manning C D. GloVe: global vectors for word representation[C]//Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing. Doha: ACL, 2014: 1532-1543. DOI: 10.3115/v1/D14-1162."),
+    "liar": (18, "Wang W Y. \"Liar, liar pants on fire\": a new benchmark dataset for fake news detection[C]//Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics. Vancouver: ACL, 2017: 422-426. DOI: 10.18653/v1/P17-2067."),
+    "kim": (19, "Kim Y. Convolutional neural networks for sentence classification[C]//Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing. Doha: ACL, 2014: 1746-1751. DOI: 10.3115/v1/D14-1181."),
+    "nasir": (20, "Nasir J A, Khan O S, Varlamis I. Fake news detection: a hybrid CNN-RNN based deep learning approach[J]. International Journal of Information Management Data Insights, 2021, 1(1): 100007. DOI: 10.1016/j.jjimei.2020.100007."),
+    "bert": (21, "Devlin J, Chang M W, Lee K, Toutanova K. BERT: pre-training of deep bidirectional transformers for language understanding[C]//Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies. Minneapolis: ACL, 2019: 4171-4186. DOI: 10.18653/v1/N19-1423."),
+    "fakebert": (22, "Kaliyar R K, Goswami A, Narang P. FakeBERT: fake news detection in social media with a BERT-based deep learning approach[J]. Multimedia Tools and Applications, 2021, 80(8): 11765-11788. DOI: 10.1007/s11042-020-10183-2."),
+    "mwpbert": (23, "Farokhian M, Rafe V, Veisi H. Fake news detection using dual BERT deep neural networks[J]. Multimedia Tools and Applications, 2024, 83: 43831-43848. DOI: 10.1007/s11042-023-17115-w."),
+    "yoon": (24, "Yoon S, Park K, Shin J, Lim H, Won S, Cha M, Jung K. Detecting incongruity between news headline and body text via a deep hierarchical encoder[C]//Proceedings of the AAAI Conference on Artificial Intelligence, 2019, 33(1): 791-800. DOI: 10.1609/aaai.v33i01.3301791."),
+    "dietterich": (25, "Dietterich T G. Approximate statistical tests for comparing supervised classification learning algorithms[J]. Neural Computation, 1998, 10(7): 1895-1923. DOI: 10.1162/089976698300017197."),
+    "sanh": (26, "Sanh V, Debut L, Chaumond J, Wolf T. DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter[EB/OL]. arXiv: 1910.01108, (2019-10-02)[2026-12-06]. https://arxiv.org/abs/1910.01108."),
+    "sun": (27, "Sun C, Qiu X, Xu Y, Huang X. How to fine-tune BERT for text classification?[C]//Chinese Computational Linguistics. Cham: Springer, 2019: 194-206. DOI: 10.1007/978-3-030-32381-3_16."),
+    "guo": (28, "Guo C, Pleiss G, Sun Y, Weinberger K Q. On calibration of modern neural networks[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR, 2017, 70: 1321-1330."),
+    "nadeau": (29, "Nadeau C, Bengio Y. Inference for the generalization error[J]. Machine Learning, 2003, 52(3): 239-281. DOI: 10.1023/A:1024068626366."),
+    "ahmed17": (30, "Ahmed H, Traore I, Saad S. Detection of online fake news using n-gram analysis and machine learning techniques[C]//Intelligent, Secure, and Dependable Systems in Distributed and Cloud Environments. Cham: Springer, 2017: 127-138. DOI: 10.1007/978-3-319-69155-8_9."),
+}
+
+
+def compress(nums):
+    nums = sorted(set(nums))
+    out, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        out.append(f"{nums[i]}–{nums[j]}" if j - i >= 2 else ",".join(str(n) for n in nums[i:j + 1]))
+        i = j + 1
+    return ",".join(out)
+
+
+def main():
+    src = (HERE / "报告正文_src.md").read_text(encoding="utf-8")
+    # 第 7 章（代码全文）可独立删除：--no-code 时整章去掉，【CODEREF】改为指向代码仓库
+    no_code = "--no-code" in sys.argv[1:]
+    assert src.count("【CODECHAPTER_BEGIN】") == 1 and src.count("【CODECHAPTER_END】") == 1
+    if no_code:
+        src = re.sub(r"【CODECHAPTER_BEGIN】.*?【CODECHAPTER_END】\n*", "", src, flags=re.S)
+        src = src.replace("【CODEREF】", "代码仓库")
+    else:
+        src = src.replace("【CODECHAPTER_BEGIN】\n", "").replace("【CODECHAPTER_END】\n", "").replace("【CODEREF】", "第 7 章")
+    src = src.replace("【REPO】", REPO_URL)
+    assert "【CODE" not in src.replace("【CODE:", "") and "【REPO】" not in src
+    order = {}
+    for m in re.finditer(r"【ref:([^】]+)】", src):
+        for k in m.group(1).split(","):
+            k = k.strip()
+            assert k in REFS, f"unknown ref key {k}"
+            if k not in order:
+                order[k] = len(order) + 1
+    missing = [k for k in REFS if k not in order]
+    assert not missing, f"references never cited: {missing}"
+
+    def cite(m):
+        nums = [order[k.strip()] for k in m.group(1).split(",")]
+        return "^\\[" + compress(nums) + "\\]^"
+    body = re.sub(r"【ref:([^】]+)】", cite, src)
+    refs = "\n".join(f"::: {{custom-style=\"Bibliography\"}}\n\\[{n}\\] {REFS[k][1]}\n:::\n" for k, n in sorted(order.items(), key=lambda x: x[1]))
+    body = body.replace("【REFERENCES】", refs)
+    for m in re.findall(r"【CODE:([^】]+)】", body):
+        code = (FN / m).read_text(encoding="utf-8").rstrip()
+        body = body.replace(f"【CODE:{m}】", f"```python\n{code}\n```")
+    rv = pd.read_csv(FN / "outputs" / "ext" / "x2_error_review.csv", keep_default_na=False)
+    g = rv.groupby("row_id", sort=False).agg(models=("source_model", lambda x: "、".join(s.split(" ")[0].replace("FINAL_LR", "LR 基线") for s in x)),
+                                              true=("true_label", "first"), pred=("pred_label", "first"),
+                                              cat=("category", "first"), reason=("reason", "first")).reset_index()
+    lines = ["Table: 附表 F1 高置信错误复核（30 篇，按开发集行号）", "", "| 行号 | 出错的模型 | 真实 / 预测 | 类别 | 理由 |", "|---|---|---|---|---|"]
+    for r in g.itertuples():
+        lines.append(f"| {r.row_id} | {r.models.replace('DETECTOR', 'detector')} | {r.true} / {r.pred} | {r.cat} | {r.reason} |")
+    body = body.replace("【X2TABLE】", "\n".join(lines))
+    rel = Path(os.path.relpath(FN, ROOT)).as_posix()
+    body = body.replace("](../fake_news/", f"]({rel}/").replace("](media/", f"]({rel}/report_build/media/")
+    # 中文语境的直双引号改为成对的中文引号（代码块与反引号内容除外）
+    parts = re.split(r"(```.*?```)", body, flags=re.S)
+    for i in range(0, len(parts), 2):
+        segs = re.split(r"(`[^`\n]*`)", parts[i])
+        for j in range(0, len(segs), 2):
+            segs[j] = "\n".join(ln if ln.lstrip().startswith(":::") else re.sub(r'"([^"\n]{1,200}?)"', "\u201c\\1\u201d", ln)
+                                for ln in segs[j].split("\n"))
+        parts[i] = "".join(segs)
+    body = "".join(parts)
+    (ROOT / "报告正文.md").write_text(body, encoding="utf-8")
+
+    # 核对：正文中每个上标标号都在文献表中
+    used = set()
+    for m in re.finditer(r"\^\\\[([^\\]+)\\\]\^", body):
+        for part in m.group(1).split(","):
+            part = part.strip()
+            if "–" in part:
+                a, b = map(int, part.split("–"))
+                used |= set(range(a, b + 1))
+            else:
+                used.add(int(part))
+    assert used == set(order.values()), (sorted(used), len(order))
+    mp = ["| 新编号 | 旧编号（任务点 1 / 大纲） | 文献（第一作者，年份） |", "|---|---|---|"]
+    for k, n in sorted(order.items(), key=lambda x: x[1]):
+        old, ent = REFS[k]
+        authors = re.split(r"\. (?=[A-Z\"“])", ent, maxsplit=1)[0]
+        first = authors.split(",")[0].strip()
+        year = re.search(r"(?:\]\. |, |\[J\]\. )[^0-9]*?((?:19|20)\d{2})(?![\d.])", ent) or re.search(r"\((\d{4})-", ent)
+        etal = " 等" if "," in authors else ""
+        mp.append(f"| [{n}] | [{old}] | {first}{etal}，{year.group(1)} |")
+    (HERE / "ref_mapping.md").write_text("\n".join(mp) + "\n", encoding="utf-8")
+    print("references:", len(order), "all cited and all citations resolved")
+    print("\n".join(mp))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

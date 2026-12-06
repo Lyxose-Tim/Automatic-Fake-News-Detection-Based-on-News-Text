@@ -1,0 +1,7 @@
+example,row_id,true_label,p_fake_std,p_fake_robust
+REAL example (dev set),181.0,REAL,0.0008969393093138933,0.003004342783242464
+FAKE example (dev set),4852.0,FAKE,0.9991135001182556,0.9939613342285156
+Quote-style demo A: original (curly quotes),5455.0,FAKE,0.9994786381721497,0.9989474415779114
+"Quote-style demo B: same text, straight quotes",5455.0,FAKE,0.004520817659795284,0.9989474415779114
+summary: dev docs <= 2500 chars with curly quotes,,,1058.0,
+summary: STD FAKE->REAL flips after straightening quotes,,,40.0,

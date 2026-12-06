@@ -1,0 +1,46 @@
+# ---- 数据（不分发；获取方式见 README.md）----
+news.csv
+data/
+# 外部数据 ISOT：许可不明确，不再分发
+external/
+
+# ---- 模型权重 ----
+*.safetensors
+*.bin
+*.joblib
+*.pt
+*.pth
+*.ckpt
+outputs/*/models/
+outputs/**/models/
+
+# ---- 中间结果目录（含文本缓存、逐折中间件）----
+outputs/*_parts/
+outputs/**/*_parts/
+
+# ---- 含新闻正文片段的结果表 / 文件（逐个扫描 outputs/ 下的 CSV 得出）----
+outputs/tables/e8_errors.csv
+outputs/opt/o4_top_errors.csv
+outputs/plan_fill/z1_examples.csv
+deliver/examples.json
+# 设计文件的历史版本（以冻结的 实验设计.md 为准）
+实验设计_v1.md
+# 含新闻原文 token 的热力图
+outputs/figures/fig30_*.png
+
+# ---- 报告成品（docx / pdf）与构建中间件 ----
+report_build/*.docx
+report_build/*.pdf
+report_build/pages/
+*.docx
+*.pdf
+
+# ---- Python / 系统临时文件 ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.tmp
+~$*
+Thumbs.db
+.DS_Store
+desktop.ini

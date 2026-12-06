@@ -1,0 +1,250 @@
+[
+  {
+    "name": "B0_dummy",
+    "kind": "dummy",
+    "estimator": "DummyClassifier",
+    "params": {
+      "strategy": "most_frequent"
+    },
+    "features": null,
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "B1_style6_LR",
+    "kind": "style",
+    "estimator": "LogisticRegression",
+    "params": {
+      "C": 1.0
+    },
+    "features": "B1 six style features + StandardScaler",
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "E3_LR",
+    "kind": "text",
+    "estimator": "LR",
+    "params": {
+      "C": 100.0
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true
+      },
+      "field": "both",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "E3_MultinomialNB",
+    "kind": "text",
+    "estimator": "MultinomialNB",
+    "params": {
+      "alpha": 0.1
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true
+      },
+      "field": "both",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "E3_LinearSVC",
+    "kind": "text",
+    "estimator": "LinearSVC",
+    "params": {
+      "C": 10.0
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true
+      },
+      "field": "both",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "E3_PassiveAggressive",
+    "kind": "text",
+    "estimator": "PassiveAggressive",
+    "params": {
+      "C": 0.01
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true
+      },
+      "field": "both",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "E3_RandomForest",
+    "kind": "text",
+    "estimator": "RandomForest",
+    "params": {
+      "max_features": "sqrt"
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true
+      },
+      "field": "both",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "E3_kNN",
+    "kind": "text",
+    "estimator": "kNN",
+    "params": {
+      "n_neighbors": 5
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true
+      },
+      "field": "both",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "FINAL_LR",
+    "kind": "text",
+    "estimator": "LR",
+    "params": {
+      "C": 10.0,
+      "penalty": "l2"
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          3,
+          5
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true,
+        "analyzer": "char_wb",
+        "max_features": 20000
+      },
+      "field": "text",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V0"
+  },
+  {
+    "name": "FINAL_LR_on_V4_test",
+    "kind": "text",
+    "estimator": "LR",
+    "params": {
+      "C": 10.0,
+      "penalty": "l2"
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          3,
+          5
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true,
+        "analyzer": "char_wb",
+        "max_features": 20000
+      },
+      "field": "text",
+      "consistency": false
+    },
+    "train_variant": "V0",
+    "test_variant": "V4",
+    "same_model_as": "FINAL_LR"
+  },
+  {
+    "name": "DESHORTCUT_LR_V4",
+    "kind": "text",
+    "estimator": "LR",
+    "params": {
+      "C": 10.0,
+      "penalty": "l2"
+    },
+    "features": {
+      "vectorizer": {
+        "lowercase": true,
+        "ngram_range": [
+          3,
+          5
+        ],
+        "min_df": 2,
+        "max_df": 0.9,
+        "sublinear_tf": true,
+        "analyzer": "char_wb",
+        "max_features": 20000
+      },
+      "field": "text",
+      "consistency": false
+    },
+    "train_variant": "V4",
+    "test_variant": "V4"
+  }
+]

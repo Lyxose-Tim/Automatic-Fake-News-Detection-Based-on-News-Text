@@ -1,0 +1,16 @@
+item,value,note
+dataset,"ISOT Fake News Dataset (University of Victoria, ISOT research lab)","Ahmed, Traore & Saad 2017/2018"
+source page,https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/,HTTP 200; page title: Fake News Detection Datasets | ISOT research lab
+download URL,https://onlineacademiccommunity.uvic.ca/isot/wp-content/uploads/sites/7295/2023/03/News-_dataset.zip,"direct link, no login or form"
+revision (server headers),"Last-Modified: Thu, 09 Mar 2023 00:15:12 GMT; ETag: 291c208-5f66c89d1bfa0",no versioned release; headers recorded instead
+official zip SHA256,1846d4ca7abfedb53a4f7c233489d23a0e6c8bb79e7f56fb8345c4faceae5268,43106824 bytes = Content-Length
+official Fake.csv SHA256,bebf8bcfe95678bf2c732bf413a2ce5f621af0102c82bf08083b2e5d3c693d0c,62789876 bytes; local copy IDENTICAL
+official True.csv SHA256,ba0844414a65dc6ae7402b8eee5306da24b6b56488d6767135af466c7dcb2775,53582940 bytes; local copy IDENTICAL
+license / terms,landing page states no license; ReadMe PDF is password-protected and could not be read,"used for academic evaluation only, not redistributed (user instruction); data kept in external/ only"
+FakeNewsNet PolitiFact (optional),skipped,"official repo CSV (KaiDMML/FakeNewsNet dataset/politifact_fake.csv) has only id, news_url, title, tweet_ids - no article text"
+file True.csv,ba0844414a65dc6ae7402b8eee5306da24b6b56488d6767135af466c7dcb2775,53582940 bytes; SHA256
+rows True.csv,21417,expected 21417; match True
+columns True.csv,"title,text,subject,date","expected title,text,subject,date; match True"
+file Fake.csv,bebf8bcfe95678bf2c732bf413a2ce5f621af0102c82bf08083b2e5d3c693d0c,62789876 bytes; SHA256
+rows Fake.csv,23481,expected 23481; match True
+columns Fake.csv,"title,text,subject,date","expected title,text,subject,date; match True"

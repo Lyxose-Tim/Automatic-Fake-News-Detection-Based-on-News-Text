@@ -1,0 +1,2 @@
+variant,seed,train_rows,val_rows,val_fold,val_accuracy,seconds,epoch_seconds,train_loss_by_epoch,peak_mem_mib
+T1,42,3874,972,0,0.970164609053498,142.7,45.6;45.4;45.4,0.2910;0.0669;0.0271,2563

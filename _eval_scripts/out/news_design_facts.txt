@@ -1,0 +1,74 @@
+== step1 drop empty text: 36 -> 6299
+== step2 drop dup text_norm: 241 -> 6058
+   dropped dup rows by label: {'REAL': 182, 'FAKE': 59}
+== clean label counts: {'FAKE': 3069, 'REAL': 2989}
+== unique g300 groups: 6045  rows in groups of size>1: 26
+   g300 groups with mixed labels: 0
+== remaining dup title_norm rows (keep=False): 126  title groups w/ mixed labels: 0
+   unique first-100-char groups: 5997  rows in size>1 groups: 97
+   unique first-200-char groups: 6035  rows in size>1 groups: 44
+== union(g300,title) groups: 5981  max group size: 3  rows in size>1 groups: 148
+   group size distribution: {1: 5910, 2: 65, 3: 6}
+   union groups with mixed labels: 0
+== text tokens quantiles by label
+        0.01   0.05   0.10   0.25   0.50    0.75    0.90    0.95    0.99
+label                                                                  
+FAKE   24.0   47.0   95.0  225.0  445.0   858.0  1515.0  2105.0  4156.0
+REAL   21.0  128.0  278.0  514.0  811.0  1173.0  1595.0  2059.0  3916.0
+== title tokens quantiles overall {0.5: 10.0, 0.95: 18.0, 0.99: 23.0, 1.0: 61.0}
+   text < 10 tokens: 15 {'FAKE': 12, 'REAL': 3}
+   text < 20 tokens: 53 {'FAKE': 27, 'REAL': 26}
+   text < 50 tokens: 225 {'FAKE': 158, 'REAL': 67}
+   text < 100 tokens: 437 {'FAKE': 315, 'REAL': 122}
+   share of texts with <= 300 tokens: 0.228
+   share of texts with <= 500 tokens: 0.4
+   share of texts with <= 1000 tokens: 0.721
+   share of texts with <= 2000 tokens: 0.944
+== short REAL samples (<40 tokens)
+   R| Killing Obama administration rules, dismantling Obamacare and pushing through tax reform are on the early to-do list.
+   R| On this day in 1973, J. Fred Buzhardt, a lawyer defending President Richard Nixon in the Watergate case, revealed that a key White House tape had an 18...
+   R| The move would make it easier for the Trump administration to demolish the exchanges.
+   R| The online comment fits closely with his campaign platform.
+   R| Notable names include Ray Washburne (Commerce), a Dallas-based investor, is reported to be under consideration to lead the department.
+   R| A verdict in 2017 could have sweeping consequences for tech startups.
+   R| The Manhattan billionaire made the announcement on Twitter and said he will hold a formal press conference to discuss it further on Dec. 15.
+   R| During the campaign, Trump had threatened to impose a large tariff to keep the jobs in the United States.
+== short FAKE samples (<40 tokens)
+   F| Drug and substance abuse has ruined and taken the lives of many. Substance addiction or abuse happens to be a complicated and complex disease which gradually gnaws the addict of their physical,... 
+   F| By Amanda Froelich This tree-like skyscraper is capable of growing 24 acres-worth of crops and will be powered entirely by renewable resources. By 2050, the world’s population is estimated to reach...
+   F| It should be evident if you’re following news concerning the Standing Rock protests in North Dakota that tension continues to escalate between protestors supporting the Standing Rock Sioux Tribe and..
+   F| Late last week, the US Department of Agriculture (USDA) approved two new strains of genetically engineered potatoes. The potatoes, created by JR Simplot, have been engineered to resist potato blight,.
+   F| Finally, the political revolt we’ve all been waiting for, David Stockman tells Lew Rockwell. October 28, 2016
+   F| By Vin Armani You know the state is in trouble when they’re afraid of one man with an Internet connection. The case of Julian Assange... 
+   F| Hillary Clinton can’t believe she’s losing. 
+   F| Fluoridation of public water supplies as well as the abundance of fluoride in food and dental products have become more controversial in recent years as more and more people realize that the... 
+== vocab size ngram=(1, 1) min_df=1: 67908  nnz/doc=355
+== vocab size ngram=(1, 1) min_df=2: 39540  nnz/doc=350
+== vocab size ngram=(1, 1) min_df=5: 24040  nnz/doc=343
+== vocab size ngram=(1, 2) min_df=2: 427773  nnz/doc=892
+== vocab size ngram=(1, 2) min_df=5: 146999  nnz/doc=775
+== cue shares after cleaning
+   (CNN)                                    n=292   {'FAKE': 0.0013, 'REAL': 0.0964}
+   CNN anywhere                             n=808   {'FAKE': 0.0587, 'REAL': 0.2101}
+   Reuters                                  n=152   {'FAKE': 0.0212, 'REAL': 0.0291}
+   AP                                       n=429   {'FAKE': 0.0306, 'REAL': 0.1121}
+   Fox News                                 n=570   {'FAKE': 0.0293, 'REAL': 0.1606}
+   WaPo/NYT/Politico/NPR                    n=961   {'FAKE': 0.1085, 'REAL': 0.2101}
+   URL                                      n=358   {'FAKE': 0.1092, 'REAL': 0.0077}
+   twitter handle/pic                       n=541   {'FAKE': 0.1183, 'REAL': 0.0596}
+   share-button boilerplate                 n=12    {'FAKE': 0.0039, 'REAL': 0.0}
+   starts with By/Posted                    n=224   {'FAKE': 0.0714, 'REAL': 0.0017}
+   share/tweet/email cluster                n=76    {'FAKE': 0.0248, 'REAL': 0.0}
+   comments                                 n=1137  {'FAKE': 0.1838, 'REAL': 0.1917}
+   any 4-digit year                         n=4137  {'FAKE': 0.6957, 'REAL': 0.6698}
+   month name                               n=3347  {'FAKE': 0.567, 'REAL': 0.5376}
+   known alt-site names                     n=325   {'FAKE': 0.0886, 'REAL': 0.0177}
+   curly quotes                             n=4268  {'FAKE': 0.8328, 'REAL': 0.5728}
+   has newline                              n=5507  {'FAKE': 0.8495, 'REAL': 0.9702}
+   dateline CITY —                          n=101   {'FAKE': 0.0, 'REAL': 0.0338}
+== newlines per 1000 chars by label
+         count  mean   std  min   25%   50%   75%    max
+label                                                  
+FAKE   3069.0  3.52  2.95  0.0  1.75  3.33  4.82  37.65
+REAL   2989.0  7.13  3.16  0.0  5.41  7.34  9.01  34.48
+== orig_id threshold check: max REAL 5276  min FAKE 5280

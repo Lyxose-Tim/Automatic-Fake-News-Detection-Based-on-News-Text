@@ -1,0 +1,7 @@
+check,input_a,input_b,ids_a,ids_b,tokens_a,tokens_b,identical,n_samples,n_identical
+string pair,'in  .','in .',1999 1012,1999 1012,in .,in .,True,1,1
+string pair,'in  .','in.',1999 1012,1999 1012,in .,in .,True,1,1
+string pair,'in .','in.',1999 1012,1999 1012,in .,in .,True,1,1
+string pair,'don’t',"""don't""",2123 1521 1056,2123 1005 1056,don ’ t,don ' t,False,1,0
+V4 vs TYPO(V4),V4 title + '. ' + text,TYPO(V4) title + '. ' + text,,,,,True,50,50
+V0 vs TYPO(V0) [supplementary],V0 title + '. ' + text,TYPO(V0) title + '. ' + text,,,,,False,50,12

@@ -1,0 +1,17 @@
+step,label,removed,remaining
+raw,REAL,0,21417.0
+raw,FAKE,0,23481.0
+1 drop empty text (A2),REAL,1,21416.0
+1 drop empty text (A2),FAKE,630,22851.0
+2 drop texts appearing under both labels (all copies),REAL,0,21416.0
+2 drop texts appearing under both labels (all copies),FAKE,0,22851.0
+3 internal dedup by text_norm (keep first),REAL,227,21189.0
+3 internal dedup by text_norm (keep first),FAKE,5403,17448.0
+4 cross-dataset dedup vs news_clean (text_norm[:300] or title_norm),REAL,6,21183.0
+4 cross-dataset dedup vs news_clean (text_norm[:300] or title_norm),FAKE,8,17440.0
+4a   of which: text_norm[:300] match,REAL,0,
+4b   of which: title_norm match,REAL,6,
+4c   of which: both,REAL,0,
+4a   of which: text_norm[:300] match,FAKE,0,
+4b   of which: title_norm match,FAKE,8,
+4c   of which: both,FAKE,0,

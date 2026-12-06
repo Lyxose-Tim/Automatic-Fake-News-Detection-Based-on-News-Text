@@ -1,0 +1,22 @@
+{
+  "C_best": 10.0,
+  "config": "L2|C=10",
+  "best_mean_config": "L2|C=31.62",
+  "rule": "start at the C with the highest mean CV accuracy on the L2 path; compare it pairwise with each smaller C in turn; stop when the best C is clearly better (d_mean >= 0.002 and d_mean > 2*SE); choose the smallest C that was not clearly worse (A3/C4).",
+  "decisions": [
+    {
+      "cfg_a": "L2|C=10",
+      "cfg_b": "L2|C=31.62",
+      "d_mean": 0.0014433143563828965,
+      "se": 0.001248433453352741,
+      "b_wins": false
+    },
+    {
+      "cfg_a": "L2|C=3.162",
+      "cfg_b": "L2|C=31.62",
+      "d_mean": 0.007634064692210907,
+      "se": 0.002822652021265984,
+      "b_wins": true
+    }
+  ]
+}

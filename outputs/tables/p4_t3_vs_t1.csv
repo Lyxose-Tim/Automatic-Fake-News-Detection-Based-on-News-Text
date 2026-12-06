@@ -1,0 +1,3 @@
+comparison,cfg_a,cfg_b,d_mean,se,b_wins,conclusion_rule
+"train V0, eval V0: T3cv vs T1cv",T1cv,T3cv,0.005161943751465991,0.0010363113501272306,True,参考：原文条件下 T3 是否胜出
+"train V4, eval V4: T4cv vs T2cv",T2cv,T4cv,0.009706603552314518,0.001384707557485906,True,判定：V4 训练下 T3（=T4cv）仍胜出 → T3 的优势主要来自信息量

@@ -1,0 +1,7 @@
+model,retrain_text,cv_V0,transfer_drop_mean,transfer_drop_std,retrain_drop_mean,retrain_drop_std,share_compensated
+LR FINAL,V4,0.9396,0.0491,0.012,0.0163,0.0044,0.668
+LR FINAL,MQ,0.9396,0.0491,0.012,0.0122,0.0029,0.7521
+LR FINAL,V6,0.9396,0.0491,0.012,0.0186,0.004,0.6219
+LR_matched,V4,0.9249,0.0462,0.0129,0.0233,0.0077,0.4954
+BERT T1 (T2cv),V4,0.9703,0.0885,0.0042,0.0235,0.0049,0.7343
+BERT T3 (T4cv),V4,0.9754,0.0865,0.0112,0.019,0.0038,0.7806

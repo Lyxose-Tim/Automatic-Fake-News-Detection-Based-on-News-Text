@@ -1,0 +1,15 @@
+name,value,source_tables
+test: DETECTOR V0 - FINAL_LR,0.0358,"o_confirm, final_test"
+test: DETECTOR V0 - STD V0 (F3),-0.003,"o_confirm, f3_confirm"
+test: DETECTOR V0 - ROBUST on V0 input (F3 ROBUST/V4),0.0253,"o_confirm, f3_confirm"
+test: DETECTOR MQ - STD on V4 (F3; V4 and MQ give identical token ids),0.0569,"o_confirm, f3_confirm"
+test: DETECTOR MQ - FINAL_LR on V4 test,0.0426,"o_confirm, final_test"
+test: DETECTOR M - STD M,0.0055,o_confirm
+test: DETECTOR M - ROBUST M,0.0028,o_confirm
+test: STD V0 (F3) - STD Q,0.0201,"f3_confirm, o_confirm"
+test: DETECTOR V0 - DETECTOR MQ,0.0228,o_confirm
+CV: P6 MQ - P1 MQ,0.0665,o1_summary
+CV: P6 V0 - P1 V0,-0.0004,o1_summary
+CV: P6 V0 - P4 V0,0.0083,o1_summary
+CV: P6 V0 - P6 MQ,0.0196,o1_summary
+"O3: ECE before - after (cross-fit), V0",0.0118,o3_calibration

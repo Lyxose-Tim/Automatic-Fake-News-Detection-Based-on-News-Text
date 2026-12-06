@@ -1,0 +1,17 @@
+model,item,mean,std,se,se_corr
+LR_matched,phi_content,0.01734,0.00463,0.00207,0.00311
+LR_matched,phi_quote,0.03014,0.01065,0.00476,0.00715
+LR_matched,phi_sum (V0-MQ),0.04748,0.01269,0.00567,0.00851
+LR_matched,artefact (MQ-V4),-0.00124,0.00169,0.00076,0.00113
+LR_matched,total (V0-V4),0.04624,0.01291,0.00578,0.00866
+LR_matched,single_content (V0-M),0.01197,0.00376,0.00168,0.00252
+LR_matched,single_quote (V0-Q),0.02477,0.00974,0.00436,0.00653
+LR_matched,interaction,0.01074,0.00499,0.00223,0.00335
+BERT T1,phi_content,0.04663,0.00559,0.0025,0.00375
+BERT T1,phi_quote,0.04189,0.00372,0.00166,0.0025
+BERT T1,phi_sum (V0-MQ),0.08852,0.00421,0.00188,0.00283
+BERT T1,artefact (MQ-V4),0.0,0.0,0.0,0.0
+BERT T1,total (V0-V4),0.08852,0.00421,0.00188,0.00283
+BERT T1,single_content (V0-M),0.03012,0.00683,0.00306,0.00458
+BERT T1,single_quote (V0-Q),0.02537,0.00391,0.00175,0.00262
+BERT T1,interaction,0.03303,0.00419,0.00187,0.00281

@@ -1,0 +1,7 @@
+what,original,under_corrected_SE
+E4 winner A_field,A:text,A:text
+E4 winner B_weighting,B:tfidf+sublinear,B:tfidf+sublinear
+E4 winner C_ngram,"C:char_wb(3,5)","C:word(1,1)"
+E4 winner D_max_features,D:20000,D:20000
+E4 winner E_stopwords,E:none,E:none
+E5 C_best,L2|C=10,L2|C=3.162

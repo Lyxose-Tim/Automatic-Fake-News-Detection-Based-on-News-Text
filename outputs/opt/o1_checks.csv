@@ -1,0 +1,11 @@
+check,pass
+Q(Q) == Q,True
+Q(V0) == Q,True
+Q(M) == MQ,True
+Q(MQ) == MQ,True
+V4(V0) == V4(Q) (informative),True
+V4(M) == V4(MQ) (informative),True
+"p_parts masked_dev_Q == common.masked_df(dev, Q)",True
+"p_parts masked_dev_M == common.masked_df(dev, M)",True
+"p_parts masked_dev_MQ == common.masked_df(dev, MQ)",True
+"p_parts masked_dev_V4 == common.masked_df(dev, V4)",True

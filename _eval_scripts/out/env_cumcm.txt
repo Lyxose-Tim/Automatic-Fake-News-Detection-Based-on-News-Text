@@ -1,0 +1,20 @@
+﻿== CUMCM environment (stage 1)
+python.exe: %USERPROFILE%\.conda\envs\CUMCM\python.exe
+Python 3.11.15
+torch 2.14.1+cu130 | CUDA available True | torch CUDA 13.0 | cuDNN 92400 | GPU NVIDIA GeForce RTX 4060 Laptop GPU | VRAM MiB 8188
+transformers 5.26.0 | tokenizers 0.23.3 | huggingface_hub 2.6.0
+numpy 1.26.4 | pandas 2.2.3 | scikit-learn 1.5.2 | scipy 1.13.1 | matplotlib 3.9.4
+nvidia-smi: driver 595.97, max supported CUDA 13.2 -> chose PyTorch index cu130 (newest index <= 13.2)
+install: torch 2.14.1+cu130 (wheel from https://download-r2.pytorch.org/whl/cu130/, SHA256 e98711737150b5a6451cbbfdb425abd5d1bea77f4a1a5d29c48d5ec41cd54949 verified against the official index) + transformers 5.26.0 from PyPI
+dry-run: unconstrained 'pip install transformers' would upgrade idna 3.15->3.21 and typing-extensions 4.15.0->4.16.0; all installs were therefore run with -c cumcm_constraints_before.txt (every pre-existing package pinned). Constrained dry-runs and the final package diff: 31 new packages, 0 existing packages changed (see cumcm_constraints_before.txt vs cumcm_after.txt)
+accelerate / datasets: not installed (training loop written by hand)
+model cache: %USERPROFILE%\.cache\huggingface\hub\models--distilbert-base-uncased (snapshot 12040accade4e8a0f71eabdb258fecc2e7e948be; files config.json, tokenizer.json, tokenizer_config.json, vocab.txt, model.safetensors 267954768 B, SHA256 5e3f1108... verified)
+
+== GPU smoke test (DistilBERT)
+device: NVIDIA GeForce RTX 4060 Laptop GPU  total mem 8188 MiB
+config used: per-step micro-batch 16 x grad accum 1 = effective batch 16, max_length 512, fp16 autocast + GradScaler, AdamW, clip 1.0
+step times (s): first 0.522; median of steps 4-20 0.186; mean of steps 4-20 0.186
+peak memory allocated 2563 MiB; peak reserved 2758 MiB
+estimate: ~4846 rows -> 303 optimizer steps/epoch x 3 epochs = 909 steps
+estimate one full training run: 2.8 min (training only; excludes eval and model load)
+estimate 9 runs (3 variants x 3 seeds) + 1 smoke validation run (~3877 train rows): 28 min

@@ -1,0 +1,5 @@
+check,value,threshold,pass
+max |decision(CUMCM) - decision(base)| on dev (preregistered threshold),6.33708381092557e-06,1e-06,False
+"dev label agreement CUMCM vs base (fallback, see D15)",1.0,1.0,True
+min |decision| on dev (base),0.0013233088865374,,
+max |coef - e8_top_coefs| over 60 features,3.558643824064234e-07,1e-06,True

@@ -1,0 +1,3 @@
+comparison,d_mean,d_std,se,se_corr,wins_corr (rule),wins_plain_se (reference),selected,rule
+C2 vs C1,0.0,0.000727,0.000325,0.000488,False,False,C1,"C1 is the default; C2 / C3 replace it only if d_mean >= 0.002 and d_mean > 2*se_corr; if both win, the higher CV mean"
+C3 vs C1,-0.001849,0.005379,0.002406,0.003608,False,False,C1,"C1 is the default; C2 / C3 replace it only if d_mean >= 0.002 and d_mean > 2*se_corr; if both win, the higher CV mean"

@@ -1,0 +1,4 @@
+comparison,d_mean,d_std,d_se,d_se_corr,wins,wins_corr,conclusion (rule: wins_corr)
+内容线索 φ_A: BERT T1cv − LR_matched,0.02929,0.00308,0.00138,0.00207,True,True,BERT 对该线索的依赖更大是模型本身的性质
+引号 φ_B: BERT T1cv − LR_matched,0.01175,0.00934,0.00418,0.00627,True,False,LR 与 BERT 的差异主要来自输入口径
+参考：LR_matched − FINAL_LR（V0 训练 / V0 验证，输入口径本身的影响，不做判定）,-0.01466,0.0084,0.00376,0.00564,False,False,—

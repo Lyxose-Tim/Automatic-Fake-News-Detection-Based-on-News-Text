@@ -1,0 +1,7 @@
+scope,w,logloss_on_selection_folds,check_e6_oof_matches_FINAL_maxdiff,check_sigmoid_vs_predict_proba_maxdiff
+cross-fit for fold 0 (selected on other 4 folds),0.85,0.0690362933454936,4.480980200227691e-07,0.0
+cross-fit for fold 1 (selected on other 4 folds),0.85,0.0687798430900627,4.480980200227691e-07,0.0
+cross-fit for fold 2 (selected on other 4 folds),0.85,0.0761745767079892,4.480980200227691e-07,0.0
+cross-fit for fold 3 (selected on other 4 folds),0.85,0.0726703695977527,4.480980200227691e-07,0.0
+cross-fit for fold 4 (selected on other 4 folds),0.85,0.0674417112788924,4.480980200227691e-07,0.0
+final (all 5 folds of OOF predictions; used for delivery if C2 is selected),0.85,0.070821272082652,4.480980200227691e-07,0.0

@@ -1,0 +1,163 @@
+[
+ {
+  "line": "The Associated Press contributed to this report.",
+  "rate_fake": 0.0,
+  "rate_real": 0.0358,
+  "n_fake": 0,
+  "n_real": 107
+ },
+ {
+  "line": "Email",
+  "rate_fake": 0.029,
+  "rate_real": 0.0,
+  "n_fake": 89,
+  "n_real": 0
+ },
+ {
+  "line": "Print",
+  "rate_fake": 0.0127,
+  "rate_real": 0.0,
+  "n_fake": 39,
+  "n_real": 0
+ },
+ {
+  "line": "Howard Kurtz is a Fox News analyst and the host of \"MediaBuzz\" (Sundays 11 a.m. and 5 p.m. ET). He is the author of five books and is based in Washington. Follow him at @HowardKurtz. Click here for more information on Howard Kurtz.",
+  "rate_fake": 0.0,
+  "rate_real": 0.009,
+  "n_fake": 0,
+  "n_real": 27
+ },
+ {
+  "line": "We Are Change",
+  "rate_fake": 0.0088,
+  "rate_real": 0.0,
+  "n_fake": 27,
+  "n_real": 0
+ },
+ {
+  "line": "Source",
+  "rate_fake": 0.0088,
+  "rate_real": 0.0,
+  "n_fake": 27,
+  "n_real": 0
+ },
+ {
+  "line": "Comments",
+  "rate_fake": 0.0085,
+  "rate_real": 0.0,
+  "n_fake": 26,
+  "n_real": 0
+ },
+ {
+  "line": "We encourage you to share and republish our reports, analyses, breaking news and videos ( Click for details ).",
+  "rate_fake": 0.0081,
+  "rate_real": 0.0,
+  "n_fake": 25,
+  "n_real": 0
+ },
+ {
+  "line": "Share:",
+  "rate_fake": 0.0081,
+  "rate_real": 0.0,
+  "n_fake": 25,
+  "n_real": 0
+ },
+ {
+  "line": "0 Add Comment",
+  "rate_fake": 0.0072,
+  "rate_real": 0.0,
+  "n_fake": 22,
+  "n_real": 0
+ },
+ {
+  "line": "FOR ENTIRE ARTICLE CLICK LINK",
+  "rate_fake": 0.0068,
+  "rate_real": 0.0,
+  "n_fake": 21,
+  "n_real": 0
+ },
+ {
+  "line": "Read more from Dana Milbank’s archive, follow him on Twitter or subscribe to his updates on Facebook.",
+  "rate_fake": 0.0,
+  "rate_real": 0.0067,
+  "n_fake": 0,
+  "n_real": 20
+ },
+ {
+  "line": "How SNL's 'the bubble' sketch about polarization is all too true",
+  "rate_fake": 0.0,
+  "rate_real": 0.0067,
+  "n_fake": 0,
+  "n_real": 20
+ },
+ {
+  "line": "Leave a reply",
+  "rate_fake": 0.0065,
+  "rate_real": 0.0,
+  "n_fake": 20,
+  "n_real": 0
+ },
+ {
+  "line": "Sources:",
+  "rate_fake": 0.0062,
+  "rate_real": 0.0,
+  "n_fake": 19,
+  "n_real": 0
+ },
+ {
+  "line": "by Yves Smith",
+  "rate_fake": 0.0062,
+  "rate_real": 0.0,
+  "n_fake": 19,
+  "n_real": 0
+ },
+ {
+  "line": "{snip}",
+  "rate_fake": 0.0059,
+  "rate_real": 0.0,
+  "n_fake": 18,
+  "n_real": 0
+ },
+ {
+  "line": "Follow us on Facebook!",
+  "rate_fake": 0.0059,
+  "rate_real": 0.0,
+  "n_fake": 18,
+  "n_real": 0
+ },
+ {
+  "line": "Donate!",
+  "rate_fake": 0.0059,
+  "rate_real": 0.0,
+  "n_fake": 18,
+  "n_real": 0
+ },
+ {
+  "line": "0 comments",
+  "rate_fake": 0.0059,
+  "rate_real": 0.0,
+  "n_fake": 18,
+  "n_real": 0
+ },
+ {
+  "line": "Follow us on Twitter!",
+  "rate_fake": 0.0059,
+  "rate_real": 0.0,
+  "n_fake": 18,
+  "n_real": 0
+ },
+ {
+  "line": "We believe Christians need and deserve their own global news network to keep the worldwide Church informed, and to offer Christians a positive alternative to the anti-Christian bigotry of the mainstream news media Top Stories",
+  "rate_fake": 0.0052,
+  "rate_real": 0.0,
+  "n_fake": 16,
+  "n_real": 0
+ },
+ {
+  "line": "You must be logged in to post a comment Login WHAT'S HOT",
+  "rate_fake": 0.0052,
+  "rate_real": 0.0,
+  "n_fake": 16,
+  "n_real": 0
+ }
+]

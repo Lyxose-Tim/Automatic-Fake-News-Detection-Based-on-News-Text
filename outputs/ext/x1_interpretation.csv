@@ -1,0 +1,3 @@
+rule,result,detail
+V0 flag: any mask-rule hit rate > 0.90 in a class,V0 results flagged as possibly source-shortcut driven,"MASK_V1[8]: FAKE 0.0003, REAL 0.9907; MASK_V1[9]: FAKE 0.012, REAL 0.9977; MASK_V3[2]: FAKE 0.415, REAL 0.935; dateline (Reuters) -: FAKE 0.0, REAL 0.9867"
+"detector more robust across sources: MQ, detector vs STD (seed 42) McNemar p < 0.05 and higher accuracy",holds,"acc detector 0.8775, STD 0.8632, p = 5.02e-05"

@@ -1,0 +1,55 @@
+group,rule,pattern,applies_to,rate_fake,rate_real,n_fake,n_real
+V1,MASK_V1[0],(?<![^\n])[^\S\n]*The\s+Associated\s+Press\s+contributed\s+to\s+this\s+report\.[^\S\n]*(?![^\n]),title+text,0.0,0.0358,0,107
+V1,MASK_V1[1],"(?<![^\n])[^\S\n]*Howard\s+Kurtz\s+is\s+a\s+Fox\s+News\s+analyst\s+and\s+the\s+host\s+of\s+[""“”]MediaBuzz[""“”]\s+\(Sundays\s+11\s+a\.m\.\s+and\s+5\s+p\.m\.\s+ET\)\.\s+He\s+is\s+the\s+author\s+of\s+five\s+books\s+and\s+is\s+based\s+in\s+Washington\.\s+Follow\s+him\s+at\s+@HowardKurtz\.\s+Click\s+here\s+for\s+more\s+information\s+on\s+Howard\s+Kurtz\.[^\S\n]*(?![^\n])",title+text,0.0,0.009,0,27
+V1,MASK_V1[2],(?<![^\n])[^\S\n]*We\s+Are\s+Change[^\S\n]*(?![^\n]),title+text,0.0088,0.0,27,0
+V1,MASK_V1[3],"(?<![^\n])[^\S\n]*Read\s+more\s+from\s+Dana\s+Milbank['‘’]s\s+archive,\s+follow\s+him\s+on\s+Twitter\s+or\s+subscribe\s+to\s+his\s+updates\s+on\s+Facebook\.[^\S\n]*(?![^\n])",title+text,0.0,0.0067,0,20
+V1,MASK_V1[4],(?<![^\n])[^\S\n]*by\s+Yves\s+Smith[^\S\n]*(?![^\n]),title+text,0.0062,0.0,19,0
+V1,MASK_V1[5],"(?<![^\n])[^\S\n]*We\s+believe\s+Christians\s+need\s+and\s+deserve\s+their\s+own\s+global\s+news\s+network\s+to\s+keep\s+the\s+worldwide\s+Church\s+informed,\s+and\s+to\s+offer\s+Christians\s+a\s+positive\s+alternative\s+to\s+the\s+anti\-Christian\s+bigotry\s+of\s+the\s+mainstream\s+news\s+media\s+Top\s+Stories[^\S\n]*(?![^\n])",title+text,0.0052,0.0,16,0
+V1,MASK_V1[6],\(CNN\),title+text,0.0013,0.0964,4,288
+V1,MASK_V1[7],\bCNN\b,title+text,0.059,0.2101,181,628
+V1,MASK_V1[8],\(Reuters\),title+text,0.0007,0.0033,2,10
+V1,MASK_V1[9],\bReuters\b,title+text,0.0212,0.0291,65,87
+V1,MASK_V1[10],\bAP\b,title+text,0.0209,0.0264,64,79
+V1,MASK_V1[11],Associated Press,title+text,0.0153,0.1034,47,309
+V1,MASK_V1[12],Fox News,title+text,0.0293,0.1616,90,483
+V1,MASK_V1[13],Washington Post,title+text,0.0427,0.1,131,299
+V1,MASK_V1[14],New York Times,title+text,0.0652,0.0907,200,271
+V1,MASK_V1[15],Politico,title+text,0.0147,0.0405,45,121
+V1,MASK_V1[16],\bNPR\b,title+text,0.0042,0.0258,13,77
+V1,MASK_V1[17],Infowars,title+text,0.0091,0.0007,28,2
+V1,MASK_V1[18],Breitbart,title+text,0.0121,0.0114,37,34
+V1,MASK_V1[19],Activist Post,title+text,0.0007,0.0,2,0
+V1,MASK_V1[20],Natural News,title+text,0.0065,0.0,20,0
+V1,MASK_V1[21],Zero Hedge,title+text,0.0111,0.0,34,0
+V1,MASK_V1[22],21st Century Wire,title+text,0.0013,0.0,4,0
+V1,MASK_V1[23],\bRT\b,title+text,0.0274,0.0007,84,2
+V1,MASK_V1[24],Sputnik,title+text,0.0114,0.0007,35,2
+V1,MASK_V1_HEAD[0],"^\s*[A-Z ,.]{3,40}\s*(—|--|-)\s",text,0.0,0.0338,0,101
+V1,MASK_V1_HEAD[1],"^\s*(By|Posted by|Posted on)\b[^\n.]{0,80}",text,0.0714,0.0017,219,5
+V2,MASK_V2[0],<[^>]+>,title+text,0.0065,0.0,20,0
+V2,MASK_V2[1],(?<![^\n])[^\S\n]*Email[^\S\n]*(?![^\n]),title+text,0.029,0.0,89,0
+V2,MASK_V2[2],(?<![^\n])[^\S\n]*Print[^\S\n]*(?![^\n]),title+text,0.0127,0.0,39,0
+V2,MASK_V2[3],(?<![^\n])[^\S\n]*Source[^\S\n]*(?![^\n]),title+text,0.0088,0.0,27,0
+V2,MASK_V2[4],(?<![^\n])[^\S\n]*Comments[^\S\n]*(?![^\n]),title+text,0.0085,0.0,26,0
+V2,MASK_V2[5],"(?<![^\n])[^\S\n]*We\s+encourage\s+you\s+to\s+share\s+and\s+republish\s+our\s+reports,\s+analyses,\s+breaking\s+news\s+and\s+videos\s+\(\s+Click\s+for\s+details\s+\)\.[^\S\n]*(?![^\n])",title+text,0.0081,0.0,25,0
+V2,MASK_V2[6],(?<![^\n])[^\S\n]*Share:[^\S\n]*(?![^\n]),title+text,0.0081,0.0,25,0
+V2,MASK_V2[7],(?<![^\n])[^\S\n]*0\s+Add\s+Comment[^\S\n]*(?![^\n]),title+text,0.0072,0.0,22,0
+V2,MASK_V2[8],(?<![^\n])[^\S\n]*FOR\s+ENTIRE\s+ARTICLE\s+CLICK\s+LINK[^\S\n]*(?![^\n]),title+text,0.0068,0.0,21,0
+V2,MASK_V2[9],(?<![^\n])[^\S\n]*How\s+SNL['‘’]s\s+['‘’]the\s+bubble['‘’]\s+sketch\s+about\s+polarization\s+is\s+all\s+too\s+true[^\S\n]*(?![^\n]),title+text,0.0,0.0067,0,20
+V2,MASK_V2[10],(?<![^\n])[^\S\n]*Leave\s+a\s+reply[^\S\n]*(?![^\n]),title+text,0.0065,0.0,20,0
+V2,MASK_V2[11],(?<![^\n])[^\S\n]*Sources:[^\S\n]*(?![^\n]),title+text,0.0062,0.0,19,0
+V2,MASK_V2[12],(?<![^\n])[^\S\n]*\{snip\}[^\S\n]*(?![^\n]),title+text,0.0059,0.0,18,0
+V2,MASK_V2[13],(?<![^\n])[^\S\n]*Follow\s+us\s+on\s+Facebook![^\S\n]*(?![^\n]),title+text,0.0059,0.0,18,0
+V2,MASK_V2[14],(?<![^\n])[^\S\n]*Donate![^\S\n]*(?![^\n]),title+text,0.0059,0.0,18,0
+V2,MASK_V2[15],(?<![^\n])[^\S\n]*0\s+comments[^\S\n]*(?![^\n]),title+text,0.0059,0.0,18,0
+V2,MASK_V2[16],(?<![^\n])[^\S\n]*Follow\s+us\s+on\s+Twitter![^\S\n]*(?![^\n]),title+text,0.0059,0.0,18,0
+V2,MASK_V2[17],(?<![^\n])[^\S\n]*You\s+must\s+be\s+logged\s+in\s+to\s+post\s+a\s+comment\s+Login\s+WHAT['‘’]S\s+HOT[^\S\n]*(?![^\n]),title+text,0.0052,0.0,16,0
+V2,MASK_V2[18],https?://\S+|www\.\S+,title+text,0.1092,0.0077,335,23
+V2,MASK_V2[19],pic\.twitter\.com/\S+,title+text,0.045,0.002,138,6
+V2,MASK_V2[20],@\w+,title+text,0.1157,0.0592,355,177
+V2,MASK_V2[21],Google Pinterest Digg Linkedin Reddit Stumbleupon Print Delicious Pocket Tumblr,title+text,0.0039,0.0,12,0
+V2,MASK_V2[22],Advertisement,title+text,0.0228,0.0,70,0
+V2,QUOTE_MAP,[“”‘’],title+text,0.8452,0.5875,2594,1756
+V3,MASK_V3[0],\b(19|20)\d{2}\b,title+text,0.6993,0.6765,2146,2022
+V3,MASK_V3[1],\b(January|February|March|April|May|June|July|August|September|October|November|December)\b,title+text,0.5709,0.5393,1752,1612
+V3,MASK_V3[2],\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b,title+text,0.2913,0.7032,894,2102

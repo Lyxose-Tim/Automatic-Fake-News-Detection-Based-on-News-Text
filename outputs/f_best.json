@@ -1,0 +1,144 @@
+{
+  "vectorizer": {
+    "lowercase": true,
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 2,
+    "max_df": 0.9,
+    "sublinear_tf": true,
+    "analyzer": "char_wb",
+    "max_features": 20000
+  },
+  "field": "text",
+  "consistency": false,
+  "C_used_in_E4": 100.0,
+  "winners": {
+    "A_field": "A:text",
+    "B_weighting": "B:tfidf+sublinear",
+    "C_ngram": "C:char_wb(3,5)",
+    "D_max_features": "D:20000",
+    "E_stopwords": "E:none"
+  },
+  "rule": "per factor group: start from the simplest config; a more complex config replaces the current one only if paired fold differences give d_mean >= 0.002 and d_mean > 2*SE (A3/C4). F_best = REF with each factor replaced by its group winner.",
+  "decisions": [
+    {
+      "group": "A_field",
+      "cfg_a": "A:title",
+      "cfg_b": "A:text",
+      "d_mean": 0.1723360839250304,
+      "se": 0.005647410449204798,
+      "b_wins": true,
+      "chosen_after_step": "A:text"
+    },
+    {
+      "group": "A_field",
+      "cfg_a": "A:text",
+      "cfg_b": "A:title+text",
+      "d_mean": 0.0008364783897311101,
+      "se": 0.002050739448934445,
+      "b_wins": false,
+      "chosen_after_step": "A:text"
+    },
+    {
+      "group": "A_field",
+      "cfg_a": "A:text",
+      "cfg_b": "A:title+text+consistency",
+      "d_mean": 0.0033220324527175383,
+      "se": 0.0028990492824279455,
+      "b_wins": false,
+      "chosen_after_step": "A:text"
+    },
+    {
+      "group": "B_weighting",
+      "cfg_a": "B:binary",
+      "cfg_b": "B:count",
+      "d_mean": -0.0033205398835796317,
+      "se": 0.005788497642674754,
+      "b_wins": false,
+      "chosen_after_step": "B:tfidf+sublinear"
+    },
+    {
+      "group": "B_weighting",
+      "cfg_a": "B:binary",
+      "cfg_b": "B:tfidf",
+      "d_mean": -2.3881106206968815e-05,
+      "se": 0.005030238895594589,
+      "b_wins": false,
+      "chosen_after_step": "B:tfidf+sublinear"
+    },
+    {
+      "group": "B_weighting",
+      "cfg_a": "B:binary",
+      "cfg_b": "B:tfidf+sublinear",
+      "d_mean": 0.007218064351052234,
+      "se": 0.0022318139737696153,
+      "b_wins": true,
+      "chosen_after_step": "B:tfidf+sublinear"
+    },
+    {
+      "group": "C_ngram",
+      "cfg_a": "C:word(1,1)",
+      "cfg_b": "C:word(1,2)",
+      "d_mean": 0.00018934305635514014,
+      "se": 0.003152390538402759,
+      "b_wins": false,
+      "chosen_after_step": "C:char_wb(3,5)"
+    },
+    {
+      "group": "C_ngram",
+      "cfg_a": "C:word(1,1)",
+      "cfg_b": "C:word(1,3)",
+      "d_mean": -0.0014597326169001335,
+      "se": 0.002303126122404704,
+      "b_wins": false,
+      "chosen_after_step": "C:char_wb(3,5)"
+    },
+    {
+      "group": "C_ngram",
+      "cfg_a": "C:word(1,1)",
+      "cfg_b": "C:char_wb(3,5)",
+      "d_mean": 0.009700633275762805,
+      "se": 0.004711268801240491,
+      "b_wins": true,
+      "chosen_after_step": "C:char_wb(3,5)"
+    },
+    {
+      "group": "D_max_features",
+      "cfg_a": "D:1000",
+      "cfg_b": "D:5000",
+      "d_mean": 0.038168830891916694,
+      "se": 0.0026423440029491995,
+      "b_wins": true,
+      "chosen_after_step": "D:20000"
+    },
+    {
+      "group": "D_max_features",
+      "cfg_a": "D:5000",
+      "cfg_b": "D:20000",
+      "d_mean": 0.0074342736518902,
+      "se": 0.0022304373223621483,
+      "b_wins": true,
+      "chosen_after_step": "D:20000"
+    },
+    {
+      "group": "D_max_features",
+      "cfg_a": "D:20000",
+      "cfg_b": "D:unlimited",
+      "d_mean": -0.000824537836627659,
+      "se": 0.001190995125184944,
+      "b_wins": false,
+      "chosen_after_step": "D:20000"
+    },
+    {
+      "group": "E_stopwords",
+      "cfg_a": "E:none",
+      "cfg_b": "E:english",
+      "d_mean": -0.0024751060790208614,
+      "se": 0.0023974058718198585,
+      "b_wins": false,
+      "chosen_after_step": "E:none"
+    }
+  ]
+}

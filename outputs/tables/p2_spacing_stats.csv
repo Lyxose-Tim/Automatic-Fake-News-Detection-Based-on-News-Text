@@ -1,0 +1,9 @@
+variant,label,n_docs,space_punct_per_1k_chars_mean,space_punct_per_1k_chars_median,share_docs_with_any
+V0,FAKE,2447,0.6144,0.2857,0.5966
+V0,REAL,2399,0.0667,0.0,0.1917
+V4,FAKE,2447,1.0655,0.7058,0.7507
+V4,REAL,2399,0.6771,0.5263,0.8378
+V5,FAKE,2447,0.0,0.0,0.0
+V5,REAL,2399,0.0,0.0,0.0
+V6,FAKE,2447,0.0,0.0,0.0
+V6,REAL,2399,0.0,0.0,0.0

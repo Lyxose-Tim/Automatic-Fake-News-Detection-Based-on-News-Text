@@ -1,0 +1,8 @@
+config,eval_text,accuracy_mean,accuracy_std,f1_macro_mean
+LR_matched train:V0,V0,0.9249,0.01259,0.92478
+LR_matched train:V0,Q,0.90013,0.00617,0.8998
+LR_matched train:V0,M,0.91293,0.01264,0.91282
+LR_matched train:V0,MQ,0.87742,0.00255,0.87677
+LR_matched train:V0,V4,0.87866,0.00279,0.87809
+LR_matched train:V4,V4,0.90157,0.01119,0.9014
+"LR_matched - FINAL_LR (train V0, eval V0)",V0,-0.01466,0.0084,

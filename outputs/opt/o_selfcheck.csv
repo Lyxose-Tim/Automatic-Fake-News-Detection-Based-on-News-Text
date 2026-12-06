@@ -1,0 +1,2 @@
+check,value,losses_s12,losses_general
+"train_general vs s12.train, 64 samples, 3 epochs: max |train loss diff|",1.9073486328125e-05,0.690186;0.638947;0.605286,0.690186;0.638927;0.605289

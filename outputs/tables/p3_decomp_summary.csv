@@ -1,0 +1,12 @@
+model,item,kind,mean,std
+FINAL_LR (train V0),acc(V0),accuracy,0.9396,0.0121
+FINAL_LR (train V0),acc(Q),accuracy,0.9131,0.0082
+FINAL_LR (train V0),acc(M),accuracy,0.9249,0.0109
+FINAL_LR (train V0),acc(MQ),accuracy,0.8871,0.0033
+FINAL_LR (train V0),acc(V4),accuracy,0.8904,0.003
+FINAL_LR (train V0),content = acc(V0) - acc(M),drop,0.0147,0.006
+FINAL_LR (train V0),quote = acc(V0) - acc(Q),drop,0.0264,0.0074
+FINAL_LR (train V0),content+quote = acc(V0) - acc(MQ),drop,0.0524,0.0132
+FINAL_LR (train V0),artefact = acc(MQ) - acc(V4),drop,-0.0033,0.0021
+FINAL_LR (train V0),total = acc(V0) - acc(V4),drop,0.0491,0.012
+FINAL config retrained on MQ,acc(same:MQ),accuracy,0.9274,0.0107

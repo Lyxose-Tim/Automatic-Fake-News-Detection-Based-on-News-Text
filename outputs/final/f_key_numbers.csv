@@ -1,0 +1,9 @@
+name,value,source_tables
+"F3: STD (V0, mean of 3 seeds) - FINAL_LR (test)",0.0388,"f3_confirm, final_test"
+"F3: STD on V0 - STD on V4 (test, means)",0.0828,f3_confirm
+F3: ROBUST on V4 - FINAL_LR on V4 test,0.0402,"f3_confirm, final_test"
+F3: ROBUST on V4 - DESHORTCUT_LR_V4 (test),0.0146,"f3_confirm, final_test"
+"F3: ROBUST on V4 - STD on V4 (test, means)",0.0545,f3_confirm
+"F3: STD on V0 - ROBUST on V0 (test, means)",0.0105,f3_confirm
+F1: C1 CV - FINAL_LR CV (L2|C=10),0.0359,"f1_candidates_summary, e5_path_summary"
+"F1/P4: T4cv (ROBUST recipe, CV on V4) - LR same:V4 (CV)",0.0332,"p4_bert_cv_summary, e6_summary"

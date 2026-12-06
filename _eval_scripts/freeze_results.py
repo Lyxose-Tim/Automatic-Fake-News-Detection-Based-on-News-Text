@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+"""结果冻结：计算 outputs/tables/、outputs/figures/ 下全部文件与 RESULTS.md 的 SHA256，写入 outputs/logs/results_freeze.txt。
+用法: python -I freeze_results.py <fake_news_dir> [verify]"""
+import sys, hashlib, datetime
+from pathlib import Path
+
+root = Path(sys.argv[1])
+if len(sys.argv) > 2 and sys.argv[2] == "verify-v2-data":
+    # O 阶段：v2 快照中 outputs/final/**（表格与模型文件）必须不变；deliver/** 与 RESULTS.md 按要求更新，哈希预期改变
+    o2 = root / "outputs" / "logs" / "results_freeze_v2.txt"
+    old = [l for l in o2.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
+    keep = [l for l in old if l.split("  ", 1)[1].startswith("outputs/final/")]
+    bad = [l for l in keep if not (root / l.split("  ", 1)[1]).exists()
+           or hashlib.sha256((root / l.split("  ", 1)[1]).read_bytes()).hexdigest() != l.split("  ", 1)[0]]
+    changed = [l.split("  ", 1)[1] for l in old if not l.split("  ", 1)[1].startswith("outputs/final/")
+               and (not (root / l.split("  ", 1)[1]).exists()
+                    or hashlib.sha256((root / l.split("  ", 1)[1]).read_bytes()).hexdigest() != l.split("  ", 1)[0])]
+    assert not bad, f"v2 outputs/final files changed: {bad[:5]}"
+    print("V2 DATA VERIFIED:", len(keep), "outputs/final files unchanged; updated deliver/RESULTS files:", changed)
+    sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "verify-v3-data":
+    # X 阶段：v3 快照中 outputs/opt/**（表格与模型文件）与 deliver/** 必须不变；RESULTS.md 按要求更新
+    o3 = root / "outputs" / "logs" / "snapshot_v3.txt"
+    old = [l for l in o3.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
+    # Y 阶段起 deliver/model_card.md 按用户要求更新（D18），不再参与比对
+    keep = [l for l in old if not l.endswith("  RESULTS.md") and not l.endswith("  deliver/model_card.md")]
+    bad = [l for l in keep if not (root / l.split("  ", 1)[1]).exists()
+           or hashlib.sha256((root / l.split("  ", 1)[1]).read_bytes()).hexdigest() != l.split("  ", 1)[0]]
+    assert not bad, f"v3 data files changed: {bad[:5]}"
+    print("V3 DATA VERIFIED:", len(keep), "outputs/opt + deliver files unchanged (RESULTS.md, model_card.md updated as required)")
+    sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
+    # Y 阶段：v4 中 outputs/ext/** 的已有文件必须不变；RESULTS.md、FIGURES_v3.md、README_run.md 按要求更新
+    o4 = root / "outputs" / "logs" / "snapshot_v4.txt"
+    old = [l for l in o4.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
+    keep = [l for l in old if l.split("  ", 1)[1].startswith("outputs/ext/")]
+    bad = [l for l in keep if not (root / l.split("  ", 1)[1]).exists()
+           or hashlib.sha256((root / l.split("  ", 1)[1]).read_bytes()).hexdigest() != l.split("  ", 1)[0]]
+    assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
+    print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
+    sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v5":
+    fs = sorted(p for p in (root / "outputs" / "ext").rglob("*") if p.is_file()) + \
+        [root / "RESULTS.md", root / "outputs" / "figures" / "FIGURES_v3.md", root / "README_run.md", root / "deliver" / "model_card.md"]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    o5 = root / "outputs" / "logs" / "snapshot_v5.txt"
+    head = [f"# milestone snapshot v5 (Y stage: seed-level supplement + consistency) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files: outputs/ext/**, RESULTS.md, FIGURES_v3.md, README_run.md, deliver/model_card.md (SHA256)"]
+    o5.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v5", len(ls), "files ->", o5)
+    sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v4":
+    # 里程碑快照 v4（X 阶段，最后一轮实验）：outputs/ext/**、RESULTS.md、FIGURES_v3.md、README_run.md
+    fs = sorted(p for p in (root / "outputs" / "ext").rglob("*") if p.is_file()) + \
+        [root / "RESULTS.md", root / "outputs" / "figures" / "FIGURES_v3.md", root / "README_run.md"]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    o4 = root / "outputs" / "logs" / "snapshot_v4.txt"
+    head = [f"# milestone snapshot v4 (X stage, last experiments) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files: outputs/ext/**, RESULTS.md, outputs/figures/FIGURES_v3.md, README_run.md (SHA256); "
+            "earlier: results_freeze.txt (v1), results_freeze_v2.txt (v2), snapshot_v3.txt (v3)"]
+    o4.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v4", len(ls), "files ->", o4)
+    sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v3":
+    # 里程碑快照 v3（不是冻结）：outputs/opt/**（含模型权重）、deliver/** 与 RESULTS.md
+    fs = sorted(p for d in ("outputs/opt", "deliver") for p in (root / d).rglob("*") if p.is_file()
+                and "__pycache__" not in p.parts) + [root / "RESULTS.md"]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    o3 = root / "outputs" / "logs" / "snapshot_v3.txt"
+    head = [f"# milestone snapshot v3 (O stage; not a freeze) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files: outputs/opt/**, deliver/**, RESULTS.md (SHA256); earlier: results_freeze.txt (v1), results_freeze_v2.txt (v2)"]
+    o3.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v3", len(ls), "files ->", o3)
+    sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v2":
+    # v2：outputs/final/（含模型权重）、deliver/ 与 RESULTS.md
+    fs = sorted(p for d in ("outputs/final", "deliver") for p in (root / d).rglob("*") if p.is_file()
+                and "__pycache__" not in p.parts) + [root / "RESULTS.md"]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    o2 = root / "outputs" / "logs" / "results_freeze_v2.txt"
+    head = [f"# results frozen (v2, final delivery) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files: outputs/final/**, deliver/**, RESULTS.md (SHA256); v1 = results_freeze.txt"]
+    o2.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("frozen v2", len(ls), "files ->", o2)
+    sys.exit(0)
+files = sorted(list((root / "outputs" / "tables").glob("*")) + list((root / "outputs" / "figures").glob("*"))) \
+    + [root / "RESULTS.md"]
+files = [f for f in files if f.is_file()]
+lines = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in files]
+out = root / "outputs" / "logs" / "results_freeze.txt"
+if len(sys.argv) > 2 and sys.argv[2] == "verify":
+    old = [l for l in out.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
+    assert old == lines, "frozen results changed!"
+    print("FREEZE VERIFIED:", len(lines), "files unchanged")
+elif len(sys.argv) > 2 and sys.argv[2] == "verify-v1-data":
+    # 最终交付阶段：v1 的表格与图必须不变；RESULTS.md 按要求新增第 10 节，哈希预期改变（新哈希记入 v2）
+    old = [l for l in out.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
+    keep = lambda ls: [l for l in ls if not l.endswith("  RESULTS.md")]
+    cur = {l.split("  ", 1)[1]: l for l in lines}
+    missing = [l for l in keep(old) if l.split("  ", 1)[1] not in cur or cur[l.split("  ", 1)[1]] != l]
+    extra = sorted(set(cur) - {l.split("  ", 1)[1] for l in old})
+    assert not missing, f"v1 frozen files changed: {missing[:5]}"
+    print("V1 DATA VERIFIED:", len(keep(old)), "tables/figures unchanged; files added since v1:", extra)
+else:
+    head = [f"# results frozen at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(lines)} files: outputs/tables/*, outputs/figures/*, RESULTS.md (SHA256)"]
+    out.write_text("\n".join(head + lines) + "\n", encoding="utf-8")
+    print("frozen", len(lines), "files ->", out)

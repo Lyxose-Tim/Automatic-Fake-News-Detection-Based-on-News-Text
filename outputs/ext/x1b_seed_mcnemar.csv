@@ -1,0 +1,10 @@
+input,detector_seed,std_seed,acc_detector,acc_std,detector_right_std_wrong,detector_wrong_std_right,mcnemar_p,detector_higher,significant_0.05,rule_seed_level
+MQ,42,42,0.8775,0.8631666666666666,264,178,5.015691959518446e-05,True,True,not seed-level robust: overlap between seeds
+MQ,42,43,0.8775,0.9033333333333333,146,301,1.8688203884259759e-13,False,True,not seed-level robust: overlap between seeds
+MQ,42,44,0.8775,0.9031666666666667,165,319,2.3256916962191967e-12,False,True,not seed-level robust: overlap between seeds
+MQ,43,42,0.9008333333333334,0.8631666666666666,351,125,6.958655396657716e-26,True,True,not seed-level robust: overlap between seeds
+MQ,43,43,0.9008333333333334,0.9033333333333333,172,187,0.4600204512936057,False,False,not seed-level robust: overlap between seeds
+MQ,43,44,0.9008333333333334,0.9031666666666667,247,261,0.5641297553081173,False,False,not seed-level robust: overlap between seeds
+MQ,44,42,0.902,0.8631666666666666,376,143,3.5743013139879576e-25,True,True,not seed-level robust: overlap between seeds
+MQ,44,43,0.902,0.9033333333333333,204,212,0.7314913762828406,False,False,not seed-level robust: overlap between seeds
+MQ,44,44,0.902,0.9031666666666667,190,197,0.7604138838720821,False,False,not seed-level robust: overlap between seeds

@@ -1,0 +1,43 @@
+name,value,source_tables
+E2: L2a - L2c (duplicates + plain KFold),0.008,e2_summary
+"E2: L2b - L2c (plain KFold, deduplicated)",0.0033,e2_summary
+E6: V0 - V4 (same-variant CV),0.0163,e6_summary
+E6: V0 - transfer V0->V4 (CV),0.0491,e6_summary
+E6: V0 - truncate:50 (CV),0.0433,e6_summary
+E5: L2 val acc C=10 - C=0.01,0.0824,e5_path_summary
+E5: L1 C=100 - L2 C=10 (val acc),0.0091,e5_path_summary
+E5: learning curve 100% - 80%,0.0047,e5_learning_curve
+E5: learning curve 100% - 10%,0.0423,e5_learning_curve
+E7: FINAL_LR (V0 test) - FINAL_LR on V4 test,0.0297,final_test
+E7: FINAL_LR - DESHORTCUT_LR_V4,0.0041,final_test
+E7: E3_PassiveAggressive - FINAL_LR,0.0066,final_test
+E9: TextCNN mean - FINAL_LR (test),-0.0171,"final_test_textcnn, final_test"
+E10: T1 mean - FINAL_LR (test),0.0308,"e10_summary, final_test"
+E10: T3 mean - T1 mean (test),0.008,e10_summary
+E10: T1 mean - T1->V4 test mean,0.091,e10_summary
+E10: T2 mean - DESHORTCUT_LR_V4 (both V4 train/test),0.0088,"e10_summary, final_test"
+E10: T1->V4 test mean - FINAL_LR on V4 test,-0.0305,"e10_summary, final_test"
+P1: best config (mf=100000|C=100) - F_best (mf=20000|C=10),0.007,p1_interaction_summary
+"P2: V0 - transfer V0->V4 (CV, original masks)",0.0491,p2_typo_summary
+"P2: V5 - transfer V5->V6 (CV, after TYPO)",0.0124,p2_typo_summary
+P2: transfer drop V0->V4 minus transfer drop V5->V6,0.0367,p2_typo_summary
+P2: V5 - V0 (same-variant CV),-0.007,p2_typo_summary
+P2: V6 - V4 (same-variant CV),-0.0023,p2_typo_summary
+P2: V5 - V6 (same-variant CV),0.0116,p2_typo_summary
+P3: LR content+quote - (content + quote) [interaction],0.0113,p3_decomp_summary
+P3: LR acc(same:MQ) - acc(V4 same-variant CV),0.0041,"p3_decomp_summary, e6_summary"
+P4: BERT T1cv content+quote - (content + quote) [interaction],0.033,p4_bert_decomp
+P4: BERT T3cv total drop - T1cv total drop,-0.002,p4_bert_decomp
+P5: TextCNN best CV epoch accuracy - FINAL_LR CV (L2|C=10),-0.0033,"p5_summary, e5_path_summary"
+P5: TextCNN best CV accuracy (20 epochs) - E9 CV accuracy at E*=8,0.0198,"p5_summary, e9_summary"
+"P9: LR_matched - FINAL_LR (CV, train V0 / eval V0)",-0.0147,p9_lr_matched_summary
+P10: LR FINAL retrain(V4) transfer drop - retrain drop,0.0328,p10_reliance_vs_necessity
+P10: LR FINAL retrain(MQ) transfer drop - retrain drop,0.0369,p10_reliance_vs_necessity
+P10: LR FINAL retrain(V6) transfer drop - retrain drop,0.0305,p10_reliance_vs_necessity
+P10: LR_matched retrain(V4) transfer drop - retrain drop,0.0229,p10_reliance_vs_necessity
+P10: BERT T1 (T2cv) retrain(V4) transfer drop - retrain drop,0.065,p10_reliance_vs_necessity
+P10: BERT T3 (T4cv) retrain(V4) transfer drop - retrain drop,0.0675,p10_reliance_vs_necessity
+P11: LR|C=1000 - LR|C=100 (CV),0.0006,p11_grid_edge
+P11: LinearSVC|C=100 (max_iter=10000) - LinearSVC|C=10 (CV),-0.0006,p11_grid_edge
+P11: PassiveAggressive|C=0.001 - PassiveAggressive|C=0.01 (CV),-0.0231,p11_grid_edge
+P12: TextCNN CV at E* - FINAL_LR CV (L2|C=10),0.0043,"p12_summary, e5_path_summary"

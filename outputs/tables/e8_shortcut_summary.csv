@@ -1,0 +1,2 @@
+top_k,n_shortcut,n_shortcut_fake_dir,n_shortcut_real_dir,rule
+100,31,30,1,removed_share = 1 - count(V4 dev text)/count(V0 dev text) > 0.5

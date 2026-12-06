@@ -1,0 +1,21 @@
+model,item,kind,mean,std
+T1cv,acc(V0),accuracy,0.9703,0.0072
+T1cv,acc(Q),accuracy,0.9449,0.0052
+T1cv,acc(M),accuracy,0.9402,0.0115
+T1cv,acc(MQ),accuracy,0.8818,0.0077
+T1cv,acc(V4),accuracy,0.8818,0.0077
+T1cv,content = acc(V0) - acc(M),drop,0.0301,0.0068
+T1cv,quote = acc(V0) - acc(Q),drop,0.0254,0.0039
+T1cv,content+quote = acc(V0) - acc(MQ),drop,0.0885,0.0042
+T1cv,artefact = acc(MQ) - acc(V4),drop,0.0,0.0
+T1cv,total = acc(V0) - acc(V4),drop,0.0885,0.0042
+T3cv,acc(V0),accuracy,0.9754,0.0059
+T3cv,acc(Q),accuracy,0.9455,0.0065
+T3cv,acc(M),accuracy,0.942,0.0095
+T3cv,acc(MQ),accuracy,0.8889,0.0121
+T3cv,acc(V4),accuracy,0.8889,0.0121
+T3cv,content = acc(V0) - acc(M),drop,0.0334,0.007
+T3cv,quote = acc(V0) - acc(Q),drop,0.0299,0.0042
+T3cv,content+quote = acc(V0) - acc(MQ),drop,0.0865,0.0112
+T3cv,artefact = acc(MQ) - acc(V4),drop,0.0,0.0
+T3cv,total = acc(V0) - acc(V4),drop,0.0865,0.0112

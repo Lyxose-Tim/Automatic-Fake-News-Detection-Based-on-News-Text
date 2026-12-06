@@ -1,0 +1,6 @@
+check,value,pass
+ROBUST s42: Q input (V4 preprocessing) vs F3 ROBUST/V4 label agreement (no threshold),1.0,
+test: Q(Q) == Q and Q(V0) == Q (strings),True,
+test: V4(Q) == V4(V0) (strings),True,
+detector meta: scheme / backbone / T / delta identical across seeds,True,
+detector meta: opt_plan_sha256 matches outputs/logs/opt_plan.sha256,True,

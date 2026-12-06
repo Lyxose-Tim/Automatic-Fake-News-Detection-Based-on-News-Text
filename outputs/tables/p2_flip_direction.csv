@@ -1,0 +1,3 @@
+model,n_test,n_flips,flips_pred_REAL_to_FAKE,flips_pred_FAKE_to_REAL,flips_became_wrong,flips_became_right,errors_V0,errors_V4,V0_true_REAL_pred_FAKE,V4_true_REAL_pred_FAKE,V0_true_FAKE_pred_REAL,V4_true_FAKE_pred_REAL
+FINAL_LR,1212,78,3,75,57,21,70,106,42,24,28,82
+DistilBERT_T1_seed42,1212,108,2,106,106,2,32,136,5,5,27,131

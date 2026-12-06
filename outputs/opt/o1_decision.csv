@@ -1,0 +1,18 @@
+step,scheme,value,result,d_mean,se_corr
+1 hard constraint (flip V0<->Q <= 0.01),P1,0.036112257531985145,eliminated,,
+1 hard constraint (flip V0<->Q <= 0.01),P2,0.0,kept,,
+1 hard constraint (flip V0<->Q <= 0.01),P5,0.0,kept,,
+1 hard constraint (flip V0<->Q <= 0.01),P3,0.0,kept,,
+1 hard constraint (flip V0<->Q <= 0.01),P4,0.0,kept,,
+1 hard constraint (flip V0<->Q <= 0.01),P6,0.0,kept,,
+1 hard constraint (flip V0<->Q <= 0.01),P7,0.0,kept,,
+2 MQ: best = P4; does best win over scheme?,P2,0.8889496577752191,best wins -> out of S,0.06813855306083286,0.009371409857688263
+2 MQ: best = P4; does best win over scheme?,P5,0.9436704407343441,best wins -> out of S,0.013417770101707905,0.001126207248298066
+2 MQ: best = P4; does best win over scheme?,P3,0.9568809569500416,in S,0.00020725388601035012,0.0003108808290155252
+2 MQ: best = P4; does best win over scheme?,P4,0.957088210836052,in S,0.0,0.0
+2 MQ: best = P4; does best win over scheme?,P6,0.9554376425936587,in S,0.0016505682423932245,0.003120671929881965
+2 MQ: best = P4; does best win over scheme?,P7,0.9552303887076483,in S,0.0018578221284035966,0.00295390267142905
+3 V0: c = P6; does c win over simpler scheme?,P3,0.957088210836052,c wins,0.01795198191859102,0.004699661610452169
+3 V0: c = P6; does c win over simpler scheme?,P4,0.9667828738352628,c wins,0.00825731891937993,0.003279010065716901
+selected,P6,0.9750401927546429,selected P6 (MIX),,
+reproduction check (no threshold),P3 vs P4-T4cv,0.9977300866694181,label agreement on V4 text,,

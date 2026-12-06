@@ -1,0 +1,121 @@
+== shape (6335, 4)
+== columns ['Unnamed: 0', 'title', 'text', 'label']
+== dtypes
+ Unnamed: 0     int64
+title         object
+text          object
+label         object
+== missing per column
+ Unnamed: 0    0
+title         0
+text          0
+label         0
+== label counts
+ label
+REAL    3171
+FAKE    3164
+== id col: Unnamed: 0 min 2 max 10557 unique 6335
+== empty/whitespace-only text 36
+   by label
+ label
+FAKE    36
+== text < 50 chars: 45  by label: {'FAKE': 44, 'REAL': 1}
+== text < 200 chars: 366  by label: {'REAL': 222, 'FAKE': 144}
+== text < 500 chars: 596  by label: {'FAKE': 324, 'REAL': 272}
+== empty title 0
+== text chars describe by label
+         count    mean     std   min     5%     25%     50%     75%      95%      99%       max
+label                                                                                         
+FAKE   3164.0  4121.0  5680.0   1.0  202.0  1284.0  2558.0  5027.0  12366.0  24890.0  115372.0
+REAL   3171.0  5292.0  4348.0  43.0  117.0  2730.0  4683.0  6830.0  11964.0  22359.0   44039.0
+== text words describe by label
+         count   mean    std  min    5%    25%    50%     75%     95%     99%      max
+label                                                                                
+FAKE   3164.0  679.0  959.0  0.0  34.0  212.0  421.0   830.0  2044.0  4110.0  20891.0
+REAL   3171.0  873.0  722.0  7.0  20.0  450.0  771.0  1123.0  1981.0  3761.0   7602.0
+== title words describe by label
+         count  mean  std  min  25%   50%   75%   max
+label                                               
+FAKE   3164.0  11.1  4.6  1.0  8.0  11.0  13.0  53.0
+REAL   3171.0   9.9  3.2  2.0  8.0  10.0  12.0  27.0
+== texts > 5000 words 29  max words 20891
+== full-row dup (excluding id) 29
+== duplicate text (rows beyond first) 275
+== duplicate non-empty text (rows beyond first) 240
+== duplicate title 79
+== duplicated texts with conflicting labels 0
+== duplicate normalized text (lower+ws) among non-empty 241
+== duplicated titles with conflicting labels 0
+== duplicate first-300-chars among non-empty 254
+== AUC of id column alone for FAKE (0.5 = no leak) 1.0
+== id quantiles by label
+         count    mean     std     min     25%     50%     75%      max
+label                                                                 
+FAKE   3164.0  7912.0  1515.0  5280.0  6628.0  7904.0  9231.0  10557.0
+REAL   3171.0  2654.0  1532.0     2.0  1318.0  2676.0  3992.0   5276.0
+== FAKE share by id decile-bin
+ Unnamed: 0
+(-8.555, 1057.5]     0.0
+(1057.5, 2113.0]     0.0
+(2113.0, 3168.5]     0.0
+(3168.5, 4224.0]     0.0
+(4224.0, 5279.5]     0.0
+(5279.5, 6335.0]     1.0
+(6335.0, 7390.5]     1.0
+(7390.5, 8446.0]     1.0
+(8446.0, 9501.5]     1.0
+(9501.5, 10557.0]    1.0
+== is file order sorted by id? False  label runs in file order: 3266
+== cue shares by label
+   (Reuters)                          overall=0.0019  {'FAKE': 0.0006, 'REAL': 0.0032}
+   Reuters anywhere                   overall=0.0240  {'FAKE': 0.0205, 'REAL': 0.0274}
+   (CNN)                              overall=0.0464  {'FAKE': 0.0013, 'REAL': 0.0915}
+   AP/Associated Press                overall=0.0680  {'FAKE': 0.0297, 'REAL': 0.1063}
+   URL in text                        overall=0.0595  {'FAKE': 0.1119, 'REAL': 0.0073}
+   @mention                           overall=0.0843  {'FAKE': 0.1128, 'REAL': 0.0558}
+   'said'                             overall=0.6060  {'FAKE': 0.4608, 'REAL': 0.7509}
+   Cyrillic chars                     overall=0.0009  {'FAKE': 0.0016, 'REAL': 0.0003}
+   any non-ASCII                      overall=0.8156  {'FAKE': 0.8865, 'REAL': 0.7449}
+   title has ! or ?                   overall=0.1083  {'FAKE': 0.1242, 'REAL': 0.0924}
+   title >=2 ALLCAPS words            overall=0.0502  {'FAKE': 0.0926, 'REAL': 0.0079}
+   title has '|'                      overall=0.0167  {'FAKE': 0.0284, 'REAL': 0.005}
+   '2016'                             overall=0.3621  {'FAKE': 0.5066, 'REAL': 0.2179}
+   '2015'                             overall=0.1073  {'FAKE': 0.1176, 'REAL': 0.0971}
+   'October|November'                 overall=0.2976  {'FAKE': 0.4235, 'REAL': 0.1719}
+   'Hillary'                          overall=0.3520  {'FAKE': 0.3511, 'REAL': 0.3529}
+   'Trump'                            overall=0.3596  {'FAKE': 0.3319, 'REAL': 0.3873}
+== uppercase-letter ratio in text by label
+         count    mean     std   min     25%     50%     75%     max
+label                                                              
+FAKE   3164.0  0.0551  0.0491  0.00  0.0350  0.0458  0.0609  1.0000
+REAL   3171.0  0.0392  0.0151  0.01  0.0311  0.0373  0.0443  0.3808
+== '!' per 1000 words by label
+         count  mean   std  min  25%  50%  75%     max
+label                                                
+FAKE   3164.0  2.04  7.85  0.0  0.0  0.0  1.0  214.29
+REAL   3171.0  0.31  2.33  0.0  0.0  0.0  0.0   90.91
+== texts with ASCII ratio < 0.8 0 {}
+== sample titles FAKE
+    You Can Smell Hillary’s Fear
+   Watch The Exact Moment Paul Ryan Committed Political Suicide At A Trump Rally (VIDEO)
+   Bernie supporters on Twitter erupt in anger against the DNC: 'We tried to warn you!'
+   Tehran, USA
+   Girl Horrified At What She Watches Boyfriend Do After He Left FaceTime On
+   Strong Solar Storm, Tech Risks Today | S0 News Oct.26.2016 [VIDEO]
+== sample titles REAL
+    Kerry to go to Paris in gesture of sympathy
+   The Battle of New York: Why This Primary Matters
+   ‘Britain’s Schindler’ Dies at 106
+   Fact check: Trump and Clinton at the 'commander-in-chief' forum
+   Iran reportedly makes new push for uranium concessions in nuclear talks
+   With all three Clintons in Iowa, a glimpse at the fire that has eluded Hillary Clinton’s campaign
+== sample text heads FAKE
+    Daniel Greenfield, a Shillman Journalism Fellow at the Freedom Center, is a New York writer focusing on radical Islam. In the final stretch of the election, Hi
+   Google Pinterest Digg Linkedin Reddit Stumbleupon Print Delicious Pocket Tumblr There are two fundamental truths in this world: Paul Ryan desperately wants to 
+   — Kaydee King (@KaydeeKing) November 9, 2016 The lesson from tonight's Dem losses: Time for Democrats to start listening to the voters. Stop running the same es
+    I’m not an immigrant, but my grandparents are. More than 50 years ago, they arrived in New York City from Iran. I grew up mainly in central New Jersey, an Am
+== sample text heads REAL
+    U.S. Secretary of State John F. Kerry said Monday that he will stop in Paris later this week, amid criticism that no top American officials attended Sunday’s un
+   It's primary day in New York and front-runners Hillary Clinton and Donald Trump are leading in the polls. Trump is now vowing to win enough delegates to clinch
+   A Czech stockbroker who saved more than 650 Jewish children from Nazi Germany has died at the age of 106. Dubbed “Britain’s Schindler,” Nicholas Winton arranged
+   Hillary Clinton and Donald Trump made some inaccurate claims during an NBC “commander-in-chief” forum on military and veterans issues: • Clinton wrongly claime
