@@ -1,0 +1,191 @@
+row_id_a,row_id_b,cosine,category,same_label
+5,2216,0.916238,"dev-dev, same CV fold, different group",True
+54,194,0.99607,dev-test,True
+54,3097,0.985956,dev-test,True
+96,220,0.986502,"dev-dev, same CV fold, different group",True
+96,4213,1.0,same group,True
+96,5608,0.985062,dev-test,True
+96,5926,0.991701,"dev-dev, different CV fold",True
+165,1651,0.960659,dev-test,True
+194,3097,0.989673,"test-test, different group",True
+220,4213,0.986502,"dev-dev, same CV fold, different group",True
+220,5608,0.996381,dev-test,True
+220,5926,0.978316,"dev-dev, different CV fold",True
+229,1165,0.96247,"dev-dev, different CV fold",True
+229,1627,0.954202,"dev-dev, different CV fold",True
+229,2767,0.94808,"dev-dev, same CV fold, different group",True
+229,2862,0.964374,"dev-dev, different CV fold",True
+229,3984,0.965836,"dev-dev, different CV fold",True
+229,5716,0.951924,dev-test,True
+235,1858,0.952431,"test-test, different group",True
+251,1589,0.994499,same group,True
+253,3042,0.971813,"dev-dev, same CV fold, different group",True
+274,1917,0.958613,"dev-dev, different CV fold",True
+277,4996,0.980869,dev-test,True
+285,4385,0.918897,"dev-dev, different CV fold",True
+321,4916,0.995347,"dev-dev, different CV fold",True
+367,2006,0.982351,dev-test,True
+367,4308,0.994835,"test-test, different group",True
+391,2622,0.90375,same group,True
+438,6302,0.996956,"dev-dev, different CV fold",True
+451,1866,0.987993,same group,True
+451,3527,0.990488,dev-test,True
+451,3967,0.968959,same group,True
+451,5810,0.99091,"dev-dev, different CV fold",True
+451,5992,0.979517,"dev-dev, different CV fold",True
+470,1094,0.983523,dev-test,True
+470,6145,0.969992,same group,True
+529,1494,0.997159,same group,True
+568,1126,0.927917,"dev-dev, different CV fold",True
+584,1603,0.989947,same group,True
+599,2545,0.915581,"test-test, different group",True
+599,4567,0.932005,dev-test,True
+631,1660,0.991377,same group,True
+637,1896,0.999509,"dev-dev, different CV fold",True
+637,5044,0.992209,"dev-dev, different CV fold",True
+643,6170,0.995896,same group,True
+650,1464,0.971538,same group,True
+650,2092,0.983173,same group,True
+657,4531,0.961606,same group,True
+697,4409,0.956335,same group,True
+750,2462,0.993846,"dev-dev, different CV fold",True
+753,1818,0.97461,"dev-dev, different CV fold",True
+800,3153,0.983515,same group,True
+844,3318,0.984539,dev-test,True
+856,1337,0.962274,"dev-dev, different CV fold",True
+873,2280,0.995067,"dev-dev, different CV fold",True
+873,2533,0.984755,dev-test,True
+881,5057,0.992782,dev-test,True
+977,1946,0.934345,same group,True
+1062,1926,0.970359,"dev-dev, different CV fold",True
+1094,6145,0.967024,dev-test,True
+1129,1168,0.965033,"dev-dev, different CV fold",True
+1129,2058,0.991291,"dev-dev, same CV fold, different group",True
+1129,2443,0.974602,"dev-dev, different CV fold",True
+1129,5210,0.968784,"dev-dev, same CV fold, different group",True
+1129,5818,0.987285,"dev-dev, different CV fold",True
+1129,6023,0.977341,"dev-dev, same CV fold, different group",True
+1165,1627,0.967034,"dev-dev, different CV fold",True
+1165,2767,0.965397,"dev-dev, different CV fold",True
+1165,2862,0.978708,"dev-dev, different CV fold",True
+1165,3984,0.982065,"dev-dev, same CV fold, different group",True
+1165,5716,0.97271,dev-test,True
+1168,2058,0.956629,"dev-dev, different CV fold",True
+1168,2443,0.990182,"dev-dev, different CV fold",True
+1168,5210,0.978762,"dev-dev, different CV fold",True
+1168,5818,0.977462,"dev-dev, different CV fold",True
+1168,6023,0.987407,"dev-dev, different CV fold",True
+1175,4890,0.9791,same group,True
+1204,4010,0.997213,same group,True
+1238,4873,0.943598,"dev-dev, different CV fold",True
+1304,3274,0.996188,"dev-dev, different CV fold",True
+1357,3236,0.944584,same group,True
+1370,3288,0.923514,"dev-dev, different CV fold",True
+1395,4505,0.966589,dev-test,True
+1464,2092,0.972504,same group,True
+1552,3456,0.929108,"dev-dev, different CV fold",True
+1554,4867,0.932066,dev-test,True
+1566,5037,0.943235,same group,True
+1627,2767,0.952754,"dev-dev, different CV fold",True
+1627,2862,0.968858,"dev-dev, different CV fold",True
+1627,3984,0.970241,"dev-dev, different CV fold",True
+1627,5716,0.953667,dev-test,True
+1642,4419,0.985731,same group,True
+1718,5948,0.982358,"dev-dev, same CV fold, different group",True
+1725,1868,1.0,same group,True
+1765,3912,0.948595,"dev-dev, different CV fold",True
+1783,4960,0.993026,"dev-dev, different CV fold",True
+1783,5598,0.984006,"dev-dev, different CV fold",True
+1838,3657,0.958193,"dev-dev, different CV fold",True
+1844,4911,0.996403,"dev-dev, different CV fold",True
+1859,2473,0.974544,"dev-dev, different CV fold",True
+1859,4059,0.908212,"dev-dev, different CV fold",True
+1866,3527,0.992742,dev-test,True
+1866,3967,0.973423,same group,True
+1866,5810,0.98932,"dev-dev, different CV fold",True
+1866,5992,0.984816,"dev-dev, different CV fold",True
+1896,5044,0.992696,"dev-dev, different CV fold",True
+1904,2239,0.984364,same group,True
+2006,4308,0.983188,dev-test,True
+2033,3425,0.978818,"dev-dev, different CV fold",True
+2058,2443,0.966114,"dev-dev, different CV fold",True
+2058,5210,0.977735,"dev-dev, same CV fold, different group",True
+2058,5818,0.978686,"dev-dev, different CV fold",True
+2058,6023,0.968829,"dev-dev, same CV fold, different group",True
+2170,3866,0.924362,same group,True
+2214,4041,0.998089,dev-test,True
+2263,4210,0.99749,same group,True
+2280,2533,0.990225,dev-test,True
+2288,2836,0.991746,dev-test,True
+2332,5076,0.991793,same group,True
+2334,4275,0.950854,"dev-dev, different CV fold",True
+2334,6231,0.956493,"dev-dev, different CV fold",True
+2359,3916,0.950844,"dev-dev, different CV fold",True
+2359,5543,0.966815,"dev-dev, same CV fold, different group",True
+2390,3794,0.996414,"dev-dev, different CV fold",True
+2443,5210,0.968656,"dev-dev, different CV fold",True
+2443,5818,0.987154,"dev-dev, different CV fold",True
+2443,6023,0.977212,"dev-dev, different CV fold",True
+2463,3743,0.913762,dev-test,True
+2473,4059,0.92094,same group,True
+2544,4549,0.973042,"dev-dev, same CV fold, different group",True
+2553,5008,0.984807,dev-test,True
+2585,6244,0.975492,"dev-dev, different CV fold",True
+2631,3381,0.972485,dev-test,True
+2735,2783,0.984848,dev-test,True
+2767,2862,0.964699,"dev-dev, different CV fold",True
+2767,3984,0.967876,"dev-dev, different CV fold",True
+2767,5716,0.952346,dev-test,True
+2862,3984,0.982256,"dev-dev, different CV fold",True
+2862,5716,0.964814,dev-test,True
+2944,3464,0.908857,same group,True
+2950,3341,0.931956,"dev-dev, different CV fold",True
+2958,5122,0.908864,"dev-dev, different CV fold",True
+2973,3010,0.930814,dev-test,True
+3022,6329,0.958459,same group,True
+3053,3933,0.947905,same group,True
+3078,5516,0.924799,same group,True
+3091,3558,0.932526,"dev-dev, different CV fold",True
+3111,6332,0.970978,dev-test,True
+3192,3842,0.976794,dev-test,True
+3208,5744,1.0,"dev-dev, same CV fold, different group",True
+3294,3861,0.990375,same group,True
+3294,5429,0.996061,same group,True
+3341,5089,0.941321,"dev-dev, different CV fold",True
+3344,4006,0.980961,same group,True
+3356,4937,0.993632,dev-test,True
+3356,5973,0.969559,"dev-dev, same CV fold, different group",True
+3390,3751,0.995193,same group,True
+3493,4807,0.983604,dev-test,True
+3527,3967,0.979523,dev-test,True
+3527,5810,0.991822,dev-test,True
+3527,5992,0.983839,dev-test,True
+3673,5658,0.956133,same group,True
+3695,5046,0.99418,dev-test,True
+3861,5429,0.988947,same group,True
+3901,4680,0.993446,dev-test,True
+3915,4528,0.961627,dev-test,True
+3916,5543,0.952947,"dev-dev, different CV fold",True
+3967,5810,0.969935,"dev-dev, different CV fold",True
+3967,5992,0.964951,"dev-dev, different CV fold",True
+3984,5716,0.966165,dev-test,True
+4054,4775,0.903062,dev-test,True
+4068,6205,0.981044,dev-test,True
+4190,5236,0.956165,"test-test, different group",True
+4213,5608,0.985062,dev-test,True
+4213,5926,0.991701,"dev-dev, different CV fold",True
+4275,6231,0.970494,same group,True
+4421,4550,0.979371,same group,True
+4521,5222,0.9845,dev-test,True
+4894,4903,0.9065,dev-test,True
+4929,5493,0.973264,"dev-dev, different CV fold",True
+4937,5973,0.96977,dev-test,True
+4960,5598,0.992803,same group,True
+5210,5818,0.981261,"dev-dev, different CV fold",True
+5210,6023,0.991245,"dev-dev, same CV fold, different group",True
+5523,6303,0.972181,same group,True
+5608,5926,0.976891,dev-test,True
+5810,5992,0.980499,"dev-dev, same CV fold, different group",True
+5818,6023,0.989928,"dev-dev, different CV fold",True
+5829,5890,0.987534,same group,True
+5970,6150,0.930407,"dev-dev, different CV fold",True

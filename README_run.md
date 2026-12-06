@@ -112,6 +112,34 @@
 | 53 | `& $cumcm -I src\s29_x2_review.py --job collect`；逐条阅读 `outputs/x_parts/x2_reading.txt` 后写 `x2_labels.csv`；再 `--job finalize` | `x2_error_review`、`x2_summary` | 阅读约 30 条 | 否 |
 | 54 | `& $base -I _eval_scripts\freeze_results.py "$PWD" v4`（`verify-v3-data` 只核对）；Y 阶段之后用 `v5`（`verify-v4-data` 只核对） | `outputs/logs/snapshot_v4.txt`、`snapshot_v5.txt` | <30 s | 否 |
 
+## 3e. 任务点 1 规划的补全（Z 阶段；表格在 `outputs/plan_fill/`，图 fig29–fig31；不读测试集）
+
+预注册计划：`outputs/plan_fill/z_plan.md`（SHA256 见 `outputs/logs/z_plan.sha256`，写于任何 Z 阶段训练之前；脚本运行前都会核对）。`shap` 与 `xgboost` 只装在 CUMCM（安装时加了 CUMCM 现有包的约束，只新增包）。Z5 需要 VADER 词典：从 `https://raw.githubusercontent.com/cjhutto/vaderSentiment/master/vaderSentiment/vader_lexicon.txt`（MIT）下载到 `external/vader/vader_lexicon.txt`。
+
+| 顺序 | 命令 | 输出 | 耗时 | 读测试集 |
+|---|---|---|---|---|
+| 55 | `& $base -I src\s30_plan_fill.py --job z0` | `z0_facts`（读 `news.csv`，只读） | <10 s | 否 |
+| 56 | `& $base -I src\s30_plan_fill.py --job z6` | `z6_neardup_pairs`、`z6_summary`、`z6_cv_compare`、`z6_cv_folds`、`z6_test_subsets` | 约 1 min | 否（只读已有测试预测文件，正文只用于算相似度） |
+| 57 | `& $base -I src\s30_plan_fill.py --job z3prep` | `z3_clusters`、`z3_assign` | <30 s | 否 |
+| 58 | GPU 队列：`powershell -File outputs\plan_fill\run_gpu_queue.ps1 $cumcm`（依次为 `s31_plan_fill_bert.py` 的 `z1train`、`z1ig`（std / detector）、`z3cv`（std / detector × 折 0–4）、`z1shap`） | `outputs/plan_fill/models/`、`z1_parts/`、`z3_parts/`、`z1_shap_ig` | 约 45 min | 否 |
+| 59 | `& $cumcm -I src\s31_plan_fill_bert.py --job z1lr`，再 `--job z1test`、`--job z1examples` | `z1_attr_share`、`z1_attr_test`、`z1_examples`、fig29、fig30 | 约 3 min | 否 |
+| 60 | `& $base -I src\s30_plan_fill.py --job z3lr`，GPU 队列完成后 `--job z3sum` | `z3_folds`、`z3_summary`、fig31 | 约 2 min | 否 |
+| 61 | `& $cumcm -I src\s30_plan_fill.py --job z2` | `z2_folds`、`z2_summary` | 约 1 min | 否 |
+| 62 | `& $base -I src\s30_plan_fill.py --job z5`，再 `--job z4` | `z5_summary`、`z5_decisions`、`z4_5x2cv` | 约 2 min | 否 |
+| 63 | `& $base -I _eval_scripts\freeze_results.py "$PWD" v7` | `outputs/logs/snapshot_v7.txt` | <30 s | 否 |
+
+`z1_examples.csv` 与 fig30 含新闻原文 token，不进代码仓库（见 `.gitignore`）。
+
+## 3f. 报告构建
+
+需要 pandoc（3.8 以上）与 Microsoft Word（用于样式后处理与导出 PDF），课程模板 `实验报告模板.docx` 放在仓库的上一级目录（或用环境变量 `REPORT_DOC_DIR` 指定文稿目录）：
+
+```powershell
+$env:FAKE_NEWS_BASE_PY = $base; powershell -File report_build\build_all.ps1
+```
+
+加 `-NoCode` 时不生成第 7 章（代码全文），正文中指向第 7 章的引用改为指向代码仓库。生成的 `报告正文.md`、`报告初稿.docx` 写到文稿目录，PDF 与逐页 PNG 写到 `report_build/`。
+
 ## 6. 使用交付模型（CUMCM 环境，在 `fake_news` 目录下）
 
 单条预测（输出一行 JSON：标签、P(FAKE)、模式、模型版本）：

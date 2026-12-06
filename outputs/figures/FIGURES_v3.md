@@ -34,3 +34,6 @@
 | fig26_research_framework.png | 图：研究框架。七个步骤依次回答的问题与得出的设计决定，箭头旁为触发下一步的关键发现（报告图 1）。 | 示意图（数字取自 RESULTS） | 正文 |
 | fig27_data_evaluation_flow.png | 图：数据处理与评估流程。清洗、分组、开发集 / 测试集划分；所有选择只用开发集 CV，测试集只在预注册清单下使用（报告图 2）。 | 示意图 | 正文 |
 | fig28_detector_pipeline.png | 图：detector 的训练（逐样本混合原文与去捷径文本）与推理（统一引号、头尾截断、温度校准、拒判）流程（报告图 3）。 | 示意图 | 正文 |
+| fig29_attr_share.png | 图：逐词归因中捷径 token 的占比（补充分析，Z1；开发集第 0 折 972 篇，原文输入）。(a) 每篇文档的占比：LR 基线为线性 SHAP（特征级，参考），STD 与 detector 为积分梯度；(b) STD 与 detector 的逐篇配对，对角线下方为 detector 更低。配对 Wilcoxon p = 0.21，不满足"detector 更少依赖捷径"的预设条件。 | `z1_attr_share`、`z1_attr_test`（`outputs/plan_fill/`） | 附录 |
+| fig30_attr_heatmaps.png | 图：交付 detector 在 6 个开发集示例上的积分梯度热力图（红色指向 FAKE，蓝色指向 REAL，黑框为捷径 token；每例显示归因最大处附近的 60 个 token）。引号示例 A / B 的归因完全相同。示例为训练数据，只用于展示模型行为。含新闻原文片段，不进代码仓库。 | `z1_examples` | 附录 |
+| fig31_topic_split.png | 图：按主题聚类划分的 CV（补充分析，Z3）。(a) 各模型在原分组 CV 与主题划分下的准确率；(b) 每个主题簇作为验证集时的准确率（F 为该簇的 FAKE 占比）。 | `z3_folds`、`z3_summary`、`z3_clusters` | 附录 |

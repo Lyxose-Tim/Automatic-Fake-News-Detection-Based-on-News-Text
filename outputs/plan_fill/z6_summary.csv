@@ -1,0 +1,19 @@
+item,value,same_label_share
+documents (clean),6058,
+test documents,1212,
+near-duplicate pairs (cosine >= 0.9),190,
+documents whose nearest neighbour has cosine >= 0.9,233,
+documents in at least one near-duplicate pair,233,
+pairs: same group,44,1.0
+"pairs: dev-dev, different CV fold",74,1.0
+"pairs: dev-dev, same CV fold, different group",18,1.0
+pairs: dev-test,49,1.0
+"pairs: test-test, different group",5,1.0
+test documents with a near-duplicate in dev,35,1.0
+dev-test pairs as share of test set,0.04043,
+dev groups: original / after merging near-duplicates,4785 / 4731,
+merged dev groups with mixed labels,0,
+dev samples whose CV fold changed,3934,
+rule: dev-test pairs <= 1% of test,False,
+rule: |CV change| <= 0.005 for FINAL_LR and B2,True,
+preregistered interpretation,report effect size and add to limitations,

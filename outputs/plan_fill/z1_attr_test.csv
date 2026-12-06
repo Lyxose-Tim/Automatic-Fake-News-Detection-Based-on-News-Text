@@ -1,0 +1,6 @@
+subset,n,n_nonzero_diff,std_mean,std_median,det_mean,det_median,lr_mean,lr_median,share_det_lower_docs,wilcoxon_stat,p_value,det_lower_and_p_lt_0.05,preregistered,completeness_median_abs_err,median_abs_z
+all fold-0 documents,972,961.0,0.08853421736700644,0.05116297020977355,0.08326379712329428,0.06128906315354295,0.11185905084254485,0.09624739073535704,0.3950617283950617,220246.0,0.20640871045634046,False,True,,
+documents with >= 1 shortcut token (both models),961,961.0,0.08954761631709704,0.051800852513831,0.0842168686824579,0.0622663743024054,0.11313943539953548,0.0966286628701801,0.3995837669094693,220246.0,0.20640871045634046,False,False,,
+IG completeness (STD): median |sum attr - (z - z0)| / median |z|,972,,,,,,,,,,,,,0.5375448342820164,6.89453125
+IG completeness (detector): median |sum attr - (z - z0)| / median |z|,972,,,,,,,,,,,,,0.42440334150160197,6.267578125
+"fold-0 accuracy of the attributed models: STD 0.9774, detector 0.9733",972,,,,,,,,,,,,,,

@@ -1,0 +1,11 @@
+row_id,n_tokens_ig,n_tokens_shap,spearman_abs,spearman_signed,note,shap_version,explainer
+35,432,432,0.040133916405235316,-0.06525443269420941,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+48,274,274,0.06915359577669888,0.06928604263248354,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+54,490,490,0.3047304189447726,0.22732712031751157,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+69,472,472,0.1648514417655741,0.1630627069540264,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+81,82,82,0.08523701633888368,-0.025897683508327492,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+91,389,389,0.004802784022844299,-0.07122226275887612,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+101,55,55,-0.026563687191437632,-0.01681885629240481,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+124,338,338,0.10577786945178404,0.12156704952318817,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+163,136,136,0.14447863969909788,0.1664369679701517,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"
+181,89,89,0.3035177748562583,0.24921446564383626,,0.49.1,"Partition, shap.maskers.Text(tokenizer), max_evals=500"

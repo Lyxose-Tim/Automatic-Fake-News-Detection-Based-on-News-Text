@@ -1,0 +1,7 @@
+comparison,config,accuracy_mean,accuracy_sd,f1_macro_mean,roc_auc_mean,lexicon,original_reproduced
+B1c,B1c (2 consistency),0.6176615706091815,0.014370372930081386,0.6168246859681213,0.6466949942184946,"VADER https://raw.githubusercontent.com/cjhutto/vaderSentiment/master/vaderSentiment/vader_lexicon.txt @ 44fc044cd877 sha256 ec636f884f36b5de..., 7506 entries, MIT",True
+B1c,B1c + sentiment (5),0.6147406128062431,0.011365752496072992,0.6140913224119622,0.6558849456428135,"VADER https://raw.githubusercontent.com/cjhutto/vaderSentiment/master/vaderSentiment/vader_lexicon.txt @ 44fc044cd877 sha256 ec636f884f36b5de..., 7506 entries, MIT",True
+E4 A4,E4 A4 (REF + 2 consistency),0.9383340796179024,0.012894755792686067,0.9382402439001121,0.9843772159504894,"VADER https://raw.githubusercontent.com/cjhutto/vaderSentiment/master/vaderSentiment/vader_lexicon.txt @ 44fc044cd877 sha256 ec636f884f36b5de..., 7506 entries, MIT",True
+E4 A4,E4 A4 + sentiment (REF + 5),0.9379180792767435,0.01113795370379412,0.9378214861490208,0.9842544683131166,"VADER https://raw.githubusercontent.com/cjhutto/vaderSentiment/master/vaderSentiment/vader_lexicon.txt @ 44fc044cd877 sha256 ec636f884f36b5de..., 7506 entries, MIT",True
+feature means,FAKE: title / body / |diff|,,,,,-0.3422 / 0.0418 / 1.0636,
+feature means,REAL: title / body / |diff|,,,,,-0.2178 / 0.1397 / 1.0360,

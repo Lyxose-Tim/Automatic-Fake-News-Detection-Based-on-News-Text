@@ -1,0 +1,3 @@
+comparison,cfg_a,cfg_b,d_mean,se,b_wins,se_corrected,b_wins_corrected
+B1c,B1c (2 consistency),B1c + sentiment (5),-0.0029209578029382177,0.0048204190154622715,False,0.007230628523193408,False
+E4 A4,E4 A4 (REF + 2 consistency),E4 A4 + sentiment (REF + 5),-0.00041600034115865105,0.0012455262003322658,False,0.001868289300498399,False

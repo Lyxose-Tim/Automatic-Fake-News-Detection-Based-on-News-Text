@@ -39,6 +39,26 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v7":
+    # Z 阶段：outputs/plan_fill/**（不含模型权重）、fig29–fig31、新脚本、文档与报告文件
+    doc = root.parent
+    fs = sorted(p for p in (root / "outputs" / "plan_fill").rglob("*") if p.is_file() and "models" not in p.parts)
+    fs += sorted((root / "outputs" / "figures").glob("fig29_*.png")) + sorted((root / "outputs" / "figures").glob("fig3[01]_*.png"))
+    fs += [root / x for x in ("RESULTS.md", "README.md", "README_run.md", ".gitignore", "outputs/figures/FIGURES_v3.md",
+                              "outputs/logs/z_plan.sha256", "src/s30_plan_fill.py", "src/s31_plan_fill_bert.py", "src/config.py",
+                              "report_build/报告正文_src.md", "report_build/build_report.py", "report_build/check_report_numbers.py",
+                              "report_build/make_figs.py", "report_build/postprocess.ps1", "report_build/build_all.ps1",
+                              "report_build/ref_mapping.md", "report_build/报告初稿.pdf")]
+    fs = [f for f in fs if f.exists()]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in ("报告正文.md", "报告初稿.docx") if (doc / n).exists()]
+    o7 = root / "outputs" / "logs" / "snapshot_v7.txt"
+    head = [f"# milestone snapshot v7 (Z stage: completing the task-1 plan + report update) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files: outputs/plan_fill/** (no model weights), fig29-fig31, new scripts, documents and report files (SHA256);"
+            " paths relative to the repository root, ../ = document folder"]
+    o7.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v7", len(ls), "files ->", o7)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v5":
     fs = sorted(p for p in (root / "outputs" / "ext").rglob("*") if p.is_file()) + \
         [root / "RESULTS.md", root / "outputs" / "figures" / "FIGURES_v3.md", root / "README_run.md", root / "deliver" / "model_card.md"]

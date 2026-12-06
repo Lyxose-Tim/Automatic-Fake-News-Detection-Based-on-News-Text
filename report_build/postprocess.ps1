@@ -65,12 +65,20 @@ try {
         $tb.Rows.Item(1).Range.Font.Bold = 1
         $tb.TopPadding = 1; $tb.BottomPadding = 1
         $tb.Range.ParagraphFormat.DisableLineHeightGrid = -1
+        $tb.Rows.AllowBreakAcrossPages = 0
+        # 表前的题注（及其间可能的空段落）与表格保持在同一页
+        $prev = $tb.Range.Previous(4, 1)
+        for ($q = 0; $q -lt 2 -and $null -ne $prev; $q++) {
+            $prev.ParagraphFormat.KeepWithNext = -1
+            if ($prev.Text.Trim().Length -gt 0) { break }
+            $prev = $prev.Previous(4, 1)
+        }
         $nr = $tb.Rows.Count
         if ($nr -le 15) { for ($r = 1; $r -lt $nr; $r++) { $tb.Rows.Item($r).Range.ParagraphFormat.KeepWithNext = -1 } }
         else { $tb.Rows.Item(1).Range.ParagraphFormat.KeepWithNext = -1 }
         # 长文字表指定列宽（百分比），按表头第一格识别
         $h1 = $tb.Cell(1, 1).Range.Text -replace "[\r\a\s]", ""
-        $widths = @{ "#" = @(7, 83, 10); "编号" = @(12, 88); "行号" = @(8, 18, 14, 8, 52); "脚本" = @(38, 47, 15) }
+        $widths = @{ "#" = @(7, 83, 10); "编号" = @(12, 88); "行号" = @(9, 14, 11, 5, 47, 14); "脚本" = @(38, 47, 15); "规划项" = @(26, 52, 22); "项目" = @(24, 18, 58) }
         if ($widths.ContainsKey($h1) -and $tb.Columns.Count -eq $widths[$h1].Count) {
             $tb.AllowAutoFit = $false
             $tb.PreferredWidthType = 2; $tb.PreferredWidth = 100
@@ -83,6 +91,7 @@ try {
         if ($sn -eq "Image Caption" -or $sn -eq "Table Caption" -or $sn -eq "Captioned Figure" -or $sn -eq "Figure") {
             $p.Format.CharacterUnitFirstLineIndent = 0; $p.Format.CharacterUnitLeftIndent = 0
             $p.Format.FirstLineIndent = 0; $p.Format.LeftIndent = 0; $p.Format.Alignment = 1
+            if ($sn -eq "Table Caption") { $p.Format.KeepWithNext = -1; $p.Format.KeepTogether = -1 }
             continue
         }
         if ($sn -eq "Bibliography") { $p.Range.Font.Name = "Times New Roman"; $p.Range.Font.NameFarEast = "宋体"; $p.Range.Font.Size = 10.5; $p.Format.DisableLineHeightGrid = -1; continue }

@@ -1,0 +1,23 @@
+item,task1_value,measured_value,measured_scope,note
+blank_text_rows,36,36,"news.csv, text empty after strip",
+exact_dup_extra_copies_raw_text,240,240,"non-blank rows, identical raw text",
+exact_dup_rows_keep_false_raw_text,308,308,"non-blank rows, identical raw text",
+exact_dup_extra_copies_normalized,240,241,"non-blank rows, lowercase + whitespace normalized (project rule)",
+median_body_words_FAKE_raw_split,421,421.0,"news.csv all rows, whitespace split",
+median_body_words_FAKE_clean_tok,421,445.0,"clean 6058, regex tokens [a-z0-9']+",
+median_body_words_REAL_raw_split,771,771.0,"news.csv all rows, whitespace split",
+median_body_words_REAL_clean_tok,771,811.0,"clean 6058, regex tokens [a-z0-9']+",
+share_over_512_estimate_1p3_words,0.66,0.6809,"clean 6058, words x 1.3 > 512 (task-1 estimate rule)",
+share_over_510_distilbert_tokens,0.66,0.6915,"clean 6058, title + '. ' + text DistilBERT tokens > 510",_eval_scripts/out/news_design_facts_v2.txt: share <= 510 = 0.3085
+html_tag_any_FAKE_raw,,29,"raw rows, text matches <[^>]+>",REAL 0
+html_tag_any_FAKE_clean,,20,"clean rows, text matches <[^>]+>",REAL 0
+html_b_em_a_FAKE_raw,19,19,"raw rows, text matches <b>|<em>|<a href",REAL 0
+html_b_em_a_FAKE_clean,19,10,"clean rows, text matches <b>|<em>|<a href",REAL 0
+cnn_paren_raw,REAL 290 / FAKE 4,REAL 290 / FAKE 4,"raw rows, text matches \(CNN\)",
+cnn_paren_clean,REAL 290 / FAKE 4,REAL 288 / FAKE 4,"clean rows, text matches \(CNN\)",
+http_link_raw,FAKE 286 / REAL 9,REAL 9 / FAKE 286,"raw rows, text matches http",
+http_link_clean,FAKE 286 / REAL 9,REAL 9 / FAKE 277,"clean rows, text matches http",
+probe_surface11_RF,0.886,,"task-1 probe: TF-IDF / RF, no dedup, plain stratified 5-fold","z2_summary: RF, 11 style features (grouped and plain stratified CV)"
+probe_first20words_tfidf,0.887,,"task-1 probe: TF-IDF / RF, no dedup, plain stratified 5-fold","e6_summary: truncate:50 (FINAL_LR, first 50 words)"
+probe_tfidf_linearsvc,0.944,,"task-1 probe: TF-IDF / RF, no dedup, plain stratified 5-fold",e3_summary: LinearSVC C=10 on REF features
+probe_after_web_cleaning,0.943,,"task-1 probe: TF-IDF / RF, no dedup, plain stratified 5-fold",e6_summary: same:V2 (FINAL_LR retrained on V2 text)

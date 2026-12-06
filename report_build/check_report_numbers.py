@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """报告数字核对：与 _eval_scripts/check_results_numbers.py 相同的逻辑——正文中每个小数都必须能在
-outputs/tables、outputs/final、outputs/opt、outputs/ext 的某个数值（四舍五入后）中找到。
+outputs/tables、outputs/final、outputs/opt、outputs/ext、outputs/plan_fill 的某个数值（四舍五入后）中找到。
 排除：参考文献与第 7 章（代码）、标题行、代码块与反引号内容、图片链接、"图 N / 表 N / 附表 X1"等编号、
 "第 3.2 节"类章节引用、软件版本号。百分数按 x/100 核对（如 95.5% 对应 0.955）。
 用法: python -I check_report_numbers.py <报告正文.md> <fake_news_dir>"""
@@ -14,7 +14,7 @@ import pandas as pd
 
 md, root = sys.argv[1], sys.argv[2]
 vals = set()
-for d in ("tables", "final", "opt", "ext"):
+for d in ("tables", "final", "opt", "ext", "plan_fill"):
     for f in glob.glob(os.path.join(root, "outputs", d, "*.csv")):
         df = pd.read_csv(f, keep_default_na=False)
         for c in df.columns:

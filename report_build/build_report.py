@@ -50,6 +50,10 @@ REFS = {
     "guo": (28, "Guo C, Pleiss G, Sun Y, Weinberger K Q. On calibration of modern neural networks[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR, 2017, 70: 1321-1330."),
     "nadeau": (29, "Nadeau C, Bengio Y. Inference for the generalization error[J]. Machine Learning, 2003, 52(3): 239-281. DOI: 10.1023/A:1024068626366."),
     "ahmed17": (30, "Ahmed H, Traore I, Saad S. Detection of online fake news using n-gram analysis and machine learning techniques[C]//Intelligent, Secure, and Dependable Systems in Distributed and Cloud Environments. Cham: Springer, 2017: 127-138. DOI: 10.1007/978-3-319-69155-8_9."),
+    # 补全阶段新增（元数据逐条核对：VADER 来自 Crossref；SHAP 来自 NeurIPS 官方页面，页面无页码故不写；积分梯度只核对到 arXiv 记录，按 arXiv 版本著录）
+    "hutto": ("新增", "Hutto C, Gilbert E. VADER: a parsimonious rule-based model for sentiment analysis of social media text[C]//Proceedings of the International AAAI Conference on Web and Social Media, 2014, 8(1): 216-225. DOI: 10.1609/icwsm.v8i1.14550."),
+    "sundararajan": ("新增", "Sundararajan M, Taly A, Yan Q. Axiomatic attribution for deep networks[EB/OL]. arXiv: 1703.01365, (2017-03-04)[2026-12-06]. https://arxiv.org/abs/1703.01365."),
+    "lundberg": ("新增", "Lundberg S M, Lee S I. A unified approach to interpreting model predictions[C]//Advances in Neural Information Processing Systems 30 (NIPS 2017). Curran Associates, 2017."),
 }
 
 
@@ -100,9 +104,10 @@ def main():
     g = rv.groupby("row_id", sort=False).agg(models=("source_model", lambda x: "、".join(s.split(" ")[0].replace("FINAL_LR", "LR 基线") for s in x)),
                                               true=("true_label", "first"), pred=("pred_label", "first"),
                                               cat=("category", "first"), reason=("reason", "first")).reset_index()
-    lines = ["Table: 附表 F1 高置信错误复核（30 篇，按开发集行号）", "", "| 行号 | 出错的模型 | 真实 / 预测 | 类别 | 理由 |", "|---|---|---|---|---|"]
+    lines = ["Table: 附表 F1 高置信错误复核（30 篇，按开发集行号；\"人工抽查\"列由抽查人填写）", "",
+             "| 行号 | 出错的模型 | 真实 / 预测 | 类别 | 理由 | 人工抽查 |", "|---|---|---|---|---|---|"]
     for r in g.itertuples():
-        lines.append(f"| {r.row_id} | {r.models.replace('DETECTOR', 'detector')} | {r.true} / {r.pred} | {r.cat} | {r.reason} |")
+        lines.append(f"| {r.row_id} | {r.models.replace('DETECTOR', 'detector')} | {r.true} / {r.pred} | {r.cat} | {r.reason} | 待抽查 |")
     body = body.replace("【X2TABLE】", "\n".join(lines))
     rel = Path(os.path.relpath(FN, ROOT)).as_posix()
     body = body.replace("](../fake_news/", f"]({rel}/").replace("](media/", f"]({rel}/report_build/media/")
@@ -133,7 +138,8 @@ def main():
         old, ent = REFS[k]
         authors = re.split(r"\. (?=[A-Z\"“])", ent, maxsplit=1)[0]
         first = authors.split(",")[0].strip()
-        year = re.search(r"(?:\]\. |, |\[J\]\. )[^0-9]*?((?:19|20)\d{2})(?![\d.])", ent) or re.search(r"\((\d{4})-", ent)
+        year = (re.search(r"(?:\]\. |, |\[J\]\. )[^0-9]*?((?:19|20)\d{2})(?![\d.])", ent) or re.search(r"\((\d{4})-", ent)
+                or re.search(r", ((?:19|20)\d{2})\.$", ent))
         etal = " 等" if "," in authors else ""
         mp.append(f"| [{n}] | [{old}] | {first}{etal}，{year.group(1)} |")
     (HERE / "ref_mapping.md").write_text("\n".join(mp) + "\n", encoding="utf-8")
