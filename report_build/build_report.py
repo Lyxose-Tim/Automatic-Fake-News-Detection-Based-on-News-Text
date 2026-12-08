@@ -22,38 +22,38 @@ REPO_NAME = FN.name
 REFS = {
     "lazer": (1, "Lazer D M J, Baum M A, Benkler Y, et al. The science of fake news[J]. Science, 2018, 359(6380): 1094-1096. DOI: 10.1126/science.aao2998."),
     "vosoughi": (2, "Vosoughi S, Roy D, Aral S. The spread of true and false news online[J]. Science, 2018, 359(6380): 1146-1151. DOI: 10.1126/science.aap9559."),
-    "shu": (3, "Shu K, Sliva A, Wang S, Tang J, Liu H. Fake news detection on social media: a data mining perspective[J]. ACM SIGKDD Explorations Newsletter, 2017, 19(1): 22-36. DOI: 10.1145/3137597.3137600."),
+    "shu": (3, "Shu K, Sliva A, Wang S, et al. Fake news detection on social media: a data mining perspective[J]. ACM SIGKDD Explorations Newsletter, 2017, 19(1): 22-36. DOI: 10.1145/3137597.3137600."),
     "zhouz": (4, "Zhou X, Zafarani R. A survey of fake news: fundamental theories, detection methods, and opportunities[J]. ACM Computing Surveys, 2020, 53(5): 109. DOI: 10.1145/3395046."),
     "zhang": (5, "Zhang X, Ghorbani A A. An overview of online fake news: characterization, detection, and discussion[J]. Information Processing & Management, 2020, 57(2): 102025. DOI: 10.1016/j.ipm.2019.03.004."),
     "mcintire": (6, "McIntire G. How to build a \"fake news\" classification model[EB/OL]. ODSC, (2017-03-22)[2026-11-30]. https://opendatascience.com/how-to-build-a-fake-news-classification-model/."),
     "risdal": (7, "Risdal M. Getting real about fake news[DB/OL]. Kaggle, 2016[2026-11-30]. https://www.kaggle.com/datasets/mrisdal/fake-news."),
-    "zhoub": (8, "Zhou X, Elfardy H, Christodoulopoulos C, Butler T, Bansal M. Hidden biases in unreliable news detection datasets[C]//Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume. Online: ACL, 2021: 2482-2492. DOI: 10.18653/v1/2021.eacl-main.211."),
-    "geirhos": (9, "Geirhos R, Jacobsen J H, Michaelis C, Zemel R, Brendel W, Bethge M, Wichmann F A. Shortcut learning in deep neural networks[J]. Nature Machine Intelligence, 2020, 2(11): 665-673. DOI: 10.1038/s42256-020-00257-z."),
+    "zhoub": (8, "Zhou X, Elfardy H, Christodoulopoulos C, et al. Hidden biases in unreliable news detection datasets[C]//Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume. Online: ACL, 2021: 2482-2492. DOI: 10.18653/v1/2021.eacl-main.211."),
+    "geirhos": (9, "Geirhos R, Jacobsen J H, Michaelis C, et al. Shortcut learning in deep neural networks[J]. Nature Machine Intelligence, 2020, 2(11): 665-673. DOI: 10.1038/s42256-020-00257-z."),
     "granik": (10, "Granik M, Mesyura V. Fake news detection using naive Bayes classifier[C]//2017 IEEE First Ukraine Conference on Electrical and Computer Engineering (UKRCON). Kyiv: IEEE, 2017: 900-903. DOI: 10.1109/UKRCON.2017.8100379."),
     "ahmed18": (11, "Ahmed H, Traore I, Saad S. Detecting opinion spams and fake news using text classification[J]. Security and Privacy, 2018, 1(1): e9. DOI: 10.1002/spy2.9."),
     "ozbay": (12, "Ozbay F A, Alatas B. Fake news detection within online social media using supervised artificial intelligence algorithms[J]. Physica A: Statistical Mechanics and its Applications, 2020, 540: 123174. DOI: 10.1016/j.physa.2019.123174."),
-    "crammer": (13, "Crammer K, Dekel O, Keshet J, Shalev-Shwartz S, Singer Y. Online passive-aggressive algorithms[J]. Journal of Machine Learning Research, 2006, 7: 551-585."),
-    "perez": (14, "Pérez-Rosas V, Kleinberg B, Lefevre A, Mihalcea R. Automatic detection of fake news[C]//Proceedings of the 27th International Conference on Computational Linguistics. Santa Fe: ACL, 2018: 3391-3401."),
-    "potthast": (15, "Potthast M, Kiesel J, Reinartz K, Bevendorff J, Stein B. A stylometric inquiry into hyperpartisan and fake news[C]//Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics. Melbourne: ACL, 2018: 231-240. DOI: 10.18653/v1/P18-1022."),
+    "crammer": (13, "Crammer K, Dekel O, Keshet J, et al. Online passive-aggressive algorithms[J]. Journal of Machine Learning Research, 2006, 7: 551-585."),
+    "perez": (14, "Pérez-Rosas V, Kleinberg B, Lefevre A, et al. Automatic detection of fake news[C]//Proceedings of the 27th International Conference on Computational Linguistics. Santa Fe: ACL, 2018: 3391-3401."),
+    "potthast": (15, "Potthast M, Kiesel J, Reinartz K, et al. A stylometric inquiry into hyperpartisan and fake news[C]//Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics. Melbourne: ACL, 2018: 231-240. DOI: 10.18653/v1/P18-1022."),
     "horne": (16, "Horne B D, Adalı S. This just in: fake news packs a lot in title, uses simpler, repetitive content in text body, more similar to satire than real news[C]//Proceedings of the International AAAI Conference on Web and Social Media, 2017, 11(1): 759-766. DOI: 10.1609/icwsm.v11i1.14976."),
     "glove": (17, "Pennington J, Socher R, Manning C D. GloVe: global vectors for word representation[C]//Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing. Doha: ACL, 2014: 1532-1543. DOI: 10.3115/v1/D14-1162."),
     "liar": (18, "Wang W Y. \"Liar, liar pants on fire\": a new benchmark dataset for fake news detection[C]//Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics. Vancouver: ACL, 2017: 422-426. DOI: 10.18653/v1/P17-2067."),
     "kim": (19, "Kim Y. Convolutional neural networks for sentence classification[C]//Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing. Doha: ACL, 2014: 1746-1751. DOI: 10.3115/v1/D14-1181."),
     "nasir": (20, "Nasir J A, Khan O S, Varlamis I. Fake news detection: a hybrid CNN-RNN based deep learning approach[J]. International Journal of Information Management Data Insights, 2021, 1(1): 100007. DOI: 10.1016/j.jjimei.2020.100007."),
-    "bert": (21, "Devlin J, Chang M W, Lee K, Toutanova K. BERT: pre-training of deep bidirectional transformers for language understanding[C]//Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies. Minneapolis: ACL, 2019: 4171-4186. DOI: 10.18653/v1/N19-1423."),
+    "bert": (21, "Devlin J, Chang M W, Lee K, et al. BERT: pre-training of deep bidirectional transformers for language understanding[C]//Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies. Minneapolis: ACL, 2019: 4171-4186. DOI: 10.18653/v1/N19-1423."),
     "fakebert": (22, "Kaliyar R K, Goswami A, Narang P. FakeBERT: fake news detection in social media with a BERT-based deep learning approach[J]. Multimedia Tools and Applications, 2021, 80(8): 11765-11788. DOI: 10.1007/s11042-020-10183-2."),
     "mwpbert": (23, "Farokhian M, Rafe V, Veisi H. Fake news detection using dual BERT deep neural networks[J]. Multimedia Tools and Applications, 2024, 83: 43831-43848. DOI: 10.1007/s11042-023-17115-w."),
-    "yoon": (24, "Yoon S, Park K, Shin J, Lim H, Won S, Cha M, Jung K. Detecting incongruity between news headline and body text via a deep hierarchical encoder[C]//Proceedings of the AAAI Conference on Artificial Intelligence, 2019, 33(1): 791-800. DOI: 10.1609/aaai.v33i01.3301791."),
+    "yoon": (24, "Yoon S, Park K, Shin J, et al. Detecting incongruity between news headline and body text via a deep hierarchical encoder[C]//Proceedings of the AAAI Conference on Artificial Intelligence, 2019, 33(1): 791-800. DOI: 10.1609/aaai.v33i01.3301791."),
     "dietterich": (25, "Dietterich T G. Approximate statistical tests for comparing supervised classification learning algorithms[J]. Neural Computation, 1998, 10(7): 1895-1923. DOI: 10.1162/089976698300017197."),
-    "sanh": (26, "Sanh V, Debut L, Chaumond J, Wolf T. DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter[EB/OL]. arXiv: 1910.01108, (2019-10-02)[2026-12-06]. https://arxiv.org/abs/1910.01108."),
-    "sun": (27, "Sun C, Qiu X, Xu Y, Huang X. How to fine-tune BERT for text classification?[C]//Chinese Computational Linguistics. Cham: Springer, 2019: 194-206. DOI: 10.1007/978-3-030-32381-3_16."),
-    "guo": (28, "Guo C, Pleiss G, Sun Y, Weinberger K Q. On calibration of modern neural networks[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR, 2017, 70: 1321-1330."),
+    "sanh": (26, "Sanh V, Debut L, Chaumond J, et al. DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter[EB/OL]. arXiv: 1910.01108, (2019-10-02)[2026-12-06]. https://arxiv.org/abs/1910.01108."),
+    "sun": (27, "Sun C, Qiu X, Xu Y, et al. How to fine-tune BERT for text classification?[C]//Chinese Computational Linguistics. Cham: Springer, 2019: 194-206. DOI: 10.1007/978-3-030-32381-3_16."),
+    "guo": (28, "Guo C, Pleiss G, Sun Y, et al. On calibration of modern neural networks[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR, 2017, 70: 1321-1330."),
     "nadeau": (29, "Nadeau C, Bengio Y. Inference for the generalization error[J]. Machine Learning, 2003, 52(3): 239-281. DOI: 10.1023/A:1024068626366."),
     "ahmed17": (30, "Ahmed H, Traore I, Saad S. Detection of online fake news using n-gram analysis and machine learning techniques[C]//Intelligent, Secure, and Dependable Systems in Distributed and Cloud Environments. Cham: Springer, 2017: 127-138. DOI: 10.1007/978-3-319-69155-8_9."),
-    # 补全阶段新增（元数据逐条核对：VADER 来自 Crossref；SHAP 来自 NeurIPS 官方页面，页面无页码故不写；积分梯度只核对到 arXiv 记录，按 arXiv 版本著录）
+    # 补全阶段新增（VADER 元数据来自 Crossref；积分梯度与 SHAP 的会议版页码由用户核实）
     "hutto": ("新增", "Hutto C, Gilbert E. VADER: a parsimonious rule-based model for sentiment analysis of social media text[C]//Proceedings of the International AAAI Conference on Web and Social Media, 2014, 8(1): 216-225. DOI: 10.1609/icwsm.v8i1.14550."),
-    "sundararajan": ("新增", "Sundararajan M, Taly A, Yan Q. Axiomatic attribution for deep networks[EB/OL]. arXiv: 1703.01365, (2017-03-04)[2026-12-06]. https://arxiv.org/abs/1703.01365."),
-    "lundberg": ("新增", "Lundberg S M, Lee S I. A unified approach to interpreting model predictions[C]//Advances in Neural Information Processing Systems 30 (NIPS 2017). Curran Associates, 2017."),
+    "sundararajan": ("新增", "Sundararajan M, Taly A, Yan Q. Axiomatic attribution for deep networks[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR, 2017, 70: 3319-3328."),
+    "lundberg": ("新增", "Lundberg S M, Lee S I. A unified approach to interpreting model predictions[C]//Advances in Neural Information Processing Systems 30 (NIPS 2017). 2017: 4765-4774."),
 }
 
 
@@ -104,11 +104,48 @@ def main():
     g = rv.groupby("row_id", sort=False).agg(models=("source_model", lambda x: "、".join(s.split(" ")[0].replace("FINAL_LR", "LR 基线") for s in x)),
                                               true=("true_label", "first"), pred=("pred_label", "first"),
                                               cat=("category", "first"), reason=("reason", "first")).reset_index()
-    lines = ["Table: 附表 F1 高置信错误复核（30 篇，按开发集行号；\"人工抽查\"列由抽查人填写）", "",
+    # X2：有人工抽查结果（import_x2_review.py 生成）时以人工类别为准，否则用模型标注并注明"待抽查"
+    hp, sp = FN / "outputs" / "ext" / "x2_human_review.csv", FN / "outputs" / "ext" / "x2_human_summary.csv"
+    human = pd.read_csv(hp, keep_default_na=False).set_index("row_id") if hp.exists() else None
+    if human is not None:
+        assert set(human.index) == set(g.row_id) and len(human) == 30, "x2_human_review.csv does not match the 30 reviewed rows"
+        summ = pd.read_csv(sp).iloc[0]
+        cats = [human.loc[r, "human_category"] for r in g.row_id]
+    else:
+        cats = list(g.cat)
+    cnt = {c: cats.count(c) for c in "ABCD"}
+    ab = cnt["A"] + cnt["B"]
+    share = "约一半" if 0.4 <= ab / 30 <= 0.6 else ("不到一半" if ab / 30 < 0.4 else "一半以上")
+    tok = {"【X2_A】": str(cnt["A"]), "【X2_B】": str(cnt["B"]), "【X2_C】": str(cnt["C"]), "【X2_D】": str(cnt["D"]),
+           "【X2_AB_SHARE】": f"{share}（A、B 两类共 {ab} 篇）"}
+    if human is None:
+        tok.update({
+            "【X2_STATUS】": "模型辅助的主观标注，待 Basil Wang 人工抽查",
+            "【X2_DETAIL】": (f"A 疑似标签噪声 {cnt['A']} 篇，均为主流媒体稿件被不可靠网站原文转载后标为 FAKE；B 观点或评论类、真假边界模糊 {cnt['B']} 篇；"
+                             f"C 可以从内容判断的模型错误 {cnt['C']} 篇，例如煽动性党派文章被判为 REAL；D 正文过短或残缺 {cnt['D']} 篇，主要出现在 LR 基线的错误中。"),
+            "【X2_LIMIT】": "由模型辅助标注，尚待组员人工抽查，证据等级较低。",
+            "【X2_EVID_NOTE】": "（模型辅助标注，待人工抽查）", "【X2_EVID】": "D",
+            "【X2_F_STATUS】": "由模型辅助标注；Basil Wang 负责人工抽查，抽查结果交 Tim Lee 填入附表 F1 的\"人工抽查\"列（当前均为\"待抽查\"）。"})
+        col = ["待抽查"] * len(g)
+    else:
+        agree = f"人工与模型标注一致 {int(summ.n_agree)} / 30 篇（一致率 {summ.agreement:.3f}，Cohen's κ = {summ.kappa:.3f}）"
+        tok.update({
+            "【X2_STATUS】": "模型辅助标注后经 Basil Wang 逐篇人工抽查，以人工类别为准",
+            "【X2_DETAIL】": (f"A 疑似标签噪声 {cnt['A']} 篇；B 观点或评论类、真假边界模糊 {cnt['B']} 篇；C 可以从内容判断的模型错误 {cnt['C']} 篇；"
+                             f"D 正文过短或残缺 {cnt['D']} 篇。{agree}。"),
+            "【X2_LIMIT】": f"由模型辅助标注、经组员人工抽查，{agree}，仍属主观判断。",
+            "【X2_EVID_NOTE】": "（经人工抽查）", "【X2_EVID】": "C",
+            "【X2_F_STATUS】": (f"由模型辅助标注，Basil Wang 逐篇人工抽查；附表 F1 的\"类别\"列为模型标注，\"人工抽查\"列为人工类别"
+                                f"（与模型不同时标 *）。{agree}。")})
+        col = [human.loc[r, "human_category"] + ("" if str(human.loc[r, "agree"]) == "是" else " *") for r in g.row_id]
+    for k, v in tok.items():
+        body = body.replace(k, v)
+    lines = ["Table: 附表 F1 高置信错误复核（30 篇，按开发集行号；\"类别\"为模型标注，\"人工抽查\"为抽查人给出的类别）", "",
              "| 行号 | 出错的模型 | 真实 / 预测 | 类别 | 理由 | 人工抽查 |", "|---|---|---|---|---|---|"]
-    for r in g.itertuples():
-        lines.append(f"| {r.row_id} | {r.models.replace('DETECTOR', 'detector')} | {r.true} / {r.pred} | {r.cat} | {r.reason} | 待抽查 |")
+    for r, c in zip(g.itertuples(), col):
+        lines.append(f"| {r.row_id} | {r.models.replace('DETECTOR', 'detector')} | {r.true} / {r.pred} | {r.cat} | {r.reason} | {c} |")
     body = body.replace("【X2TABLE】", "\n".join(lines))
+    assert "【X2" not in body, "unfilled X2 token"
     rel = Path(os.path.relpath(FN, ROOT)).as_posix()
     body = body.replace("](../fake_news/", f"]({rel}/").replace("](media/", f"]({rel}/report_build/media/")
     # 中文语境的直双引号改为成对的中文引号（代码块与反引号内容除外）
@@ -139,7 +176,7 @@ def main():
         authors = re.split(r"\. (?=[A-Z\"“])", ent, maxsplit=1)[0]
         first = authors.split(",")[0].strip()
         year = (re.search(r"(?:\]\. |, |\[J\]\. )[^0-9]*?((?:19|20)\d{2})(?![\d.])", ent) or re.search(r"\((\d{4})-", ent)
-                or re.search(r", ((?:19|20)\d{2})\.$", ent))
+                or re.search(r", ((?:19|20)\d{2})\.$", ent) or re.search(r"\b((?:19|20)\d{2})\b", ent))
         etal = " 等" if "," in authors else ""
         mp.append(f"| [{n}] | [{old}] | {first}{etal}，{year.group(1)} |")
     (HERE / "ref_mapping.md").write_text("\n".join(mp) + "\n", encoding="utf-8")

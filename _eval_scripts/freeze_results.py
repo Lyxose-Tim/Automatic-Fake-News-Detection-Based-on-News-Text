@@ -39,6 +39,24 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v8":
+    # 定稿前修订：报告源文件与构建脚本、X2 抽查流程脚本、文档；文稿目录中的报告成品与检查清单（抽查表不记录，可能已被填写）
+    doc = root.parent
+    names = ["RESULTS.md", "README.md", "README_run.md", ".gitignore", "outputs/figures/FIGURES_v3.md",
+             "report_build/报告正文_src.md", "report_build/build_report.py", "report_build/check_report_numbers.py",
+             "report_build/make_figs.py", "report_build/postprocess.ps1", "report_build/build_all.ps1",
+             "report_build/ref_mapping.md", "report_build/make_x2_sheet.py", "report_build/import_x2_review.py",
+             "report_build/报告初稿.pdf", "outputs/ext/x2_error_review.csv"]
+    fs = [root / n for n in names if (root / n).exists()]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in ("报告正文.md", "报告初稿.docx", "定稿检查清单.md")
+           if (doc / n).exists()]
+    o8 = root / "outputs" / "logs" / "snapshot_v8.txt"
+    head = [f"# milestone snapshot v8 (pre-final revision: proofreading, references, X2 review workflow) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root, ../ = document folder; results tables unchanged since v7"]
+    o8.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v8", len(ls), "files ->", o8)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v7":
     # Z 阶段：outputs/plan_fill/**（不含模型权重）、fig29–fig31、新脚本、文档与报告文件
     doc = root.parent

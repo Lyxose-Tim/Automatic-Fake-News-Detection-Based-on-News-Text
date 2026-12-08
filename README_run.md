@@ -140,6 +140,21 @@ $env:FAKE_NEWS_BASE_PY = $base; powershell -File report_build\build_all.ps1
 
 加 `-NoCode` 时不生成第 7 章（代码全文），正文中指向第 7 章的引用改为指向代码仓库。生成的 `报告正文.md`、`报告初稿.docx` 写到文稿目录，PDF 与逐页 PNG 写到 `report_build/`。
 
+## 3g. X2 高置信错误的人工抽查（Wang 填表 → 交给 Tim → 导入）
+
+报告第 3.8 节与附录 F 的 30 篇高置信错误类别目前是模型辅助标注（证据等级 D）。人工抽查流程：
+
+| 步骤 | 谁 | 做什么 |
+|---|---|---|
+| 1 | Tim | `& $base -I report_build\make_x2_sheet.py` 生成文稿目录下的 `X2_抽查表.xlsx`（已存在时拒绝覆盖，确需重建加 `--force`）。该文件含新闻正文片段，不进仓库 |
+| 2 | Basil Wang | 先读工作表"说明"（类别定义、填写方法、示例），再在工作表"抽查"中填写黄色的三列：抽查类别（A/B/C/D）、是否同意（是/否）、备注；约 60 分钟。不要改其他列、不要增删行或排序 |
+| 3 | Basil Wang → Tim | 保存（文件名不变）后交给 Tim，放回文稿目录 |
+| 4 | Tim | 先检查：`& $base -I report_build\import_x2_review.py --check-only`。未通过时会逐行列出未填或矛盾之处（如选了"是"但两种类别不同），退回修改 |
+| 5 | Tim | 导入：`& $base -I report_build\import_x2_review.py`。脚本写 `outputs/ext/x2_human_review.csv`、`x2_human_summary.csv`（一致率与 Cohen's κ），在 `RESULTS.md` 第 12.5 节末尾写入人工抽查结果，运行数字核对，并调用 `report_build\build_all.ps1` 重新生成报告：附录 F 的"人工抽查"列填入人工类别（与模型不同时标 *），第 3.8 节、表 13、第 4.2 节与附表 A1 第 33 条改用人工类别统计，证据等级由 D 改为 C |
+| 6 | Tim | 逐页检查新的 PDF；如需重新导入（例如 Wang 改了几行），直接再运行第 5 步，结果会被覆盖 |
+
+导入需要 pandoc 与 Word（同第 3f 节）；只想写结果、不重建报告时加 `--no-build`。
+
 ## 6. 使用交付模型（CUMCM 环境，在 `fake_news` 目录下）
 
 单条预测（输出一行 JSON：标签、P(FAKE)、模式、模型版本）：

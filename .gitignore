@@ -23,6 +23,9 @@ outputs/tables/e8_errors.csv
 outputs/opt/o4_top_errors.csv
 outputs/plan_fill/z1_examples.csv
 deliver/examples.json
+# X2 人工抽查表（含新闻正文片段，只在组内传递）
+X2_抽查表*.xlsx
+*.xlsx
 # 设计文件的历史版本（以冻结的 实验设计.md 为准）
 实验设计_v1.md
 # 含新闻原文 token 的热力图
