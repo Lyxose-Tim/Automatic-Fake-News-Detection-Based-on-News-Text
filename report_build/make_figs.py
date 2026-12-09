@@ -63,7 +63,7 @@ def fig26():
     arrow(ax, xs[2] + w + 0.005, yt, xs[3] - 0.005, yt)
     lab = dict(ha="center", fontsize=7.5, color="#404040", style="italic")
     ax.text((xs[1] + w + xs[2]) / 2, 0.975, "LR 0.942", va="bottom", **lab)
-    ax.text((xs[2] + w + xs[3]) / 2, 0.975, "BERT 0.981, but 0.882\non masked text", va="bottom", **lab)
+    ax.text((xs[2] + w + xs[3]) / 2, 0.975, "STD 0.981, but 0.898\non masked text", va="bottom", **lab)
     arrow(ax, xs[3] + w / 2, 0.555, xs[3] + w / 2, 0.085 + h)
     ax.text(xs[3] + w / 2 - 0.012, 0.52, "relies on quotes,\nsources, dates", ha="right", va="center", fontsize=7.5, color="#404040", style="italic")
     yb = 0.085 + h / 2
@@ -86,7 +86,7 @@ def fig27():
              ("Drop index\ncolumn", "alone gives\naccuracy 1.000"),
              ("Drop empty\nbodies", "36 removed\n(all FAKE)"),
              ("Drop duplicate\nbodies", "241 removed\n-> 6058 articles"),
-             ("Group near-\nduplicates", "same body prefix or\nsame title -> 5981 groups")]
+             ("Group: same title /\nsame body prefix", "union-find\n-> 5981 groups")]
     for i, (t, b) in enumerate(steps):
         x = 0.01 + i * 0.2
         box(ax, x, 0.74, bw, bh, t, b)

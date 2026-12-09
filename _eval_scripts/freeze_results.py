@@ -41,6 +41,24 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v10":
+    # 报告按审计修订（D21）：报告源稿与生成脚本、X2 流程脚本、两张报告示意图、文档；文稿目录中的报告成品与审计文档
+    doc = root.parent
+    names = ["RESULTS.md", "README_run.md", "deliver/predict.py", "src/s32_audit.py", "outputs/audit/audit_key_numbers.csv",
+             "outputs/figures/fig26_research_framework.png", "outputs/figures/fig27_data_evaluation_flow.png",
+             "report_build/报告正文_src.md", "report_build/build_report.py", "report_build/check_report_numbers.py",
+             "report_build/make_figs.py", "report_build/make_x2_sheet.py", "report_build/import_x2_review.py",
+             "report_build/ref_mapping.md", "report_build/报告初稿.pdf"]
+    fs = [root / n for n in names if (root / n).exists()]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in
+           ("报告正文.md", "报告初稿.docx", "报告修订清单_审计.md") if (doc / n).exists()]
+    o10 = root / "outputs" / "logs" / "snapshot_v10.txt"
+    head = [f"# milestone snapshot v10 (report revised per the independent audit, D21) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root, ../ = document folder; the X2 workbook is not recorded (it will be filled in)"]
+    o10.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v10", len(ls), "files ->", o10)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v9":
     # 独立审计后的修正：审计回应分析 P30–P34 的全部输出、登记计划、新增与修改的脚本和文档（已有结果表不变）
     names = ["RESULTS.md", "README.md", "README_run.md", "实验编号对照.md", ".gitignore",

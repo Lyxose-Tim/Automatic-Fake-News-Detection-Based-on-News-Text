@@ -103,11 +103,8 @@ def main(argv=None):
     if a.csv:
         df = pd.read_csv(a.csv, keep_default_na=False)
         assert {"title", "text"} <= set(df.columns), "CSV must contain title and text columns"
-        pred = pr.predict_df(df)
-        lab = "label"
-        if "label" in df.columns:      # 输入已有真值列 label 时，预测列改名 pred_label，避免同名两列
-            pred = pred.rename(columns={"label": "pred_label"})
-            lab = "pred_label"
+        lab = "pred_label" if "label" in df.columns else "label"      # 输入已有真值列 label 时，预测列改名 pred_label
+        pred = pr.predict_df(df).rename(columns={"label": lab})
         res = pd.concat([df.reset_index(drop=True), pred], axis=1)
         if a.out:
             res.to_csv(a.out, index=False, encoding="utf-8", lineterminator="\n")

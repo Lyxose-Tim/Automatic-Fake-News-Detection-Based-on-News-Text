@@ -5,3 +5,11 @@ E2: two steps combined = L2a - L2c,0.008002598974326647,e2_summary
 P24: distinct test documents with a dev near-duplicate / 1212 (audit P1-4),0.028877887788778877,z6_summary
 P24: dev-test near-duplicate pairs / 1212,0.040429042904290426,z6_summary
 test seed 42: DETECTOR V0 - STD V0 (audit P1-5),-0.004125412541254203,"o_confirm, f3_confirm"
+"test V0, E10 T1 seed 42: errors (audit P1-2)",32.0,saved test predictions
+"test V0, E10 T1 seed 42: errors shared with FINAL_LR (audit P1-2)",9.0,saved test predictions
+"test V0, E10 T3 seed 42: errors (audit P1-2)",22.0,saved test predictions
+"test V0, E10 T3 seed 42: errors shared with FINAL_LR (audit P1-2)",6.0,saved test predictions
+"test V0, P15 STD seed 42: errors (audit P1-2)",24.0,saved test predictions
+"test V0, P15 STD seed 42: errors shared with FINAL_LR (audit P1-2)",8.0,saved test predictions
+test V0 seed 42: DETECTOR right & STD wrong (audit P1-5),5.0,"o_predictions, f3_predictions"
+test V0 seed 42: DETECTOR wrong & STD right (audit P1-5),10.0,"o_predictions, f3_predictions"

@@ -48,6 +48,7 @@ REFS = {
     "sanh": (26, "Sanh V, Debut L, Chaumond J, et al. DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter[EB/OL]. arXiv: 1910.01108, (2019-10-02)[2026-12-06]. https://arxiv.org/abs/1910.01108."),
     "sun": (27, "Sun C, Qiu X, Xu Y, et al. How to fine-tune BERT for text classification?[C]//Chinese Computational Linguistics. Cham: Springer, 2019: 194-206. DOI: 10.1007/978-3-030-32381-3_16."),
     "guo": (28, "Guo C, Pleiss G, Sun Y, et al. On calibration of modern neural networks[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR, 2017, 70: 1321-1330."),
+    "alpaydin": ("新增", "Alpaydın E. Combined 5×2 cv F test for comparing supervised classification learning algorithms[J]. Neural Computation, 1999, 11(8): 1885-1892."),
     "nadeau": (29, "Nadeau C, Bengio Y. Inference for the generalization error[J]. Machine Learning, 2003, 52(3): 239-281. DOI: 10.1023/A:1024068626366."),
     "ahmed17": (30, "Ahmed H, Traore I, Saad S. Detection of online fake news using n-gram analysis and machine learning techniques[C]//Intelligent, Secure, and Dependable Systems in Distributed and Cloud Environments. Cham: Springer, 2017: 127-138. DOI: 10.1007/978-3-319-69155-8_9."),
     # 补全阶段新增（VADER 元数据来自 Crossref；积分梯度与 SHAP 的会议版页码由用户核实）
@@ -114,28 +115,26 @@ def main():
     else:
         cats = list(g.cat)
     cnt = {c: cats.count(c) for c in "ABCD"}
-    ab = cnt["A"] + cnt["B"]
-    share = "约一半" if 0.4 <= ab / 30 <= 0.6 else ("不到一半" if ab / 30 < 0.4 else "一半以上")
-    tok = {"【X2_A】": str(cnt["A"]), "【X2_B】": str(cnt["B"]), "【X2_C】": str(cnt["C"]), "【X2_D】": str(cnt["D"]),
-           "【X2_AB_SHARE】": f"{share}（A、B 两类共 {ab} 篇）"}
+    # 审计 P0-2：不再由 A + B 的比例推断"约一半错误受标签限制"
+    tok = {"【X2_A】": str(cnt["A"]), "【X2_B】": str(cnt["B"]), "【X2_C】": str(cnt["C"]), "【X2_D】": str(cnt["D"])}
     if human is None:
         tok.update({
-            "【X2_STATUS】": "模型辅助的主观标注，待 Basil Wang 人工抽查",
-            "【X2_DETAIL】": (f"A 疑似标签噪声 {cnt['A']} 篇，均为主流媒体稿件被不可靠网站原文转载后标为 FAKE；B 观点或评论类、真假边界模糊 {cnt['B']} 篇；"
-                             f"C 可以从内容判断的模型错误 {cnt['C']} 篇，例如煽动性党派文章被判为 REAL；D 正文过短或残缺 {cnt['D']} 篇，主要出现在 LR 基线的错误中。"),
-            "【X2_LIMIT】": "由模型辅助标注，尚待组员人工抽查，证据等级较低。",
+            "【X2_STATUS】": "模型辅助的主观标注，待 Tianle Lee 人工抽查",
+            "【X2_DETAIL】": (f"A 疑似标签问题 {cnt['A']} 篇（模型标注理由为\"疑似主流媒体稿件被不可靠网站转载\"，未逐篇核对原报道）；B 观点或评论类、真假边界模糊 {cnt['B']} 篇；"
+                             f"C 可以从内容判断的模型错误 {cnt['C']} 篇；D 正文过短或残缺 {cnt['D']} 篇，主要出现在 LR 基线的错误中。以上均为模型辅助标注，待人工核实。"),
+            "【X2_LIMIT】": "由模型辅助标注，尚待人工抽查，证据等级较低。",
             "【X2_EVID_NOTE】": "（模型辅助标注，待人工抽查）", "【X2_EVID】": "D",
-            "【X2_F_STATUS】": "由模型辅助标注；Basil Wang 负责人工抽查，抽查结果交 Tim Lee 填入附表 F1 的\"人工抽查\"列（当前均为\"待抽查\"）。"})
+            "【X2_F_STATUS】": "由模型辅助标注；Tianle Lee 负责人工抽查，抽查结果由 yx Lee 导入附表 F1 的\"人工抽查\"列（当前均为\"待抽查\"）。\"理由\"列是模型标注的理由，未经核实。"})
         col = ["待抽查"] * len(g)
     else:
         agree = f"人工与模型标注一致 {int(summ.n_agree)} / 30 篇（一致率 {summ.agreement:.3f}，Cohen's κ = {summ.kappa:.3f}）"
         tok.update({
-            "【X2_STATUS】": "模型辅助标注后经 Basil Wang 逐篇人工抽查，以人工类别为准",
-            "【X2_DETAIL】": (f"A 疑似标签噪声 {cnt['A']} 篇；B 观点或评论类、真假边界模糊 {cnt['B']} 篇；C 可以从内容判断的模型错误 {cnt['C']} 篇；"
+            "【X2_STATUS】": "模型辅助标注后经 Tianle Lee 逐篇人工抽查，以人工类别为准",
+            "【X2_DETAIL】": (f"A 疑似标签问题 {cnt['A']} 篇（其中给出原报道出处的 {int(summ.get('human_A_with_source', 0))} 篇）；B 观点或评论类、真假边界模糊 {cnt['B']} 篇；C 可以从内容判断的模型错误 {cnt['C']} 篇；"
                              f"D 正文过短或残缺 {cnt['D']} 篇。{agree}。"),
-            "【X2_LIMIT】": f"由模型辅助标注、经组员人工抽查，{agree}，仍属主观判断。",
+            "【X2_LIMIT】": f"由模型辅助标注、经人工抽查，{agree}，仍属主观判断；样本是高置信精选个案。",
             "【X2_EVID_NOTE】": "（经人工抽查）", "【X2_EVID】": "C",
-            "【X2_F_STATUS】": (f"由模型辅助标注，Basil Wang 逐篇人工抽查；附表 F1 的\"类别\"列为模型标注，\"人工抽查\"列为人工类别"
+            "【X2_F_STATUS】": (f"由模型辅助标注，Tianle Lee 逐篇人工抽查；附表 F1 的\"类别\"列为模型标注，\"人工抽查\"列为人工类别"
                                 f"（与模型不同时标 *）。{agree}。")})
         col = [human.loc[r, "human_category"] + ("" if str(human.loc[r, "agree"]) == "是" else " *") for r in g.row_id]
     for k, v in tok.items():
@@ -179,6 +178,7 @@ def main():
                 or re.search(r", ((?:19|20)\d{2})\.$", ent) or re.search(r"\b((?:19|20)\d{2})\b", ent))
         etal = " 等" if "," in authors else ""
         mp.append(f"| [{n}] | [{old}] | {first}{etal}，{year.group(1)} |")
+    mp += ["", "注：Granik M 等（2017）的 IEEE 原文未取得，仅核对了引用格式与上下文的一致性，未核验原文；正文只引用其\"朴素贝叶斯\"这一事实性提及。"]
     (HERE / "ref_mapping.md").write_text("\n".join(mp) + "\n", encoding="utf-8")
     print("references:", len(order), "all cited and all citations resolved")
     print("\n".join(mp))

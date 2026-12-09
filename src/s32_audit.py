@@ -521,6 +521,27 @@ def job_numbers():
         {"quantity": "P24: dev-test near-duplicate pairs / 1212", "value": 49 / 1212, "source": "z6_summary"},
         {"quantity": "test seed 42: DETECTOR V0 - STD V0 (audit P1-5)", "value": det - std, "source": "o_confirm, f3_confirm"},
     ]
+    # 审计 P1-2：种子 42 的错误数与 FINAL_LR 共同错误数（只读已存测试预测，不调用 load_test()；用户于审计回应后批准核实）
+    lr = common.read_csv(config.TABLE_DIR / "final_test_predictions.csv")
+    lr = lr[lr.name == "FINAL_LR"].set_index("row_id")
+    lw = lr.y_pred != lr.y_true
+    bt = common.read_csv(config.TABLE_DIR / "final_test_bert_predictions.csv")
+    f3p = common.read_csv(config.OUT_DIR / "final" / "f3_predictions.csv")
+    sets = {"E10 T1 seed 42": bt[(bt.run == "T1_s42") & (bt.test_variant == "V0")],
+            "E10 T3 seed 42": bt[(bt.run == "T3_s42") & (bt.test_variant == "V0")],
+            "P15 STD seed 42": f3p[(f3p.model == "STD") & (f3p.seed.astype(str) == "42") & (f3p.test_text == "V0")]}
+    for k, d in sets.items():
+        d = d.set_index("row_id").loc[lr.index]
+        w = d.y_pred != d.y_true
+        rows.append({"quantity": f"test V0, {k}: errors (audit P1-2)", "value": int(w.sum()), "source": "saved test predictions"})
+        rows.append({"quantity": f"test V0, {k}: errors shared with FINAL_LR (audit P1-2)", "value": int((w & lw).sum()),
+                     "source": "saved test predictions"})
+    op = common.read_csv(config.OUT_DIR / "opt" / "o_predictions.csv")
+    det = op[(op.model == "DETECTOR") & (op.seed.astype(str) == "42") & (op.input == "V0")].set_index("row_id").loc[lr.index]
+    std = sets["P15 STD seed 42"].set_index("row_id").loc[lr.index]
+    dr, sr = det.y_pred == det.y_true, std.y_pred == std.y_true
+    rows.append({"quantity": "test V0 seed 42: DETECTOR right & STD wrong (audit P1-5)", "value": int((dr & ~sr).sum()), "source": "o_predictions, f3_predictions"})
+    rows.append({"quantity": "test V0 seed 42: DETECTOR wrong & STD right (audit P1-5)", "value": int((~dr & sr).sum()), "source": "o_predictions, f3_predictions"})
     R = pd.DataFrame(rows)
     asave(R, "audit_key_numbers")
     log(R.to_string(index=False))

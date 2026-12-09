@@ -26,8 +26,8 @@ CATEGORIES = [("A", "疑似标签噪声", "例如：主流媒体稿件被不可�
               ("C", "模型错误", "从内容可以判断真假，但模型判错（例如煽动性党派文章被判为 REAL）"),
               ("D", "正文过短或残缺", "正文只有一两句、只有链接或图片说明，无法从正文判断")]
 COLUMNS = ["编号", "row_id", "来源模型", "真实标签", "预测标签", "置信度", "标题", "正文前 800 字符",
-           "模型标注类别", "模型标注理由", "抽查类别（A/B/C/D）", "是否同意（是/否）", "备注"]
-FILL_COLS = COLUMNS[-3:]
+           "模型标注类别", "模型标注理由", "抽查类别（A/B/C/D）", "是否同意（是/否）", "备注", "A 类证据（原报道链接或出处）"]
+FILL_COLS = COLUMNS[-4:]
 FONT = "Arial"
 
 
@@ -42,7 +42,7 @@ def rows():
         r = g.iloc[0]
         text = str(dev.loc[rid, "text"])
         out.append([k, int(rid), models, r.true_label, r.pred_label, conf, str(dev.loc[rid, "title"]),
-                    text[:800] + ("……" if len(text) > 800 else ""), r.category, r.reason, None, None, None])
+                    text[:800] + ("……" if len(text) > 800 else ""), r.category, r.reason, None, None, None, None])
     assert len(out) == 30, len(out)
     return out
 
@@ -68,11 +68,12 @@ def main():
         lines.append((f"{c}  {name}　　（{hint}）", False))
     lines += [("", False),
               ("填写方法", True),
-              ("1. 打开工作表\"抽查\"。只填写黄色底色的三列：\"抽查类别（A/B/C/D）\"、\"是否同意（是/否）\"、\"备注\"；其他列不要修改，也不要增删行或调整顺序。", False),
+              ("1. 打开工作表\"抽查\"。只填写黄色底色的四列：\"抽查类别（A/B/C/D）\"、\"是否同意（是/否）\"、\"备注\"、\"A 类证据（原报道链接或出处）\"；其他列不要修改，也不要增删行或调整顺序。", False),
               ("2. 阅读标题与正文前 800 字符（必要时可按 row_id 在开发集中查看全文），先独立判断类别，再看模型标注类别与理由。", False),
               ("3. \"抽查类别\"从下拉框选 A / B / C / D；\"是否同意\"表示你的类别是否与模型标注类别相同：相同选\"是\"，不同选\"否\"。", False),
               ("4. \"备注\"可选；选\"否\"时请用一句话写明理由。", False),
-              ("5. 30 行都填完后保存（文件名不变），交给 Tim Lee，由他运行 import_x2_review.py 导入。导入脚本会检查是否填写完整、\"是否同意\"与类别是否矛盾。", False),
+              ("4b. 判为 A 类且认为是转载时，请在\"A 类证据（原报道链接或出处）\"列给出原报道的链接或可核对的出处（媒体、日期、标题）。没有出处也可以选 A，但报告只把给出出处的篇目写作\"转载\"。", False),
+              ("5. 30 行都填完后保存（文件名不变），交给 yx Lee，由他运行 import_x2_review.py 导入。导入脚本会检查是否填写完整、\"是否同意\"与类别是否矛盾。", False),
               ("", False),
               ("预计用时", True),
               ("每篇约 2 分钟，30 篇共约 60 分钟。", False),
@@ -84,8 +85,8 @@ def main():
         cell.alignment = Alignment(wrap_text=True, vertical="top")
     ws.column_dimensions["A"].width = 120
     r0 = len(lines) + 1
-    ex_head = ["模型标注类别", "抽查类别（A/B/C/D）", "是否同意（是/否）", "备注"]
-    ex_rows = [["B", "B", "是", ""], ["C", "A", "否", "正文与某主流媒体报道逐字相同，应为转载造成的标签噪声"]]
+    ex_head = ["模型标注类别", "抽查类别（A/B/C/D）", "是否同意（是/否）", "备注", "A 类证据（原报道链接或出处）"]
+    ex_rows = [["B", "B", "是", "", ""], ["C", "A", "否", "正文与某主流媒体报道逐字相同，应为转载造成的标签噪声", "示例媒体，2016-10-01，《示例标题》（虚构）"]]
     for j, h in enumerate(ex_head):
         c = ws.cell(row=r0, column=1 + j, value=h)
         c.font = Font(name=FONT, bold=True)
@@ -96,11 +97,11 @@ def main():
             c = ws.cell(row=r0 + i, column=1 + j, value=v)
             c.font = Font(name=FONT, italic=True, color="7F7F7F")
             c.border = box
-    for col, w in zip("BCD", (22, 20, 60)):
+    for col, w in zip("BCDE", (22, 20, 60, 40)):
         ws.column_dimensions[col].width = w
 
     ws2 = wb.create_sheet("抽查")
-    widths = [6, 8, 16, 9, 9, 22, 36, 80, 10, 40, 14, 14, 30]
+    widths = [6, 8, 16, 9, 9, 22, 36, 80, 10, 40, 14, 14, 30, 40]
     for j, (h, w) in enumerate(zip(COLUMNS, widths), start=1):
         c = ws2.cell(row=1, column=j, value=h)
         c.font = Font(name=FONT, bold=True)
@@ -128,7 +129,7 @@ def main():
     dv1.add(f"K2:K{n}")
     dv2.add(f"L2:L{n}")
     ws2.freeze_panes = "C2"
-    ws2.auto_filter.ref = f"A1:M{n}"
+    ws2.auto_filter.ref = f"A1:N{n}"
     wb.active = 1
     wb.save(OUT)
     print("written", OUT, "rows", len(data))

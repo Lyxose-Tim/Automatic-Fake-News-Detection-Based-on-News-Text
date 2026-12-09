@@ -4,7 +4,7 @@
 2) 计算人工与模型标注的一致率与 Cohen's κ；
 3) 写 outputs/ext/x2_human_review.csv（逐篇）与 x2_human_summary.csv（汇总），并在 RESULTS.md 第 12.5 节末尾写入人工抽查结果；
 4) 运行 RESULTS 数字核对，并调用 build_all.ps1 重新生成报告（附录 F"人工抽查"列、第 3.8 节统计与证据等级由 build_report.py 按人工结果填写）。
-用法: python -I import_x2_review.py [X2_抽查表.xlsx 路径] [--reviewer "Basil Wang"] [--check-only] [--no-build]
+用法: python -I import_x2_review.py [X2_抽查表.xlsx 路径] [--reviewer "Tianle Lee"] [--check-only] [--no-build]
   默认路径为文稿目录（仓库的上一级目录，或环境变量 REPORT_DOC_DIR）下的 X2_抽查表.xlsx。
   --check-only  只检查与计算，不写任何文件；--no-build  写结果但不重新生成报告。
 退出码：0 成功；2 表格未填完或有矛盾（会逐行列出）。"""
@@ -24,6 +24,7 @@ FN = HERE.parent
 DOC = Path(os.environ.get("REPORT_DOC_DIR", FN.parent)).resolve()
 EXT = FN / "outputs" / "ext"
 COL_CAT, COL_AGREE, COL_NOTE = "抽查类别（A/B/C/D）", "是否同意（是/否）", "备注"
+COL_EVID = "A 类证据（原报道链接或出处）"   # 审计后新增的可选列（旧表没有时按空处理）
 BEGIN, END = "<!-- X2_HUMAN_BEGIN -->", "<!-- X2_HUMAN_END -->"
 
 
@@ -33,6 +34,8 @@ def load(path):
     miss = [c for c in need if c not in df.columns]
     if miss:
         sys.exit(f"工作表\"抽查\"缺少列：{miss}（请不要修改表头）")
+    if COL_EVID not in df.columns:
+        df[COL_EVID] = ""
     return df
 
 
@@ -83,7 +86,7 @@ def update_results(text_block):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("xlsx", nargs="?", default=str(DOC / "X2_抽查表.xlsx"))
-    ap.add_argument("--reviewer", default="Basil Wang")
+    ap.add_argument("--reviewer", default="Tianle Lee")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--no-build", action="store_true")
     a = ap.parse_args()
@@ -100,6 +103,8 @@ def main():
     summ = {"reviewer": a.reviewer, "n": 30, "n_agree": n_agree, "agreement": n_agree / 30, "kappa": k}
     summ.update({f"human_{c}": int((cat == c).sum()) for c in "ABCD"})
     summ.update({f"model_{c}": int((model == c).sum()) for c in "ABCD"})
+    evid = df[COL_EVID].str.strip()
+    summ["human_A_with_source"] = int(((cat == "A") & (evid != "")).sum())
     summ.update({"source_file": path.name, "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                  "imported_at": datetime.datetime.now().isoformat(timespec="seconds")})
     print("检查通过。人工 A/B/C/D =", [summ[f"human_{c}"] for c in "ABCD"], " 模型 A/B/C/D =", [summ[f"model_{c}"] for c in "ABCD"])
@@ -107,14 +112,14 @@ def main():
     if a.check_only:
         return
     rows = pd.DataFrame({"row_id": rid.astype(int), "model_category": model, "human_category": cat, "agree": agree,
-                         "note": df[COL_NOTE].str.strip()})
+                         "note": df[COL_NOTE].str.strip(), "a_source": evid})
     rows.to_csv(EXT / "x2_human_review.csv", index=False, encoding="utf-8", lineterminator="\n")
     pd.DataFrame([summ]).to_csv(EXT / "x2_human_summary.csv", index=False, encoding="utf-8", lineterminator="\n")
     update_results(
         f"**人工抽查（{a.reviewer}，导入于 {summ['imported_at'][:10]}；`x2_human_review`、`x2_human_summary`）：** 30 篇逐篇抽查，"
         f"人工类别 A {summ['human_A']} / B {summ['human_B']} / C {summ['human_C']} / D {summ['human_D']}"
         f"（模型标注为 {summ['model_A']} / {summ['model_B']} / {summ['model_C']} / {summ['model_D']}）；"
-        f"与模型标注一致 {n_agree} / 30 篇，一致率 {n_agree / 30:.3f}，Cohen's κ = {k:.3f}。报告中的 X2 统计以人工类别为准，"
+        f"与模型标注一致 {n_agree} / 30 篇，一致率 {n_agree / 30:.3f}，Cohen's κ = {k:.3f}；人工判为 A 且给出原报道出处的 {summ['human_A_with_source']} 篇，只有这些篇目可写作\"转载\"。报告中的 P22 统计以人工类别为准，"
         f"证据等级由 D（未经人工复核的主观标注）改为 C（经人工复核）。")
     py = sys.executable
     r = subprocess.run([py, "-I", str(FN / "_eval_scripts" / "check_results_numbers.py"), str(FN)], capture_output=True, text=True, encoding="utf-8")
