@@ -7,7 +7,9 @@
 4. 单条样本在 CPU 与 GPU 上的推理耗时（预热 1 次后取 5 次中位数）
 5. detector 引号不变性：20 条含弯引号的开发集样本，把弯引号换成直引号（Q）后 detector 标签必须完全一致
 6. detector 的 UNCERTAIN 规则：校准后 P(FAKE) 落在 [0.5 − δ, 0.5 + δ] 时标签为 UNCERTAIN
-结果写 deliver/tests/test_report.csv（四种模式）；v2 的 outputs/final/f4_test_report.csv 保持不变，本轮结果另存 outputs/opt/o_test_report.csv。"""
+7. （审计后新增）输入 CSV 已有 label 列时，命令行输出的预测列名为 pred_label，原 label 列保持不变
+结果写 deliver/tests/test_report.csv（四种模式）；v2 的 outputs/final/f4_test_report.csv 保持不变，本轮结果另存 outputs/opt/o_test_report.csv。
+设置环境变量 FAKE_NEWS_TEST_OUT=<目录> 时，两份报告改写到该目录（仓库内的存档报告不变，用于回归验证）。"""
 import os
 import sys
 import time
@@ -138,10 +140,26 @@ def main():
     exp = np.array(["UNCERTAIN", "UNCERTAIN", "UNCERTAIN", "FAKE", "REAL", "FAKE", "REAL"])
     got = pdet.labels(probe)
     rec(f"detector UNCERTAIN rule (delta = {d_})", "detector", bool((got == exp).all()), bool((got == exp).all()))
+    # 7. 输入已有 label 列时，预测列名为 pred_label
+    lab20 = s20.copy()
+    lab20["label"] = dev.set_index("row_id").loc[lab20["row_id"], "label"].to_numpy()
+    lab20.to_csv(tmp / "in20_label.csv", index=False, encoding="utf-8")
+    subprocess.run([py, "-I", "-W", "ignore", str(DELIVER / "predict.py"), "--mode", "lr", "--csv", str(tmp / "in20_label.csv"),
+                    "--out", str(tmp / "out_label.csv")], check=True, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ol_ = pd.read_csv(tmp / "out_label.csv", keep_default_na=False)
+    ok = (list(ol_.columns).count("label") == 1 and "pred_label" in ol_.columns
+          and bool((ol_["label"].to_numpy() == lab20["label"].to_numpy()).all()))
+    rec("CSV with an existing label column: prediction written as pred_label, label kept", "lr", ok, ok)
     rep = pd.DataFrame(rows)
-    rep.to_csv(HERE / "test_report.csv", index=False, encoding="utf-8")
-    import opt_lib as ol
-    ol.osave(rep, "o_test_report")
+    out_dir = os.environ.get("FAKE_NEWS_TEST_OUT")
+    if out_dir:
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        rep.to_csv(Path(out_dir) / "test_report.csv", index=False, encoding="utf-8")
+        rep.to_csv(Path(out_dir) / "o_test_report.csv", index=False, encoding="utf-8")
+    else:
+        rep.to_csv(HERE / "test_report.csv", index=False, encoding="utf-8")
+        import opt_lib as ol
+        ol.osave(rep, "o_test_report")
     for f in tmp.glob("*"):
         f.unlink()
     tmp.rmdir()

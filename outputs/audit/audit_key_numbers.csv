@@ -1,0 +1,7 @@
+quantity,value,source
+E2: dedup effect under plain KFold = L2a - L2b (audit P1-3),0.004712814343600047,e2_summary
+E2: grouping effect on deduplicated data = L2b - L2c (audit P1-3),0.0032897846307266,e2_summary
+E2: two steps combined = L2a - L2c,0.008002598974326647,e2_summary
+P24: distinct test documents with a dev near-duplicate / 1212 (audit P1-4),0.028877887788778877,z6_summary
+P24: dev-test near-duplicate pairs / 1212,0.040429042904290426,z6_summary
+test seed 42: DETECTOR V0 - STD V0 (audit P1-5),-0.004125412541254203,"o_confirm, f3_confirm"

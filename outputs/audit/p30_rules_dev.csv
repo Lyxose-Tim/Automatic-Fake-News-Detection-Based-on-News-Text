@@ -1,0 +1,160 @@
+scope,line,n_fake,n_real,N_fake,N_real,rate_fake,rate_real,selected,in_config,config_group,status
+all_dev,The Associated Press contributed to this report.,0,85,2447,2399,0.0,0.035431429762401004,True,True,V1,common
+all_dev,Email,66,0,2447,2399,0.026971802206783815,0.0,True,True,V2,common
+all_dev,Print,31,0,2447,2399,0.012668573763792398,0.0,True,True,V2,common
+all_dev,Comments,23,0,2447,2399,0.00939926440539436,0.0,True,True,V2,common
+all_dev,We Are Change,23,0,2447,2399,0.00939926440539436,0.0,True,True,V1,common
+all_dev,"Howard Kurtz is a Fox News analyst and the host of ""MediaBuzz"" (Sundays 11 a.m. and 5 p.m. ET). He is the author of five books and is based in Washington. Follow him at @HowardKurtz. Click here for more information on Howard Kurtz.",0,21,2447,2399,0.0,0.008753647353063776,True,True,V1,common
+all_dev,0 Add Comment,21,0,2447,2399,0.00858193706579485,0.0,True,True,V2,common
+all_dev,Share:,21,0,2447,2399,0.00858193706579485,0.0,True,True,V2,common
+all_dev,"We encourage you to share and republish our reports, analyses, breaking news and videos ( Click for details ).",20,0,2447,2399,0.008173273395995096,0.0,True,True,V2,common
+all_dev,Source,19,0,2447,2399,0.007764609726195341,0.0,True,True,V2,common
+all_dev,How SNL's 'the bubble' sketch about polarization is all too true,0,17,2447,2399,0.0,0.0070862859524802,True,True,V2,common
+all_dev,"Read more from Dana Milbank’s archive, follow him on Twitter or subscribe to his updates on Facebook.",0,17,2447,2399,0.0,0.0070862859524802,True,True,V1,common
+all_dev,FOR ENTIRE ARTICLE CLICK LINK,16,0,2447,2399,0.006538618716796077,0.0,True,True,V2,common
+all_dev,Leave a reply,16,0,2447,2399,0.006538618716796077,0.0,True,True,V2,common
+all_dev,by Yves Smith,16,0,2447,2399,0.006538618716796077,0.0,True,True,V1,common
+all_dev,"""If “Survivor” was actually real and had stakes worth caring about, it would be what happens here, and “The Sacred Science” hopefully is merely one in a long line of exciting endeavors from this group."" - Billy Okeefe, McClatchy Tribune",15,0,2447,2399,0.006129955046996322,0.0,True,False,,enter
+all_dev,0 comments,15,0,2447,2399,0.006129955046996322,0.0,True,True,V2,common
+all_dev,Sources:,15,0,2447,2399,0.006129955046996322,0.0,True,True,V2,common
+all_dev,"The Sacred Science follows eight people from around the world, with varying physical and psychological illnesses, as they embark on a one-month healing journey into the heart of the Amazon jungle.",15,0,2447,2399,0.006129955046996322,0.0,True,False,,enter
+all_dev,You can watch this documentary film FREE for 10 days by clicking here.,15,0,2447,2399,0.006129955046996322,0.0,True,False,,enter
+all_dev,Donate!,13,0,2447,2399,0.0053126277073968125,0.0,True,True,V2,common
+all_dev,Follow us on Facebook!,13,0,2447,2399,0.0053126277073968125,0.0,True,True,V2,common
+all_dev,Follow us on Twitter!,13,0,2447,2399,0.0053126277073968125,0.0,True,True,V2,common
+all_dev,{snip},13,0,2447,2399,0.0053126277073968125,0.0,True,True,V2,common
+all_dev,"We believe Christians need and deserve their own global news network to keep the worldwide Church informed, and to offer Christians a positive alternative to the anti-Christian bigotry of the mainstream news media Top Stories",12,0,2447,2399,0.004903964037597058,0.0,False,True,V1,exit
+all_dev,You must be logged in to post a comment Login WHAT'S HOT,12,0,2447,2399,0.004903964037597058,0.0,False,True,V2,exit
+fold0_train,The Associated Press contributed to this report.,0,72,1938,1936,0.0,0.0371900826446281,True,True,V1,common
+fold0_train,Email,51,0,1938,1936,0.02631578947368421,0.0,True,True,V2,common
+fold0_train,Print,26,0,1938,1936,0.013415892672858616,0.0,True,True,V2,common
+fold0_train,Comments,20,0,1938,1936,0.010319917440660475,0.0,True,True,V2,common
+fold0_train,We Are Change,20,0,1938,1936,0.010319917440660475,0.0,True,True,V1,common
+fold0_train,0 Add Comment,19,0,1938,1936,0.00980392156862745,0.0,True,True,V2,common
+fold0_train,"Howard Kurtz is a Fox News analyst and the host of ""MediaBuzz"" (Sundays 11 a.m. and 5 p.m. ET). He is the author of five books and is based in Washington. Follow him at @HowardKurtz. Click here for more information on Howard Kurtz.",0,17,1938,1936,0.0,0.00878099173553719,True,True,V1,common
+fold0_train,Share:,16,0,1938,1936,0.008255933952528379,0.0,True,True,V2,common
+fold0_train,"Read more from Dana Milbank’s archive, follow him on Twitter or subscribe to his updates on Facebook.",0,15,1938,1936,0.0,0.007747933884297521,True,True,V1,common
+fold0_train,FOR ENTIRE ARTICLE CLICK LINK,15,0,1938,1936,0.007739938080495356,0.0,True,True,V2,common
+fold0_train,How SNL's 'the bubble' sketch about polarization is all too true,0,14,1938,1936,0.0,0.007231404958677686,True,True,V2,common
+fold0_train,Source,14,0,1938,1936,0.007223942208462332,0.0,True,True,V2,common
+fold0_train,"We encourage you to share and republish our reports, analyses, breaking news and videos ( Click for details ).",14,0,1938,1936,0.007223942208462332,0.0,True,True,V2,common
+fold0_train,"""If “Survivor” was actually real and had stakes worth caring about, it would be what happens here, and “The Sacred Science” hopefully is merely one in a long line of exciting endeavors from this group."" - Billy Okeefe, McClatchy Tribune",13,0,1938,1936,0.006707946336429308,0.0,True,False,,enter
+fold0_train,"The Sacred Science follows eight people from around the world, with varying physical and psychological illnesses, as they embark on a one-month healing journey into the heart of the Amazon jungle.",13,0,1938,1936,0.006707946336429308,0.0,True,False,,enter
+fold0_train,You can watch this documentary film FREE for 10 days by clicking here.,13,0,1938,1936,0.006707946336429308,0.0,True,False,,enter
+fold0_train,{snip},13,0,1938,1936,0.006707946336429308,0.0,True,True,V2,common
+fold0_train,Leave a reply,12,0,1938,1936,0.006191950464396285,0.0,True,True,V2,common
+fold0_train,by Yves Smith,12,0,1938,1936,0.006191950464396285,0.0,True,True,V1,common
+fold0_train,"We believe Christians need and deserve their own global news network to keep the worldwide Church informed, and to offer Christians a positive alternative to the anti-Christian bigotry of the mainstream news media Top Stories",11,0,1938,1936,0.005675954592363261,0.0,True,True,V1,common
+fold0_train,(Before It's News),10,0,1938,1936,0.005159958720330237,0.0,True,False,,enter
+fold0_train,Donate!,10,0,1938,1936,0.005159958720330237,0.0,True,True,V2,common
+fold0_train,Follow us on Facebook!,10,0,1938,1936,0.005159958720330237,0.0,True,True,V2,common
+fold0_train,Follow us on Twitter!,10,0,1938,1936,0.005159958720330237,0.0,True,True,V2,common
+fold0_train,Sources:,10,0,1938,1936,0.005159958720330237,0.0,True,True,V2,common
+fold0_train,0 comments,9,0,1938,1936,0.0046439628482972135,0.0,False,True,V2,exit
+fold0_train,You must be logged in to post a comment Login WHAT'S HOT,9,0,1938,1936,0.0046439628482972135,0.0,False,True,V2,exit
+fold1_train,The Associated Press contributed to this report.,0,66,1946,1928,0.0,0.03423236514522822,True,True,V1,common
+fold1_train,Email,52,0,1946,1928,0.02672147995889003,0.0,True,True,V2,common
+fold1_train,Print,23,0,1946,1928,0.011819116135662899,0.0,True,True,V2,common
+fold1_train,Share:,19,0,1946,1928,0.009763617677286743,0.0,True,True,V2,common
+fold1_train,We Are Change,18,0,1946,1928,0.009249743062692703,0.0,True,True,V1,common
+fold1_train,Comments,17,0,1946,1928,0.008735868448098663,0.0,True,True,V2,common
+fold1_train,"Read more from Dana Milbank’s archive, follow him on Twitter or subscribe to his updates on Facebook.",0,16,1946,1928,0.0,0.008298755186721992,True,True,V1,common
+fold1_train,0 Add Comment,16,0,1946,1928,0.008221993833504625,0.0,True,True,V2,common
+fold1_train,"We encourage you to share and republish our reports, analyses, breaking news and videos ( Click for details ).",16,0,1946,1928,0.008221993833504625,0.0,True,True,V2,common
+fold1_train,"""If “Survivor” was actually real and had stakes worth caring about, it would be what happens here, and “The Sacred Science” hopefully is merely one in a long line of exciting endeavors from this group."" - Billy Okeefe, McClatchy Tribune",14,0,1946,1928,0.007194244604316547,0.0,True,False,,enter
+fold1_train,0 comments,14,0,1946,1928,0.007194244604316547,0.0,True,True,V2,common
+fold1_train,FOR ENTIRE ARTICLE CLICK LINK,14,0,1946,1928,0.007194244604316547,0.0,True,True,V2,common
+fold1_train,"The Sacred Science follows eight people from around the world, with varying physical and psychological illnesses, as they embark on a one-month healing journey into the heart of the Amazon jungle.",14,0,1946,1928,0.007194244604316547,0.0,True,False,,enter
+fold1_train,You can watch this documentary film FREE for 10 days by clicking here.,14,0,1946,1928,0.007194244604316547,0.0,True,False,,enter
+fold1_train,How SNL's 'the bubble' sketch about polarization is all too true,0,13,1946,1928,0.0,0.006742738589211619,True,True,V2,common
+fold1_train,Source,13,0,1946,1928,0.006680369989722507,0.0,True,True,V2,common
+fold1_train,"Howard Kurtz is a Fox News analyst and the host of ""MediaBuzz"" (Sundays 11 a.m. and 5 p.m. ET). He is the author of five books and is based in Washington. Follow him at @HowardKurtz. Click here for more information on Howard Kurtz.",0,12,1946,1928,0.0,0.006224066390041493,True,True,V1,common
+fold1_train,Leave a reply,12,0,1946,1928,0.006166495375128468,0.0,True,True,V2,common
+fold1_train,Sources:,11,0,1946,1928,0.005652620760534429,0.0,True,True,V2,common
+fold1_train,by Yves Smith,11,0,1946,1928,0.005652620760534429,0.0,True,True,V1,common
+fold1_train,"We believe Christians need and deserve their own global news network to keep the worldwide Church informed, and to offer Christians a positive alternative to the anti-Christian bigotry of the mainstream news media Top Stories",10,0,1946,1928,0.0051387461459403904,0.0,True,True,V1,common
+fold1_train,Donate!,9,0,1946,1928,0.0046248715313463515,0.0,False,True,V2,exit
+fold1_train,Follow us on Facebook!,9,0,1946,1928,0.0046248715313463515,0.0,False,True,V2,exit
+fold1_train,Follow us on Twitter!,9,0,1946,1928,0.0046248715313463515,0.0,False,True,V2,exit
+fold1_train,You must be logged in to post a comment Login WHAT'S HOT,9,0,1946,1928,0.0046248715313463515,0.0,False,True,V2,exit
+fold1_train,{snip},8,0,1946,1928,0.0041109969167523125,0.0,False,True,V2,exit
+fold2_train,The Associated Press contributed to this report.,0,68,1946,1935,0.0,0.0351421188630491,True,True,V1,common
+fold2_train,Email,51,0,1946,1935,0.026207605344295993,0.0,True,True,V2,common
+fold2_train,Print,23,0,1946,1935,0.011819116135662899,0.0,True,True,V2,common
+fold2_train,"Howard Kurtz is a Fox News analyst and the host of ""MediaBuzz"" (Sundays 11 a.m. and 5 p.m. ET). He is the author of five books and is based in Washington. Follow him at @HowardKurtz. Click here for more information on Howard Kurtz.",0,19,1946,1935,0.0,0.009819121447028423,True,True,V1,common
+fold2_train,Comments,18,0,1946,1935,0.009249743062692703,0.0,True,True,V2,common
+fold2_train,Share:,18,0,1946,1935,0.009249743062692703,0.0,True,True,V2,common
+fold2_train,We Are Change,18,0,1946,1935,0.009249743062692703,0.0,True,True,V1,common
+fold2_train,Source,17,0,1946,1935,0.008735868448098663,0.0,True,True,V2,common
+fold2_train,0 Add Comment,16,0,1946,1935,0.008221993833504625,0.0,True,True,V2,common
+fold2_train,Leave a reply,15,0,1946,1935,0.007708119218910586,0.0,True,True,V2,common
+fold2_train,"We encourage you to share and republish our reports, analyses, breaking news and videos ( Click for details ).",15,0,1946,1935,0.007708119218910586,0.0,True,True,V2,common
+fold2_train,by Yves Smith,15,0,1946,1935,0.007708119218910586,0.0,True,True,V1,common
+fold2_train,How SNL's 'the bubble' sketch about polarization is all too true,0,14,1946,1935,0.0,0.007235142118863049,True,True,V2,common
+fold2_train,"Read more from Dana Milbank’s archive, follow him on Twitter or subscribe to his updates on Facebook.",0,13,1946,1935,0.0,0.006718346253229974,True,True,V1,common
+fold2_train,Sources:,13,0,1946,1935,0.006680369989722507,0.0,True,True,V2,common
+fold2_train,0 comments,12,0,1946,1935,0.006166495375128468,0.0,True,True,V2,common
+fold2_train,{snip},11,0,1946,1935,0.005652620760534429,0.0,True,True,V2,common
+fold2_train,"""If “Survivor” was actually real and had stakes worth caring about, it would be what happens here, and “The Sacred Science” hopefully is merely one in a long line of exciting endeavors from this group."" - Billy Okeefe, McClatchy Tribune",10,0,1946,1935,0.0051387461459403904,0.0,True,False,,enter
+fold2_train,Donate!,10,0,1946,1935,0.0051387461459403904,0.0,True,True,V2,common
+fold2_train,FOR ENTIRE ARTICLE CLICK LINK,10,0,1946,1935,0.0051387461459403904,0.0,True,True,V2,common
+fold2_train,Follow us on Facebook!,10,0,1946,1935,0.0051387461459403904,0.0,True,True,V2,common
+fold2_train,Follow us on Twitter!,10,0,1946,1935,0.0051387461459403904,0.0,True,True,V2,common
+fold2_train,"The Sacred Science follows eight people from around the world, with varying physical and psychological illnesses, as they embark on a one-month healing journey into the heart of the Amazon jungle.",10,0,1946,1935,0.0051387461459403904,0.0,True,False,,enter
+fold2_train,"We believe Christians need and deserve their own global news network to keep the worldwide Church informed, and to offer Christians a positive alternative to the anti-Christian bigotry of the mainstream news media Top Stories",10,0,1946,1935,0.0051387461459403904,0.0,True,True,V1,common
+fold2_train,You can watch this documentary film FREE for 10 days by clicking here.,10,0,1946,1935,0.0051387461459403904,0.0,True,False,,enter
+fold2_train,You must be logged in to post a comment Login WHAT'S HOT,10,0,1946,1935,0.0051387461459403904,0.0,True,True,V2,common
+fold3_train,The Associated Press contributed to this report.,0,66,1981,1893,0.0,0.03486529318541997,True,True,V1,common
+fold3_train,Email,54,0,1981,1893,0.027258960121150935,0.0,True,True,V2,common
+fold3_train,Print,24,0,1981,1893,0.012115093387178193,0.0,True,True,V2,common
+fold3_train,Comments,19,0,1981,1893,0.009591115598182737,0.0,True,True,V2,common
+fold3_train,We Are Change,19,0,1981,1893,0.009591115598182737,0.0,True,True,V1,common
+fold3_train,"We encourage you to share and republish our reports, analyses, breaking news and videos ( Click for details ).",19,0,1981,1893,0.009591115598182737,0.0,True,True,V2,common
+fold3_train,"Howard Kurtz is a Fox News analyst and the host of ""MediaBuzz"" (Sundays 11 a.m. and 5 p.m. ET). He is the author of five books and is based in Washington. Follow him at @HowardKurtz. Click here for more information on Howard Kurtz.",0,17,1981,1893,0.0,0.008980454305335447,True,True,V1,common
+fold3_train,Source,17,0,1981,1893,0.008581524482584554,0.0,True,True,V2,common
+fold3_train,0 Add Comment,16,0,1981,1893,0.008076728924785462,0.0,True,True,V2,common
+fold3_train,Share:,14,0,1981,1893,0.007067137809187279,0.0,True,True,V2,common
+fold3_train,Sources:,14,0,1981,1893,0.007067137809187279,0.0,True,True,V2,common
+fold3_train,Leave a reply,13,0,1981,1893,0.006562342251388188,0.0,True,True,V2,common
+fold3_train,by Yves Smith,13,0,1981,1893,0.006562342251388188,0.0,True,True,V1,common
+fold3_train,How SNL's 'the bubble' sketch about polarization is all too true,0,12,1981,1893,0.0,0.006339144215530904,True,True,V2,common
+fold3_train,"""If “Survivor” was actually real and had stakes worth caring about, it would be what happens here, and “The Sacred Science” hopefully is merely one in a long line of exciting endeavors from this group."" - Billy Okeefe, McClatchy Tribune",12,0,1981,1893,0.006057546693589096,0.0,True,False,,enter
+fold3_train,0 comments,12,0,1981,1893,0.006057546693589096,0.0,True,True,V2,common
+fold3_train,FOR ENTIRE ARTICLE CLICK LINK,12,0,1981,1893,0.006057546693589096,0.0,True,True,V2,common
+fold3_train,"The Sacred Science follows eight people from around the world, with varying physical and psychological illnesses, as they embark on a one-month healing journey into the heart of the Amazon jungle.",12,0,1981,1893,0.006057546693589096,0.0,True,False,,enter
+fold3_train,You can watch this documentary film FREE for 10 days by clicking here.,12,0,1981,1893,0.006057546693589096,0.0,True,False,,enter
+fold3_train,{snip},12,0,1981,1893,0.006057546693589096,0.0,True,True,V2,common
+fold3_train,Donate!,11,0,1981,1893,0.005552751135790005,0.0,True,True,V2,common
+fold3_train,Follow us on Facebook!,11,0,1981,1893,0.005552751135790005,0.0,True,True,V2,common
+fold3_train,Follow us on Twitter!,11,0,1981,1893,0.005552751135790005,0.0,True,True,V2,common
+fold3_train,Stay updated via Email Newsletter: Related,11,0,1981,1893,0.005552751135790005,0.0,True,False,,enter
+fold3_train,"Read more from Dana Milbank’s archive, follow him on Twitter or subscribe to his updates on Facebook.",0,10,1981,1893,0.0,0.005282620179609086,True,True,V1,common
+fold3_train,"We believe Christians need and deserve their own global news network to keep the worldwide Church informed, and to offer Christians a positive alternative to the anti-Christian bigotry of the mainstream news media Top Stories",9,0,1981,1893,0.004543160020191822,0.0,False,True,V1,exit
+fold3_train,You must be logged in to post a comment Login WHAT'S HOT,9,0,1981,1893,0.004543160020191822,0.0,False,True,V2,exit
+fold4_train,The Associated Press contributed to this report.,0,68,1977,1904,0.0,0.03571428571428571,True,True,V1,common
+fold4_train,Email,56,0,1977,1904,0.02832574607991907,0.0,True,True,V2,common
+fold4_train,Print,28,0,1977,1904,0.014162873039959535,0.0,True,True,V2,common
+fold4_train,"Howard Kurtz is a Fox News analyst and the host of ""MediaBuzz"" (Sundays 11 a.m. and 5 p.m. ET). He is the author of five books and is based in Washington. Follow him at @HowardKurtz. Click here for more information on Howard Kurtz.",0,19,1977,1904,0.0,0.009978991596638655,True,True,V1,common
+fold4_train,Comments,18,0,1977,1904,0.009104704097116844,0.0,True,True,V2,common
+fold4_train,0 Add Comment,17,0,1977,1904,0.008598887202832575,0.0,True,True,V2,common
+fold4_train,Share:,17,0,1977,1904,0.008598887202832575,0.0,True,True,V2,common
+fold4_train,We Are Change,17,0,1977,1904,0.008598887202832575,0.0,True,True,V1,common
+fold4_train,"We encourage you to share and republish our reports, analyses, breaking news and videos ( Click for details ).",16,0,1977,1904,0.008093070308548306,0.0,True,True,V2,common
+fold4_train,How SNL's 'the bubble' sketch about polarization is all too true,0,15,1977,1904,0.0,0.007878151260504201,True,True,V2,common
+fold4_train,Source,15,0,1977,1904,0.007587253414264037,0.0,True,True,V2,common
+fold4_train,"Read more from Dana Milbank’s archive, follow him on Twitter or subscribe to his updates on Facebook.",0,14,1977,1904,0.0,0.007352941176470588,True,True,V1,common
+fold4_train,0 comments,13,0,1977,1904,0.0065756196256954984,0.0,True,True,V2,common
+fold4_train,FOR ENTIRE ARTICLE CLICK LINK,13,0,1977,1904,0.0065756196256954984,0.0,True,True,V2,common
+fold4_train,by Yves Smith,13,0,1977,1904,0.0065756196256954984,0.0,True,True,V1,common
+fold4_train,Donate!,12,0,1977,1904,0.006069802731411229,0.0,True,True,V2,common
+fold4_train,Follow us on Facebook!,12,0,1977,1904,0.006069802731411229,0.0,True,True,V2,common
+fold4_train,Follow us on Twitter!,12,0,1977,1904,0.006069802731411229,0.0,True,True,V2,common
+fold4_train,Leave a reply,12,0,1977,1904,0.006069802731411229,0.0,True,True,V2,common
+fold4_train,Sources:,12,0,1977,1904,0.006069802731411229,0.0,True,True,V2,common
+fold4_train,"""If “Survivor” was actually real and had stakes worth caring about, it would be what happens here, and “The Sacred Science” hopefully is merely one in a long line of exciting endeavors from this group."" - Billy Okeefe, McClatchy Tribune",11,0,1977,1904,0.00556398583712696,0.0,True,False,,enter
+fold4_train,Stay updated via Email Newsletter: Related,11,0,1977,1904,0.00556398583712696,0.0,True,False,,enter
+fold4_train,"The Sacred Science follows eight people from around the world, with varying physical and psychological illnesses, as they embark on a one-month healing journey into the heart of the Amazon jungle.",11,0,1977,1904,0.00556398583712696,0.0,True,False,,enter
+fold4_train,You can watch this documentary film FREE for 10 days by clicking here.,11,0,1977,1904,0.00556398583712696,0.0,True,False,,enter
+fold4_train,You must be logged in to post a comment Login WHAT'S HOT,11,0,1977,1904,0.00556398583712696,0.0,True,True,V2,common
+fold4_train,"We believe Christians need and deserve their own global news network to keep the worldwide Church informed, and to offer Christians a positive alternative to the anti-Christian bigotry of the mainstream news media Top Stories",8,0,1977,1904,0.004046535154274153,0.0,False,True,V1,exit
+fold4_train,{snip},8,0,1977,1904,0.004046535154274153,0.0,False,True,V2,exit

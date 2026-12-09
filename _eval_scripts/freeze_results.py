@@ -24,6 +24,8 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v3-data":
     old = [l for l in o3.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
     # Y 阶段起 deliver/model_card.md 按用户要求更新（D18），不再参与比对
     keep = [l for l in old if not l.endswith("  RESULTS.md") and not l.endswith("  deliver/model_card.md")]
+    # 审计回应阶段起，三个交付代码文件按审计意见修改（D20：演示入口、pred_label 列名、回归测试输出目录），不再参与比对
+    keep = [l for l in keep if not l.endswith(("  deliver/demo_server.py", "  deliver/predict.py", "  deliver/tests/test_deliver.py"))]
     bad = [l for l in keep if not (root / l.split("  ", 1)[1]).exists()
            or hashlib.sha256((root / l.split("  ", 1)[1]).read_bytes()).hexdigest() != l.split("  ", 1)[0]]
     assert not bad, f"v3 data files changed: {bad[:5]}"
@@ -38,6 +40,23 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
            or hashlib.sha256((root / l.split("  ", 1)[1]).read_bytes()).hexdigest() != l.split("  ", 1)[0]]
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
+    sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v9":
+    # 独立审计后的修正：审计回应分析 P30–P34 的全部输出、登记计划、新增与修改的脚本和文档（已有结果表不变）
+    names = ["RESULTS.md", "README.md", "README_run.md", "实验编号对照.md", ".gitignore",
+             "src/common.py", "src/s02_split.py", "src/s23_f2_train.py", "src/s32_audit.py",
+             "deliver/predict.py", "deliver/demo_server.py", "deliver/tests/test_deliver.py", "deliver/model_card.md",
+             "_eval_scripts/check_old_codes.py", "_eval_scripts/check_ext_doc_preds.py",
+             "_eval_scripts/check_results_numbers.py", "_eval_scripts/freeze_results.py",
+             "outputs/logs/audit_plan.sha256", "outputs/logs/frozen_split.csv", "outputs/final/lr_vocab_frozen.json",
+             "outputs/ext/x1_doc_predictions.csv.gz"]
+    fs = [root / n for n in names if (root / n).exists()] + sorted((root / "outputs" / "audit").glob("*"))
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    o9 = root / "outputs" / "logs" / "snapshot_v9.txt"
+    head = [f"# milestone snapshot v9 (independent-audit revision: P30-P34, renumbering, reproducibility fixes) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root; result files that existed before this stage are unchanged"]
+    o9.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v9", len(ls), "files ->", o9)
     sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v8":
     # 定稿前修订：报告源文件与构建脚本、X2 抽查流程脚本、文档；文稿目录中的报告成品与检查清单（抽查表不记录，可能已被填写）

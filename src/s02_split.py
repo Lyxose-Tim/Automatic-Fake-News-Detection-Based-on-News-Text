@@ -46,6 +46,8 @@ def main():
     for k, v in shares.items():
         assert 0.477 <= v <= 0.537, (k, v)
 
+    # 审计 P1-13 后新增：写盘前与冻结划分逐字节核对，不一致时不覆盖已有 splits.csv
+    common.verify_frozen_split(data=splits.to_csv(index=False, lineterminator="\n").encode("utf-8"))
     splits.to_csv(config.DATA_DIR / "splits.csv", index=False, encoding="utf-8", lineterminator="\n")
     md5 = common.file_md5(config.DATA_DIR / "splits.csv")
     (config.DATA_DIR / "splits.md5").write_text(md5 + "\n", encoding="utf-8")

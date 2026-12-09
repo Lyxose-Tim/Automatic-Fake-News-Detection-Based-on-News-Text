@@ -16,7 +16,8 @@ import common  # noqa: E402
 import pandas as pd  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-EXAMPLES = json.loads((HERE / "examples.json").read_text(encoding="utf-8"))
+EXAMPLES_PATH = HERE / "examples.json"
+EXAMPLES = []          # 在 main() 中解析参数之后再读取（examples.json 不进仓库，需先生成）
 LOCK = threading.Lock()
 P = {}
 
@@ -118,9 +119,16 @@ class H(BaseHTTPRequestHandler):
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    global EXAMPLES
+    ap = argparse.ArgumentParser(description="Local demo page (127.0.0.1 only). Requires deliver/examples.json "
+                                             "(generate it with: python -I deliver/build_examples.py) and the four delivered models.")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
+    if not EXAMPLES_PATH.exists():
+        sys.stderr.write(f"[demo] missing {EXAMPLES_PATH.name}: it contains development-set text and is not in the repository.\n"
+                         "[demo] generate it first:  python -I deliver/build_examples.py\n")
+        sys.exit(2)
+    EXAMPLES = json.loads(EXAMPLES_PATH.read_text(encoding="utf-8"))
     for m in ("detector", "std", "robust", "lr"):
         P[m] = Predictor(m)
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), H)

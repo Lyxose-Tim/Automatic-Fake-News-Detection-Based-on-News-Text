@@ -10,7 +10,8 @@ vals = set()
 for f in glob.glob(os.path.join(root, "outputs", "tables", "*.csv")) + glob.glob(os.path.join(root, "outputs", "final", "*.csv")) \
         + glob.glob(os.path.join(root, "outputs", "opt", "*.csv")) \
         + glob.glob(os.path.join(root, "outputs", "ext", "*.csv")) \
-        + glob.glob(os.path.join(root, "outputs", "plan_fill", "*.csv")):
+        + glob.glob(os.path.join(root, "outputs", "plan_fill", "*.csv")) \
+        + glob.glob(os.path.join(root, "outputs", "audit", "*.csv")):
     df = pd.read_csv(f, keep_default_na=False)
     for c in df.columns:
         for v in df[c]:

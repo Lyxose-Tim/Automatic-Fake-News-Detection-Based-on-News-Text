@@ -439,3 +439,23 @@ def mcnemar_p(y_true, pred_a, pred_b) -> float:
     if b + c == 0:
         return 1.0
     return float(binomtest(b, b + c, 0.5).pvalue)
+
+
+# ---------------------------------------------------------------- 冻结划分（审计 P1-13 后新增；只读核对）
+FROZEN_SPLIT_MD5 = "aee617d3771a64ca48d077cb5cf64920"      # 第一轮冻结的 splits.csv（见 RESULTS 执行进度 Task 2）
+FROZEN_SPLIT_FILE = config.OUT_DIR / "logs" / "frozen_split.csv"   # 与冻结 splits.csv 逐字节相同的公开副本
+
+
+def verify_frozen_split(path=None, data: bytes | None = None) -> str:
+    """核对划分是否与冻结版本逐字节一致（只读，不写任何文件）。
+    path 默认为 data/splits.csv；也可以传入尚未写盘的 CSV 字节 data。返回 MD5；不一致时抛出 AssertionError。
+    不一致通常来自 scikit-learn 版本不同（GroupShuffleSplit / StratifiedGroupKFold 的随机划分随版本变化），见 README_run。"""
+    if data is None:
+        data = Path(path or (config.DATA_DIR / "splits.csv")).read_bytes()
+    md5 = hashlib.md5(data).hexdigest()
+    assert md5 == FROZEN_SPLIT_MD5, (
+        f"split differs from the frozen split: MD5 {md5} != {FROZEN_SPLIT_MD5}. "
+        f"Use scikit-learn 1.7.2 (see README_run) or copy {FROZEN_SPLIT_FILE.name} to data/splits.csv.")
+    if FROZEN_SPLIT_FILE.exists():
+        assert hashlib.md5(FROZEN_SPLIT_FILE.read_bytes()).hexdigest() == FROZEN_SPLIT_MD5, "frozen_split.csv was modified"
+    return md5

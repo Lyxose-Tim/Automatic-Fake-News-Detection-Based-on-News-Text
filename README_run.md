@@ -14,6 +14,8 @@
 - CUMCM 的 torch 与 transformers 是阶段 1 安装的，安装时钉住了原有全部包，见 `_eval_scripts/out/env_cumcm.txt`。
 - DistilBERT 权重离线读取自 `%USERPROFILE%\.cache\huggingface\hub\models--distilbert-base-uncased`；s12 / s15 会设置 `HF_HUB_OFFLINE=1` 和 `USE_HUB_KERNELS=NO`。
 - GPU：RTX 4060 Laptop 8 GB。s11、s12、s15、s17 需要 CUDA。
+- **跨机器复现（审计 P1-13 后补充）：** 划分依赖 scikit-learn 版本。用 1.8.0 运行 `s02` 会得到另一份测试集（只有 241 篇相同）；必须用 base 的 scikit-learn 1.7.2。`s02` 写盘前会与 `outputs/logs/frozen_split.csv`（与冻结的 `data/splits.csv` 逐字节相同，MD5 `aee617d3…`）核对，不一致时报错且不覆盖已有划分；也可以直接把该文件复制为 `data/splits.csv`，并用 `common.verify_frozen_split()` 只读核对。
+- FINAL_LR 的字符词表在第 20,000 位有 26 个同频（234 次）词项，不同 CPU 指令路径（NumPy 的 AVX2 / AVX-512 分派）可能取舍不同，导致极少数样本的预测不同。两种处理：用 `s23_f2_train.py --job lr --frozen-vocab` 读取冻结词表 `outputs/final/lr_vocab_frozen.json`；或在运行前设置 `$env:NPY_DISABLE_CPU_FEATURES = "AVX2,AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"`。
 
 下文用 `$base`、`$tap`、`$cumcm` 指代上表三个 python.exe 路径，例如 `$base = "<Anaconda 目录>\python.exe"`、`$cumcm = "<conda 目录>\envs\CUMCM\python.exe"`。
 
@@ -78,11 +80,11 @@
 | 38 | `& $cumcm -I deliver\tests\test_deliver.py` | `deliver/tests/test_report.csv`、`f4_test_report` | 约 1 min | 否 |
 | 39 | `& $base -I src\s25_f_key_numbers.py` | `f_key_numbers` | <5 s | 否 |
 
-`test_access.log` 在 F3 之后应为 13 条。
+`test_access.log` 在 P15 之后应为 13 条。
 
-## 3c. 识别模型优化（O 阶段；表格在 `outputs/opt/`，模型在 `outputs/opt/models/`，图 fig19–fig22）
+## 3c. 识别模型优化（优化阶段；表格在 `outputs/opt/`，模型在 `outputs/opt/models/`，图 fig19–fig22）
 
-预注册计划：`outputs/opt/opt_plan.md`（SHA256 见 `outputs/logs/opt_plan.sha256`，写于任何 O 阶段训练之前）。中间结果与文本缓存在 `outputs/o_parts/`。
+预注册计划：`outputs/opt/opt_plan.md`（SHA256 见 `outputs/logs/opt_plan.sha256`，写于任何优化阶段训练之前）。中间结果与文本缓存在 `outputs/o_parts/`。
 
 | 顺序 | 命令 | 输出 | 耗时 | 读测试集 |
 |---|---|---|---|---|
@@ -99,7 +101,7 @@
 
 `test_access.log` 在 s27 之后应为 14 条。v1 / v2 为里程碑快照，优化继续进行。
 
-## 3d. 跨来源评估与收尾（X 阶段；表格在 `outputs/ext/`，图 fig23–fig24；不训练、不读测试集）
+## 3d. 跨来源评估与收尾（外部评估阶段；表格在 `outputs/ext/`，图 fig23–fig24；不训练、不读测试集）
 
 预注册计划：`outputs/ext/ext_plan.md`（SHA256 见 `outputs/logs/ext_plan.sha256`，写于第一次运行模型预测之前）。外部数据放在 `external/`（不进快照、不进交付包、不再分发）。
 
@@ -108,13 +110,13 @@
 | 50 | 把 ISOT 的 `True.csv`、`Fake.csv` 放到 `external/isot/`（来源与 SHA256 见 `x1_provenance`；用户提供的原件在 `external/isot_user_original/`，官方压缩包在 `external/isot_official/`），然后 `& $cumcm -I src\s28_ext.py --job prep` | `x1_provenance_local`、`x1_dedup`、`x1_strata`、`x1_sample`、`x1_cues`；`outputs/x_parts/sample_text.csv` | 约 20 s | 否 |
 | 51 | `& $cumcm -I src\s28_ext.py --job predict`（核对 `ext_plan.md` 的哈希后才运行） | `outputs/x_parts/x1_predictions.csv` | 约 5 min | 否 |
 | 52 | `& $cumcm -I src\s28_ext.py --job assemble` | `x1_results`、`x1_calibration`、`x1_mcnemar`、`x1_by_group`、`x1_interpretation`、fig23、fig24 | <1 min | 否 |
-| 52b | `& $cumcm -I src\s28_ext.py --job seeds`（Y1 补充：STD、ROBUST 种子 43 / 44） | `x1b_seed_results`、`x1b_seed_mcnemar`、fig25；`outputs/x_parts/x1b_predictions.csv` | 约 3 min | 否 |
+| 52b | `& $cumcm -I src\s28_ext.py --job seeds`（P23 补充：STD、ROBUST 种子 43 / 44） | `x1b_seed_results`、`x1b_seed_mcnemar`、fig25；`outputs/x_parts/x1b_predictions.csv` | 约 3 min | 否 |
 | 53 | `& $cumcm -I src\s29_x2_review.py --job collect`；逐条阅读 `outputs/x_parts/x2_reading.txt` 后写 `x2_labels.csv`；再 `--job finalize` | `x2_error_review`、`x2_summary` | 阅读约 30 条 | 否 |
-| 54 | `& $base -I _eval_scripts\freeze_results.py "$PWD" v4`（`verify-v3-data` 只核对）；Y 阶段之后用 `v5`（`verify-v4-data` 只核对） | `outputs/logs/snapshot_v4.txt`、`snapshot_v5.txt` | <30 s | 否 |
+| 54 | `& $base -I _eval_scripts\freeze_results.py "$PWD" v4`（`verify-v3-data` 只核对）；种子补充阶段之后用 `v5`（`verify-v4-data` 只核对） | `outputs/logs/snapshot_v4.txt`、`snapshot_v5.txt` | <30 s | 否 |
 
-## 3e. 任务点 1 规划的补全（Z 阶段；表格在 `outputs/plan_fill/`，图 fig29–fig31；不读测试集）
+## 3e. 任务点 1 规划的补全（规划补全阶段；表格在 `outputs/plan_fill/`，图 fig29–fig31；不读测试集）
 
-预注册计划：`outputs/plan_fill/z_plan.md`（SHA256 见 `outputs/logs/z_plan.sha256`，写于任何 Z 阶段训练之前；脚本运行前都会核对）。`shap` 与 `xgboost` 只装在 CUMCM（安装时加了 CUMCM 现有包的约束，只新增包）。Z5 需要 VADER 词典：从 `https://raw.githubusercontent.com/cjhutto/vaderSentiment/master/vaderSentiment/vader_lexicon.txt`（MIT）下载到 `external/vader/vader_lexicon.txt`。
+预注册计划：`outputs/plan_fill/z_plan.md`（SHA256 见 `outputs/logs/z_plan.sha256`，写于任何规划补全阶段训练之前；脚本运行前都会核对）。`shap` 与 `xgboost` 只装在 CUMCM（安装时加了 CUMCM 现有包的约束，只新增包）。P28 需要 VADER 词典：从 `https://raw.githubusercontent.com/cjhutto/vaderSentiment/master/vaderSentiment/vader_lexicon.txt`（MIT）下载到 `external/vader/vader_lexicon.txt`。
 
 | 顺序 | 命令 | 输出 | 耗时 | 读测试集 |
 |---|---|---|---|---|
@@ -140,7 +142,7 @@ $env:FAKE_NEWS_BASE_PY = $base; powershell -File report_build\build_all.ps1
 
 加 `-NoCode` 时不生成第 7 章（代码全文），正文中指向第 7 章的引用改为指向代码仓库。生成的 `报告正文.md`、`报告初稿.docx` 写到文稿目录，PDF 与逐页 PNG 写到 `report_build/`。
 
-## 3g. X2 高置信错误的人工抽查（Wang 填表 → 交给 Tim → 导入）
+## 3g. P22（原 X2）高置信错误的人工抽查（Wang 填表 → 交给 Tim → 导入）
 
 报告第 3.8 节与附录 F 的 30 篇高置信错误类别目前是模型辅助标注（证据等级 D）。人工抽查流程：
 
@@ -155,6 +157,21 @@ $env:FAKE_NEWS_BASE_PY = $base; powershell -File report_build\build_all.ps1
 
 导入需要 pandoc 与 Word（同第 3f 节）；只想写结果、不重建报告时加 `--no-build`。
 
+## 3h. 独立审计后的回应分析（P30–P34；表格在 `outputs/audit/`；不读测试集）
+
+登记计划：`outputs/audit/audit_plan.md`（SHA256 见 `outputs/logs/audit_plan.sha256`，写于任何 P30–P34 计算之前；`s32_audit.py` 每个任务运行前核对）。中间结果写 `outputs/audit_parts/`（不进仓库）。
+
+| 步骤 | 命令 | 输出 | 耗时 |
+|---|---|---|---|
+| 70 | `& $base -I src\s32_audit.py --job p30` | `p30_rules_dev`、`p30_summary` | <1 min |
+| 71 | `& $base -I src\s32_audit.py --job p31prep` | 每折 MQ_k 缓存、`p31_checks`（闸门 1） | 约 1 min |
+| 72 | `& $cumcm -I src\s32_audit.py --job p31cv --model STD --fold k`（k = 0–4），再 `--model MIX` | `audit_parts/p31_*_oof.csv` | 每折约 2.5 min，共约 25 min |
+| 73 | `& $base -I src\s32_audit.py --job p31lr`，再 `--job p31sum` | `p31_folds`、`p31_summary`、`p31_checks`（闸门 2） | 约 7 min |
+| 74 | `& $base -I src\s32_audit.py --job p32` | `p32_5x2cv`、`p32_knn_agreement` | 约 1 min |
+| 75 | `& $base -I src\s32_audit.py --job p34`，再 `--job p33` | `ext/x1_doc_predictions.csv.gz`、`p34_signed_*`、`p33_*` | 约 2 min |
+| 76 | `& $base -I src\s32_audit.py --job numbers` | `audit_key_numbers` | <10 s |
+| 77 | `& $base -I _eval_scripts\freeze_results.py "$PWD" v9` | `outputs/logs/snapshot_v9.txt` | <10 s |
+
 ## 6. 使用交付模型（CUMCM 环境，在 `fake_news` 目录下）
 
 单条预测（输出一行 JSON：标签、P(FAKE)、模式、模型版本）：
@@ -163,19 +180,20 @@ $env:FAKE_NEWS_BASE_PY = $base; powershell -File report_build\build_all.ps1
 & $cumcm -I deliver\predict.py --title "Some headline" --text "Some body text."
 ```
 
-批量预测（CSV 需含 `title`、`text` 列；输出在原列后追加 `label`、`p_fake`、`mode`、`model_version`、`device`）：
+批量预测（CSV 需含 `title`、`text` 列；输出在原列后追加 `label`、`p_fake`、`mode`、`model_version`、`device`；输入已有 `label` 列（例如真值）时，预测列改名为 `pred_label`，原 `label` 列保持不变）：
 
 ```powershell
 & $cumcm -I deliver\predict.py --mode robust --csv input.csv --out output.csv
 ```
 
-- `--mode detector`（默认，O 阶段识别模型：输出 FAKE / REAL / UNCERTAIN 与校准后的 P(FAKE)）/ `std`（v2 交付模型，对照用，对引号风格敏感）/ `robust`（v2 稳健模型）/ `lr`（FINAL_LR）；`--device auto|cpu|cuda`。
+- `--mode detector`（默认，优化阶段识别模型：输出 FAKE / REAL / UNCERTAIN 与校准后的 P(FAKE)）/ `std`（v2 交付模型，对照用，对引号风格敏感）/ `robust`（v2 稳健模型）/ `lr`（FINAL_LR）；`--device auto|cpu|cuda`。
 - PowerShell 5.1 会把命令行里的弯引号（“ ”）当作字符串分隔符；含弯引号的文本请用 `--csv` 传入。
 - 模型说明、性能与局限见 `deliver/model_card.md`。
 
-本地演示页面（只监听 127.0.0.1，不引用外部资源）：
+本地演示页面（只监听 127.0.0.1，不引用外部资源）。`deliver/examples.json` 含开发集正文，不在仓库中，需先生成（同时会重写 `outputs/final/f4_examples.csv`，内容由开发集与 std 模型确定）；缺少该文件时 `demo_server.py` 会提示生成命令并退出（`--help` 不受影响）：
 
 ```powershell
+& $cumcm -I deliver\build_examples.py
 & $cumcm -I deliver\demo_server.py --port 8765
 ```
 
@@ -185,8 +203,11 @@ $env:FAKE_NEWS_BASE_PY = $base; powershell -File report_build\build_all.ps1
 
 | 命令 | 作用 |
 |---|---|
-| `& $base -I _eval_scripts\fulltext_hash.py "$PWD\src" compare outputs\p_parts\fulltext_hash_before.csv` | 核对 `common.full_text(V0..V4)` 在开发集上的输出与修改 `common.py` 之前逐样本相同 |
-| `& $base -I _eval_scripts\check_results_numbers.py "$PWD"` | 核对 `RESULTS.md` 中每个小数都能在 `outputs/tables/` 找到 |
+| `& $base -I _eval_scripts\fulltext_hash.py "$PWD\src" compare outputs\p_parts\fulltext_hash_before.csv` | 核对 `common.full_text(V0..V4)` 在开发集上的输出与修改 `common.py` 之前逐样本相同；9 个变体用 `... compare outputs\p_parts\fulltext_hash_before_r4.csv "V0,V1,V2,V3,V4,Q,M,MQ,S"` |
+| `& $base -I _eval_scripts\check_results_numbers.py "$PWD"` | 核对 `RESULTS.md` 中每个小数都能在 `outputs/` 下的结果表中找到 |
+| `& $base -I _eval_scripts\check_old_codes.py` | 列出文档中仍以旧代号出现的实验编号（新旧对照见 `实验编号对照.md`） |
+| `& $base -I _eval_scripts\check_ext_doc_preds.py` | 只用公开的外部逐篇预测 `outputs/ext/x1_doc_predictions.csv.gz` 复算 P21、P23 的全部外部结果表并逐项比对 |
+| `$env:FAKE_NEWS_TEST_OUT = "<临时目录>"; & $cumcm -I deliver\tests\test_deliver.py` | 交付包回归测试，报告写到临时目录，仓库内的存档报告不变 |
 
 ## 5. 测试集访问记录
 
@@ -194,18 +215,18 @@ $env:FAKE_NEWS_BASE_PY = $base; powershell -File report_build\build_all.ps1
 
 ## 7. 课程结束后可以清理的文件（课堂演示结束前全部保留）
 
-大小为 X 阶段结束时的测量值。删除前请确认不再需要复现对应步骤。
+大小为外部评估阶段结束时的测量值。删除前请确认不再需要复现对应步骤。
 
 | 路径 | 大小 | 内容 | 删除后的影响 |
 |---|---|---|---|
-| `outputs/final/models/std_s43/`、`std_s44/` | 各约 128 MB | v2 STD 的种子 43、44 权重 | F3 / O 阶段的 3 种子均值无法复算；交付与演示不受影响（使用种子 42） |
+| `outputs/final/models/std_s43/`、`std_s44/` | 各约 128 MB | v2 STD 的种子 43、44 权重 | P15 / 优化阶段的 3 种子均值无法复算；交付与演示不受影响（使用种子 42） |
 | `outputs/final/models/robust_s43/`、`robust_s44/` | 各约 128 MB | v2 ROBUST 的种子 43、44 权重 | 同上 |
-| `outputs/opt/models/detector_s43/`、`detector_s44/` | 各约 128 MB | detector 的种子 43、44 权重 | O 阶段与 X1 的 3 种子均值无法复算；交付与演示不受影响 |
-| `outputs/o_parts/` | 约 283 MB | O 阶段的文本缓存与各折中间结果 | `s26_opt.py --job o1`、`s26b_opt_post.py --job o2/o3/o4` 需先重跑 `--job cache` 与各折训练（约 70 min）；`outputs/opt/` 的结果表不受影响 |
+| `outputs/opt/models/detector_s43/`、`detector_s44/` | 各约 128 MB | detector 的种子 43、44 权重 | 优化阶段与 P21 的 3 种子均值无法复算；交付与演示不受影响 |
+| `outputs/o_parts/` | 约 283 MB | 优化阶段的文本缓存与各折中间结果 | `s26_opt.py --job o1`、`s26b_opt_post.py --job o2/o3/o4` 需先重跑 `--job cache` 与各折训练（约 70 min）；`outputs/opt/` 的结果表不受影响 |
 | `outputs/p_parts/` | 约 113 MB | 第 8 节事后分析的掩码缓存与哈希基线 | 第 8 节脚本需要重建缓存；**其中 `fulltext_hash_before_r4.csv` 是 9 个变体哈希核对的基线，建议保留** |
-| `outputs/x_parts/` | 约 25 MB | X 阶段的外部样本正文、逐条预测、X2 阅读材料与标注 | `s28_ext.py --job assemble` 需先重跑 `prep` 与 `predict`；**`x2_labels.csv` 是 X2 的人工可复核标注，删除后无法复现 `x2_` 表，建议保留** |
-| `external/` | 约 265 MB | ISOT 外部数据（`isot/` 评估用副本、`isot_user_original/` 用户提供的原件、`isot_official/` 官方压缩包） | X1 无法复现；按许可本就不应再分发，课程结束后建议删除 |
-| `%USERPROFILE%\.cache\huggingface\hub\models--bert-base-uncased` | 约 421 MB | bert-base 预训练权重（只用于 O2） | O2 无法重跑；交付与演示不受影响 |
+| `outputs/x_parts/` | 约 25 MB | 外部评估阶段的外部样本正文、逐条预测、P22 阅读材料与标注 | `s28_ext.py --job assemble` 需先重跑 `prep` 与 `predict`；**`x2_labels.csv` 是 P22 的人工可复核标注，删除后无法复现 `x2_` 表，建议保留** |
+| `external/` | 约 265 MB | ISOT 外部数据（`isot/` 评估用副本、`isot_user_original/` 用户提供的原件、`isot_official/` 官方压缩包） | P21 无法复现；按许可本就不应再分发，课程结束后建议删除 |
+| `%USERPROFILE%\.cache\huggingface\hub\models--bert-base-uncased` | 约 421 MB | bert-base 预训练权重（只用于 P17） | P17 无法重跑；交付与演示不受影响 |
 | `%USERPROFILE%\.cache\huggingface\hub\models--distilbert-base-uncased` | 约 476 MB | DistilBERT 预训练权重（只在训练时需要） | 所有 BERT 训练脚本无法离线重跑；交付与演示不受影响（模型目录内已保存 tokenizer 与权重） |
 
 不要删除：`outputs/tables/`、`outputs/final/`（种子 42 模型与表）、`outputs/opt/`（种子 42 模型与表）、`outputs/ext/`、`outputs/figures/`、`outputs/logs/`、`deliver/`、`src/`、`data/`。

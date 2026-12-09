@@ -1,0 +1,7 @@
+scope,n_docs,N_fake,N_real,n_selected,n_config,n_common,n_exit,n_enter
+all_dev,4846,2447,2399,24,23,21,2,3
+fold0_train,3874,1938,1936,25,23,21,2,4
+fold1_train,3874,1946,1928,21,23,18,5,3
+fold2_train,3881,1946,1935,26,23,23,0,3
+fold3_train,3874,1981,1893,25,23,21,2,4
+fold4_train,3881,1977,1904,25,23,21,2,4

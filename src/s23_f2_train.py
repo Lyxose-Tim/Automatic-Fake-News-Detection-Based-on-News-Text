@@ -4,6 +4,10 @@
   --job robust --seed S   ROBUST = T4（V4，头 128 + 尾 382），CUMCM
   --job lr_base           base 环境：训练 FINAL_LR 配方，保存开发集决策值作为参照
   --job lr                CUMCM 环境：训练并 joblib 保存 FINAL_LR，与 base 参照和 e8_top_coefs 核对
+  --job lr_vocab          （审计 P1-13 后新增）从交付的 lr_final.joblib 导出冻结词表 outputs/final/lr_vocab_frozen.json
+可选参数（审计 P1-13 后新增，默认关闭，默认行为不变）：
+  --frozen-vocab          lr_base / lr 使用冻结词表（避免第 20000 位同频词在不同机器上取舍不同）
+  --out-dir DIR           lr 的模型与核对表写到 DIR（不覆盖 outputs/final/ 中的交付模型与 f2_lr_checks）
 """
 import sys
 import time
@@ -57,9 +61,52 @@ def fingerprint(b, dev, tag):
         f.write(repr(float(b["clf"].intercept_[0])) + " n_iter=" + repr(b["clf"].n_iter_.tolist()))
 
 
+VOCAB_FILE = fl.FINAL_DIR / "lr_vocab_frozen.json"
+FROZEN = False
+OUT_DIR = None
+
+
+def train_lr_any(dev):
+    """默认 = fl.train_lr；--frozen-vocab 时用冻结词表（IDF 仍在开发集上拟合，与原配方的计算相同）。"""
+    if not FROZEN:
+        return fl.train_lr(dev)
+    import json
+    import warnings
+    from sklearn.exceptions import ConvergenceWarning
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    vocab = json.loads(VOCAB_FILE.read_text(encoding="utf-8"))["features"]
+    fcfg = json.load(open(config.OUT_DIR / "f_best.json", encoding="utf-8"))
+    C = float(json.load(open(config.OUT_DIR / "c_best.json", encoding="utf-8"))["C_best"])
+    kw = dict(fcfg["vectorizer"])
+    kw["ngram_range"] = tuple(kw["ngram_range"])
+    for k in ("max_features", "min_df", "max_df"):     # 给定词表时 scikit-learn 不使用这三项
+        kw.pop(k, None)
+    kw["vocabulary"] = {t: i for i, t in enumerate(vocab)}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", ConvergenceWarning)
+        vec = TfidfVectorizer(**kw)
+        X = vec.fit_transform(common.full_text(common.prepared_df(dev, "V0"), field=fcfg["field"]))
+        clf = LogisticRegression(C=C, penalty="l2", **config.LR_KW).fit(X, dev["y"].to_numpy())
+    return {"vectorizer": vec, "clf": clf, "fcfg": fcfg, "C": C}
+
+
+def job_lr_vocab():
+    import json
+    import joblib
+    import sklearn
+    b = joblib.load(fl.MODEL_DIR / "lr_final.joblib")
+    names = [str(x) for x in b["vectorizer"].get_feature_names_out()]
+    assert len(names) == 20000
+    VOCAB_FILE.write_text(json.dumps({"source": "outputs/final/models/lr_final.joblib (delivered FINAL_LR)",
+                                      "sklearn_used_for_export": sklearn.__version__, "n": len(names), "features": names},
+                                     ensure_ascii=False), encoding="utf-8")
+    print("wrote", VOCAB_FILE, len(names))
+
+
 def job_lr_base():
     dev = common.load_dev()
-    b = fl.train_lr(dev)
+    b = train_lr_any(dev)
     PART.mkdir(parents=True, exist_ok=True)
     fingerprint(b, dev, "base")
     print("base reference saved")
@@ -85,7 +132,7 @@ def job_lr():
     import joblib
     import sklearn
     dev = common.load_dev()
-    b = fl.train_lr(dev)
+    b = train_lr_any(dev)
     dec = fl.lr_decision(b, dev)
     ref = common.read_csv(PART / "lr_base_decision.csv").set_index("row_id").loc[dev["row_id"], "decision"].to_numpy(float)
     # 见 D15：预注册阈值 1e-6 未达到时如实记录（不中断），但要求开发集预测标签 100% 一致、差异 < 1e-4
@@ -98,26 +145,33 @@ def job_lr():
     assert d1 < 1e-4 and agree == 1.0, f"CUMCM LR differs from base: max diff {d1}, label agreement {agree}"
     assert d2 < 1e-6, f"e8_top_coefs mismatch {d2}"
     b["meta"] = {"name": "lr_final", "recipe": "FINAL_LR (F_best char_wb(3,5), max_features 20000, body only; L2 LR C=10)",
-                 "sklearn": sklearn.__version__, "train_rows": len(dev)}
-    fl.MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    joblib.dump(b, fl.MODEL_DIR / "lr_final.joblib")
+                 "sklearn": sklearn.__version__, "train_rows": len(dev), "frozen_vocab": FROZEN}
+    mdir = Path(OUT_DIR) if OUT_DIR else fl.MODEL_DIR
+    mdir.mkdir(parents=True, exist_ok=True)
+    joblib.dump(b, mdir / "lr_final.joblib")
     chk = pd.DataFrame([{"check": "max |decision(CUMCM) - decision(base)| on dev (preregistered threshold)", "value": d1,
                          "threshold": 1e-6, "pass": d1 < 1e-6},
                         {"check": "dev label agreement CUMCM vs base (fallback, see D15)", "value": agree, "threshold": 1.0,
                          "pass": agree == 1.0},
                         {"check": "min |decision| on dev (base)", "value": float(np.abs(ref).min()), "threshold": None, "pass": None},
                         {"check": "max |coef - e8_top_coefs| over 60 features", "value": d2, "threshold": 1e-6, "pass": d2 < 1e-6}])
-    fl.fsave(chk, "f2_lr_checks")
+    if OUT_DIR:
+        chk.to_csv(Path(OUT_DIR) / "f2_lr_checks.csv", index=False, encoding="utf-8", lineterminator="\n")
+    else:
+        fl.fsave(chk, "f2_lr_checks")
     print(chk.to_string(index=False))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--job", required=True, choices=["std", "robust", "lr_base", "lr", "lr_diag"])
+    ap.add_argument("--job", required=True, choices=["std", "robust", "lr_base", "lr", "lr_diag", "lr_vocab"])
     ap.add_argument("--seed", type=int, choices=[42, 43, 44])
+    ap.add_argument("--frozen-vocab", action="store_true")
+    ap.add_argument("--out-dir")
     a = ap.parse_args()
+    FROZEN, OUT_DIR = a.frozen_vocab, a.out_dir
     PART.mkdir(parents=True, exist_ok=True)
     if a.job in ("std", "robust"):
         job_bert(a.job, a.seed)
     else:
-        {"lr_base": job_lr_base, "lr": job_lr, "lr_diag": job_lr_diag}[a.job]()
+        {"lr_base": job_lr_base, "lr": job_lr, "lr_diag": job_lr_diag, "lr_vocab": job_lr_vocab}[a.job]()

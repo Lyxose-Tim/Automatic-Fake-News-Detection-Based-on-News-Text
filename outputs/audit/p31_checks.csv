@@ -1,0 +1,9 @@
+check,pass,value,n_rules_v1,n_rules_v2,agreement,d_acc
+gate1: rebuilt original rules -> MQ identical to o_parts/cache_MQ__none (all 4846 dev docs),True,,,,,
+fold 0: MQ_k docs differing from MQ_orig (all dev / validation fold),True,53 / 12,6.0,19.0,,
+fold 1: MQ_k docs differing from MQ_orig (all dev / validation fold),True,53 / 13,6.0,15.0,,
+fold 2: MQ_k docs differing from MQ_orig (all dev / validation fold),True,15 / 5,6.0,20.0,,
+fold 3: MQ_k docs differing from MQ_orig (all dev / validation fold),True,51 / 10,5.0,20.0,,
+fold 4: MQ_k docs differing from MQ_orig (all dev / validation fold),True,52 / 14,5.0,20.0,,
+gate2: retrained STD vs P4 T3cv on V0: label agreement >= 0.99 and |d acc| <= 0.003,True,,,,0.9933966157655798,0.0008254230293025522
+info: retrained MIX vs O1 MIX on V0 (training text differs only in MQ part),True,,,,0.9954601733388362,0.0004127115146512761

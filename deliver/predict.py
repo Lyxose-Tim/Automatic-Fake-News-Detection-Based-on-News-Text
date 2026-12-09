@@ -103,11 +103,16 @@ def main(argv=None):
     if a.csv:
         df = pd.read_csv(a.csv, keep_default_na=False)
         assert {"title", "text"} <= set(df.columns), "CSV must contain title and text columns"
-        res = pd.concat([df.reset_index(drop=True), pr.predict_df(df)], axis=1)
+        pred = pr.predict_df(df)
+        lab = "label"
+        if "label" in df.columns:      # 输入已有真值列 label 时，预测列改名 pred_label，避免同名两列
+            pred = pred.rename(columns={"label": "pred_label"})
+            lab = "pred_label"
+        res = pd.concat([df.reset_index(drop=True), pred], axis=1)
         if a.out:
             res.to_csv(a.out, index=False, encoding="utf-8", lineterminator="\n")
         else:
-            print(res[["label", "p_fake", "mode", "model_version"]].to_string(index=False))
+            print(res[[lab, "p_fake", "mode", "model_version"]].to_string(index=False))
     else:
         assert a.title is not None or a.text is not None, "give --title/--text or --csv"
         r = pr.predict_df(pd.DataFrame({"title": [a.title or ""], "text": [a.text or ""]})).iloc[0]

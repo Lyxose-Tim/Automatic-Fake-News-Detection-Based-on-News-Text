@@ -1,0 +1,2 @@
+row_id,ext_id,cosine,dev_label,ext_label,jaccard_5gram
+5384,R11204,0.9575888804334489,REAL,REAL,0.567342073897497
