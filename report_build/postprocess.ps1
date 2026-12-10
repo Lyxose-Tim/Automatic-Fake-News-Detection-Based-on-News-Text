@@ -29,7 +29,7 @@ try {
     }
     foreach ($n in @("Image Caption", "Table Caption")) {
         $s = Get-Sty $n
-        if ($s) { $s.Font.Name = "Times New Roman"; $s.Font.NameFarEast = "宋体"; $s.Font.Size = 10.5; $s.Font.Italic = 0; $s.Font.Bold = 1; $s.Font.Color = -16777216
+        if ($s) { $s.Font.Name = "Times New Roman"; $s.Font.NameFarEast = "宋体"; $s.Font.Size = 10.5; $s.Font.Italic = 0; $s.Font.Bold = 0; $s.Font.Color = -16777216
                   $s.ParagraphFormat.Alignment = 1; $s.ParagraphFormat.CharacterUnitFirstLineIndent = 0; $s.ParagraphFormat.FirstLineIndent = 0
                   $s.ParagraphFormat.SpaceBefore = 3; $s.ParagraphFormat.SpaceAfter = 6 }
     }
@@ -50,14 +50,17 @@ try {
     if ($a) { $a.Font.Name = "Times New Roman"; $a.Font.NameFarEast = "宋体"; $a.Font.Size = 12; $a.Font.Color = -16777216
               $a.ParagraphFormat.Alignment = 1; $a.ParagraphFormat.SpaceAfter = 12; $a.ParagraphFormat.FirstLineIndent = 0 }
 
-    # 三线表：上下 1.5 磅、表头下 0.75 磅、无竖线；表格居中、按窗口自适应、表头跨页重复
+    # 附录起点：附录中的表格允许跨页（表头重复），正文表格整表不拆页
+    $appStart = [int]::MaxValue
+    foreach ($p in $doc.Paragraphs) {
+        if ($p.Style.NameLocal -match "Heading 1|标题 1") { if ($p.Range.Text.Trim() -eq "附录") { $appStart = $p.Range.Start; break } }
+    }
+    # 三线表：上下 1.5 磅、表头下 0.75 磅、无竖线；表格居中、表头跨页重复
     foreach ($tb in $doc.Tables) {
         $tb.Rows.Alignment = 1
         $pf = $tb.Range.ParagraphFormat
         $pf.CharacterUnitFirstLineIndent = 0; $pf.CharacterUnitLeftIndent = 0; $pf.FirstLineIndent = 0; $pf.LeftIndent = 0
-        $pf.Alignment = 0; $pf.LineSpacingRule = 0; $pf.SpaceAfter = 0; $pf.SpaceBefore = 0
-        $tb.AutoFitBehavior(1)
-        $tb.AutoFitBehavior(2)
+        $pf.LineSpacingRule = 0; $pf.SpaceAfter = 0; $pf.SpaceBefore = 0
         $tb.Borders.Enable = 0
         foreach ($k in @(-1, -3)) { $b = $tb.Borders.Item($k); $b.LineStyle = 1; $b.LineWidth = 12 }
         $hb = $tb.Rows.Item(1).Borders.Item(-3); $hb.LineStyle = 1; $hb.LineWidth = 6
@@ -74,16 +77,10 @@ try {
             $prev = $prev.Previous(4, 1)
         }
         $nr = $tb.Rows.Count
-        if ($nr -le 15) { for ($r = 1; $r -lt $nr; $r++) { $tb.Rows.Item($r).Range.ParagraphFormat.KeepWithNext = -1 } }
+        if ($nr -le 15 -and $tb.Range.Start -lt $appStart) { for ($r = 1; $r -lt $nr; $r++) { $tb.Rows.Item($r).Range.ParagraphFormat.KeepWithNext = -1 } }
+        elseif ($nr -ge 3) { for ($r = 1; $r -le 2; $r++) { $tb.Rows.Item($r).Range.ParagraphFormat.KeepWithNext = -1 } }
         else { $tb.Rows.Item(1).Range.ParagraphFormat.KeepWithNext = -1 }
-        # 长文字表指定列宽（百分比），按表头第一格识别
-        $h1 = $tb.Cell(1, 1).Range.Text -replace "[\r\a\s]", ""
-        $widths = @{ "#" = @(7, 83, 10); "编号" = @(12, 88); "行号" = @(9, 14, 11, 5, 47, 14); "脚本" = @(38, 47, 15); "规划项" = @(26, 52, 22); "项目" = @(24, 18, 58) }
-        if ($widths.ContainsKey($h1) -and $tb.Columns.Count -eq $widths[$h1].Count) {
-            $tb.AllowAutoFit = $false
-            $tb.PreferredWidthType = 2; $tb.PreferredWidth = 100
-            for ($ci = 1; $ci -le $tb.Columns.Count; $ci++) { $col = $tb.Columns.Item($ci); $col.PreferredWidthType = 2; $col.PreferredWidth = $widths[$h1][$ci - 1] }
-        }
+        # 列宽与单元格对齐已由 format_docx.py 按内容写入（固定布局），这里不再自动调整
     }
     # 代码章与附录另起一页
     foreach ($p in $doc.Paragraphs) {

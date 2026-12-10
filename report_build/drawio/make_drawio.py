@@ -3,7 +3,7 @@
   fig26_research_framework.drawio  研究框架
   fig27_data_evaluation_flow.drawio 数据处理与评估流程
   fig28_detector_pipeline.drawio   detector 训练与推理流程
-图中数字均取自 RESULTS.md / 报告正文（与旧版 matplotlib 图相同）。
+图中文字为中文（D26），数字均取自 RESULTS.md / 报告正文（与旧版 matplotlib 图相同）。
 用法: python -I make_drawio.py [--export] [--drawio "C:/Program Files/draw.io/draw.io.exe"]
   --export：导出 PNG 到 fake_news/outputs/figures/（scale 3，白底）。draw.io 路径也可用环境变量 DRAWIO_EXE 指定。"""
 import os
@@ -16,7 +16,7 @@ from xml.sax.saxutils import escape
 HERE = Path(__file__).resolve().parent
 FIG = HERE.parents[1] / "outputs" / "figures"
 
-FONT = "fontFamily=Arial;"
+FONT = "fontFamily=Microsoft YaHei;"
 INK, EDGE = "#1F2937", "#374151"
 # 与数据图相同的明亮配色
 BLUE, VERM, GREEN, PURPLE, CRIMSON, GOLD = "#0072BD", "#D95319", "#5E9E2B", "#7E2F8E", "#A2142F", "#EDB120"
@@ -104,28 +104,28 @@ def fig26():
     d = Diagram()
     W, G = 162, 90
     xs = [i * (W + G) for i in range(4)]            # 0, 252, 504, 756
-    d.stage(-14, 0, 3 * W + 2 * G + 28, 196, "STAGE I  ·  Baseline under a leak-proof protocol", BLUE)
-    d.stage(xs[3] - 14, 0, W + 28, 196, "STAGE II  ·  Audit", VERM)
-    d.stage(-14, 242, 4 * W + 3 * G + 28, 178, "STAGE III  ·  Shortcut-resistant detector", GREEN)
-    top = [("1  Data protocol", "Drop the index column,<br>de-duplicate; grouped<br>5-fold CV, locked<br>test set", BLUE),
-           ("2  LR baseline", "Character n-gram<br>TF-IDF + L2<br>logistic regression", BLUE),
-           ("3  DistilBERT", "Fine-tuned on<br>head 128 + tail 382<br>tokens (STD)", BLUE),
-           ("4  Shortcut audit", "Mask quote style,<br>sources, web traces<br>and dates<br>(V1–V4, Q, M, MQ)", VERM)]
-    t = [d.card(x, 40, W, 140, a, b, c) for x, (a, b, c) in zip(xs, top)]
+    d.stage(-14, 0, 3 * W + 2 * G + 28, 196, "阶段一  ·  防泄漏协议下的基线", BLUE)
+    d.stage(xs[3] - 14, 0, W + 28, 196, "阶段二  ·  捷径审计", VERM)
+    d.stage(-14, 242, 4 * W + 3 * G + 28, 178, "阶段三  ·  抗捷径识别模型", GREEN)
+    top = [("1  数据协议", "删除行号列、去重；<br>分组 5 折 CV，<br>测试集隔离", BLUE),
+           ("2  LR 基线", "字符 n-gram TF-IDF<br>+ L2 逻辑回归", BLUE),
+           ("3  DistilBERT", "头 128 + 尾 382 个<br>子词微调（STD）", BLUE),
+           ("4  捷径审计", "掩码引号风格、来源、<br>网页痕迹与时间词<br>（V1–V4、Q、M、MQ）", VERM)]
+    t = [d.card(x, 40, W, 140, a, b, c, bsize=13) for x, (a, b, c) in zip(xs, top)]
     B = (4 * W + 3 * G - 2 * G) / 3                  # 底行三张卡片等宽
     xb = [0, B + G, 2 * (B + G)]
-    bot = [("7  Cross-source evaluation", "ISOT data, evaluation only;<br>reading rules registered<br>in advance"),
-           ("6  Calibration & abstention", "Temperature scaling and an<br>UNCERTAIN band, fitted only on<br>dev out-of-fold predictions"),
-           ("5  Anti-shortcut detector", "Mixed training on original<br>and masked text, plus<br>quote normalisation")]
+    bot = [("7  跨来源评估", "ISOT 数据只评估、不训练；<br>解读规则事先写定"),
+           ("6  校准与拒判", "温度缩放 + UNCERTAIN 区间，<br>只用开发集折外预测拟合"),
+           ("5  抗捷径识别模型", "原文与去捷径文本逐样本<br>混合训练，推理前统一引号")]
     b = [d.card(round(x), 282, round(B), 122, a, s, GREEN) for x, (a, s) in zip(xb, bot)]
     d.edge(t[0], t[1], "", R, C)
     d.edge(t[1], t[2], "LR 0.942", R, C)
-    d.edge(t[2], t[3], "STD 0.981<br>→ 0.898<br>if masked", R, C)
+    d.edge(t[2], t[3], "STD 0.981<br>去捷径后<br>0.898", R, C)
     cx = xs[3] + W / 2
     d.edge(t[3], b[2], "", (0.5, 1), (round((cx - xb[2]) / B, 4), 0))
-    d.text(cx - 280, 201, 268, 36, "relies on quotes, sources and dates", align="right")
-    d.edge(b[2], b[1], "robust to<br>quotes and<br>masking", C, R)
-    d.edge(b[1], b[0], "calibrated<br>detector", C, R)
+    d.text(cx - 280, 201, 268, 36, "依赖引号、来源与时间线索", align="right")
+    d.edge(b[2], b[1], "对引号不变，<br>去捷径文本<br>上更好", C, R)
+    d.edge(b[1], b[0], "概率<br>已校准", C, R)
     return d.save("fig26_research_framework")
 
 
@@ -134,71 +134,65 @@ def fig27():
     d = Diagram()
     W, G = 150, 42
     xs = [i * (W + G) for i in range(5)]            # 0 … 768
-    d.stage(-14, 0, 5 * W + 4 * G + 28, 136, "Cleaning and grouping  ·  news.csv", BLUE)
-    row1 = [("news.csv", "6335 articles<br>(title, text, label)"),
-            ("Drop index col.", "alone it gives<br>accuracy 1.000"),
-            ("Drop empty", "36 empty bodies<br>removed (all FAKE)"),
-            ("De-duplicate", "241 duplicate bodies<br>removed → 6058"),
-            ("Group", "same title or body<br>prefix → 5981 groups")]
+    d.stage(-14, 0, 5 * W + 4 * G + 28, 136, "清洗与分组  ·  news.csv", BLUE)
+    row1 = [("原始数据", "news.csv<br>6335 篇"),
+            ("删除行号列", "单独即可达到<br>准确率 1.000"),
+            ("删除空正文", "36 篇<br>（全部为 FAKE）"),
+            ("正文去重", "删除 241 篇<br>→ 6058 篇"),
+            ("分组", "同标题或同正文<br>前缀 → 5981 组")]
     r1 = [d.card(x, 38, W, 84, a, b, BLUE, bsize=13) for x, (a, b) in zip(xs, row1)]
     for i in range(4):
         d.edge(r1[i], r1[i + 1], "", R, C)
-    dev = d.stage(-14, 178, 3 * W + 2 * G + 28, 160, "Development set  ·  4846 articles", GREEN)
-    row2 = [("Grouped CV", "stratified 5-fold CV<br>on groups; folds fixed"),
-            ("Model selection", "features, C, truncation,<br>scheme, T and δ:<br>dev CV only"),
-            ("Final models", "trained on the full<br>development set<br>(3 seeds for BERT)")]
-    r2 = [d.card(x, 216, W, 108, a, b, GREEN, bsize=13) for x, (a, b) in zip(xs[:3], row2)]
+    dev = d.stage(-14, 178, 3 * W + 2 * G + 28, 200, "开发集  ·  4846 篇", GREEN)
+    row2 = [("分组 CV", "按组分层 5 折，<br>折划分固定"),
+            ("模型选择", "特征、C、截断、<br>方案、T 与 δ：<br>只用开发集 CV"),
+            ("最终模型", "在全部开发集上<br>训练（BERT 类<br>3 个种子）")]
+    r2 = [d.card(x, 216, W, 148, a, b, GREEN, bsize=13) for x, (a, b) in zip(xs[:3], row2)]
     d.edge(r2[0], r2[1], "", R, C)
     d.edge(r2[1], r2[2], "", R, C)
-    test = d.card(xs[4], 216, W, 108, "Test set (locked)", "1212 articles;<br>14 accesses in total,<br>all pre-registered", CRIMSON, bsize=13)
-    conf = d.card(xs[3], 216, W, 108, "Confirmatory eval.", "accuracy,<br>bootstrap CI,<br>McNemar test", GOLD, bsize=13)
-    isot = d.card(xs[4], 362, W, 108, "External: ISOT", "de-duplicated<br>against news.csv;<br>3000 per class", PURPLE, bsize=13)
-    cross = d.card(xs[3], 362, W, 108, "Cross-source eval.", "evaluation only:<br>no training,<br>no tuning", GOLD, bsize=13)
-    gx = xs[4] + W / 2
+    ev = d.card(xs[3], 216, W, 148, "评估", "测试集：准确率、<br>bootstrap CI、<br>McNemar 检验<br>ISOT：只评估，<br>不训练、不调参", GOLD, bsize=13)
+    test = d.card(xs[4], 216, W, 70, "测试集（隔离）", "1212 篇，访问 14 次", CRIMSON, head=28, bsize=13)
+    isot = d.card(xs[4], 294, W, 70, "外部数据 ISOT", "去重后每类 3000 篇", PURPLE, head=28, bsize=13)
     d.edge(r1[4], test, "", (0.5, 1), (0.5, 0))
     d.edge(r1[4], dev, "", (0.22, 1), (0.5, 0), pts=[(xs[4] + 0.22 * W, 157), ((3 * W + 2 * G) / 2, 157)], ortho=True)
-    d.text(xs[1] + 40, 138, 330, 18, "frozen split (file checked by MD5)", size=12)
-    d.edge(test, conf, "", C, R)
-    d.edge(r2[2], conf, "", R, C)
-    d.edge(isot, cross, "", C, R)
-    d.edge(r2[2], cross, "", (0.5, 1), C, pts=[(xs[2] + W / 2, 416)], ortho=True)
-    d.text(-6, 380, 400, 70, "Vectorisers and scalers are fitted inside training folds only; nothing in the test set "
-           "or the external data informs any choice.", size=13, italic=False, color=INK,
-           extra=f"rounded=1;absoluteArcSize=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#9CA3AF;dashed=1;dashPattern=4 3;spacing=10;align=left;")
+    d.text(xs[1] + 60, 136, 300, 20, "冻结划分（文件经 MD5 校验）", size=12)
+    d.edge(r2[2], ev, "", R, C)
+    d.edge(test, ev, "", C, (1, 0.3))
+    d.edge(isot, ev, "", C, (1, 0.7))
     return d.save("fig27_data_evaluation_flow")
 
 
 # ---------------------------------------------------------------- fig28 detector 训练与推理
 def fig28():
     d = Diagram()
-    d.stage(-14, 0, 946, 218, "Training  ·  development set, 3 epochs, seeds 42 / 43 / 44", BLUE)
-    art = d.card(0, 64, 120, 124, "Article", 'title + ". " + body', BLUE)
-    qv = d.card(164, 40, 182, 78, "Q(V0)", "original text, quotes unified", GREEN, head=28, bsize=13)
-    mq = d.card(164, 130, 182, 80, "MQ", "sources, web traces,<br>dates masked;<br>quotes unified", VERM, head=28, bsize=13)
-    mix = d.card(390, 64, 170, 124, "Per-sample mix", "each epoch, each<br>article: p = 0.5<br>→ Q(V0), else MQ", PURPLE, bsize=13)
-    tok = d.card(604, 64, 138, 124, "Tokenise", "head 128 +<br>tail 382 tokens", BLUE)
-    ft = d.card(786, 64, 132, 124, "Fine-tune", "DistilBERT<br>AdamW, lr 2e-5,<br>batch 16, fp16", BLUE, bsize=13)
+    d.stage(-14, 0, 946, 218, "训练  ·  开发集，3 个 epoch，种子 42 / 43 / 44", BLUE)
+    art = d.card(0, 64, 120, 124, "文章", '标题 + ". "<br>+ 正文', BLUE)
+    qv = d.card(164, 40, 182, 78, "Q(V0)", "原文，引号统一", GREEN, head=28, bsize=13)
+    mq = d.card(164, 130, 182, 80, "MQ", "掩码来源、网页痕迹<br>与时间词；引号统一", VERM, head=28, bsize=13)
+    mix = d.card(390, 64, 170, 124, "逐样本混合", "每个 epoch 每篇文章<br>以 p = 0.5 取 Q(V0)，<br>否则取 MQ", PURPLE, bsize=13)
+    tok = d.card(604, 64, 138, 124, "分词与截断", "头 128 +<br>尾 382 个子词", BLUE, bsize=13)
+    ft = d.card(786, 64, 132, 124, "微调", "DistilBERT<br>AdamW<br>lr 2e-5<br>batch 16，fp16", BLUE, bsize=13)
     d.edge(art, qv, "", (1, 0.3), C)
     d.edge(art, mq, "", (1, 0.7), C)
     d.edge(qv, mix, "", R, (0, 0.3))
     d.edge(mq, mix, "", R, (0, 0.7))
     d.edge(mix, tok, "", R, C)
     d.edge(tok, ft, "", R, C)
-    d.stage(-14, 262, 946, 178, "Inference  ·  delivered detector (seed 42)", GOLD)
+    d.stage(-14, 262, 946, 178, "推理  ·  交付的 detector（种子 42）", GOLD)
     W = 130
     G = (918 - 6 * W) / 5
-    chain = [("Input article", "any quote style", BLUE),
-             ("Unify quotes", "curly → straight,<br>before<br>tokenising", GREEN),
-             ("Truncate", "head 128 +<br>tail 382,<br>as in training", BLUE),
-             ("DistilBERT", "logit difference z", BLUE),
-             ("Temperature", "p = σ(z / T)<br>T = 1.445", GOLD),
-             ("Decision", "|p − 0.5| ≤ 0.465<br>→ UNCERTAIN;<br>else FAKE / REAL", GOLD)]
+    chain = [("输入文章", "任意引号风格", BLUE),
+             ("统一引号", "弯引号 → 直引号", GREEN),
+             ("截断", "头 128 + 尾 382<br>（与训练相同）", BLUE),
+             ("DistilBERT", "输出 logit 差 z", BLUE),
+             ("温度缩放", "p = σ(z / T)<br>T = 1.445", GOLD),
+             ("判定", "|p − 0.5| ≤ 0.465<br>→ UNCERTAIN；<br>否则 FAKE / REAL", GOLD)]
     cs = [d.card(round(i * (W + G), 1), 302, W, 122, a, b, c, bsize=13) for i, (a, b, c) in enumerate(chain)]
     for i in range(5):
         d.edge(cs[i], cs[i + 1], "", R, C)
     xm = 3 * (W + G) + W / 2
     d.edge(ft, cs[3], "", (0.5, 1), (0.5, 0), pts=[(852, 240), (xm, 240)], dashed=True, color=BLUE, ortho=True)
-    d.text(xm + 12, 220, 250, 18, "fine-tuned weights (seed 42)", size=12, align="left", color=BLUE)
+    d.text(xm + 12, 220, 250, 18, "微调权重（种子 42）", size=12, align="left", color=BLUE)
     return d.save("fig28_detector_pipeline")
 
 

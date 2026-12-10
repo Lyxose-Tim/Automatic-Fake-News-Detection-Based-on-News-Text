@@ -41,6 +41,23 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v14":
+    # 中文版报告图、题注与表格版式、分页调整（D26）
+    doc = root.parent
+    fs = sorted((root / "outputs" / "figures").glob("*.png")) + sorted((root / "report_build" / "drawio").glob("*"))
+    fs += [root / n for n in ("RESULTS.md", "outputs/figures/FIGURES_v3.md", "_eval_scripts/redraw_zh_figs.py",
+                              "report_build/make_figs.py", "report_build/number_equations.py", "report_build/format_docx.py",
+                              "report_build/postprocess.ps1", "report_build/build_all.ps1", "report_build/报告正文_src.md",
+                              "report_build/报告初稿.pdf") if (root / n).exists()]
+    fs = [f for f in fs if f.is_file() and "__pycache__" not in f.parts]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in ("报告正文.md", "报告初稿.docx") if (doc / n).exists()]
+    o14 = root / "outputs" / "logs" / "snapshot_v14.txt"
+    head = [f"# milestone snapshot v14 (Chinese figures, caption and table layout, pagination; D26) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root, ../ = document folder"]
+    o14.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v14", len(ls), "files ->", o14)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v13":
     # 报告图 draw.io 重绘、数据图明亮配色、公式编号（D25）
     doc = root.parent
@@ -219,7 +236,7 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify":
 elif len(sys.argv) > 2 and sys.argv[2] == "verify-v1-data":
     # 最终交付阶段：v1 的表格与图必须不变；RESULTS.md 按要求新增第 10 节，哈希预期改变（新哈希记入 v2）
     old = [l for l in out.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
-    # D25：报告用图换成明亮配色（_eval_scripts/recolor_figs.py；fig03–fig05 按已存表重画，其余像素级换色，几何与数字不变），
+    # D25/D26：报告用图换成明亮配色并改为中文（_eval_scripts/redraw_zh_figs.py 按已存结果表重画，数字不变），
     # 这些 PNG 不再参与比对；换色前的版本在 git 历史（f47cd94）中。表格仍须逐个不变。
     D25 = {f"outputs/figures/{n}.png" for n in ("fig03_model_comparison", "fig04_feature_ablation", "fig05_validation_curve",
            "fig07_shortcut_ablation", "fig09_top_coefficients", "fig12_bert_vs_lr", "fig13_transfer_decomposition",

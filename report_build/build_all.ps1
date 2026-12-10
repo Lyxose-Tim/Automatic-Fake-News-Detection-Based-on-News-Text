@@ -1,4 +1,4 @@
-﻿# 报告完整构建：图 → 报告正文.md → 数字核对 → pandoc（模板样式）→ 公式编号 → Word 后处理 → docx + PDF → 逐页 PNG
+﻿# 报告完整构建：图 → 报告正文.md → 数字核对 → pandoc（模板样式）→ 公式编号、题注样式与表格列宽 → Word 后处理 → docx + PDF → 逐页 PNG
 # 用法（任意目录）: powershell -File <仓库>\report_build\build_all.ps1 [-NoCode]
 #   文稿目录默认是仓库的上一级目录（可用环境变量 REPORT_DOC_DIR 指定），其中需要有 实验报告模板.docx；
 #   生成的 报告正文.md、报告初稿.docx 写到文稿目录，PDF 写到 report_build\。
@@ -16,6 +16,7 @@ if ($NoCode) { & $py -I "$rb\build_report.py" --no-code | Select-Object -First 1
 & $py -I "$rb\check_report_numbers.py" 报告正文.md $repo
 pandoc 报告正文.md -f markdown -t docx --reference-doc 实验报告模板.docx --resource-path=. -o "$rb\pandoc_raw.docx"
 & $py -I "$rb\number_equations.py" "$rb\pandoc_raw.docx"
+& $py -I "$rb\format_docx.py" "$rb\pandoc_raw.docx"
 powershell -NoProfile -ExecutionPolicy Bypass -File "$rb\postprocess.ps1" "$rb\pandoc_raw.docx" "$doc\报告初稿.docx" "$rb\报告初稿.pdf"
 # 逐页渲染为 PNG（每 4 页拼一张总览），用于人工检查版式
 $pages = Join-Path $rb "pages"

@@ -4,7 +4,9 @@
 
 统一约定：英文标签；误差棒一律为 ±1 SD（5 折 CV 或 3 个种子，图中注明）；模型配色固定为 TF-IDF + LR（FINAL）蓝、LR_matched 紫、DistilBERT T1 红、DistilBERT T3 橙、TextCNN 绿，其他模型灰；类别配色为 FAKE 红、REAL 蓝；V4（去捷径文本）一律用斜线填充。fig19、fig23 的四种输入形式配色固定为 V0 深蓝、Q 浅蓝、M 浅橙、MQ 红。
 
-**D25 配色更新：** 报告用图已改为明亮配色——蓝 #0072BD（原 #4f81bd）、朱红 #D95319（原红 #c0504d）、绿 #77AC30、金黄 #EDB120（原浅橙 #f4b183）、青 #4DBEEE（原浅蓝 #9dc3e6）、紫 #7E2F8E；上文的"红 / 橙 / 浅蓝"分别对应朱红 / 金黄 / 青，含义不变。fig03–fig05 中原来的灰色（非选中项、训练折曲线）改为青或朱红，fig29、fig31 中的灰色改为紫或蓝。换色由 `_eval_scripts/recolor_figs.py` 完成（见 RESULTS D25）；fig26–fig28 改为 draw.io 绘制，源文件在 `report_build/drawio/`。
+**D25 配色更新：** 报告用图已改为明亮配色——蓝 #0072BD（原 #4f81bd）、朱红 #D95319（原红 #c0504d）、绿 #77AC30、金黄 #EDB120（原浅橙 #f4b183）、青 #4DBEEE（原浅蓝 #9dc3e6）、紫 #7E2F8E；上文的"红 / 橙 / 浅蓝"分别对应朱红 / 金黄 / 青，含义不变。fig03–fig05 中原来的灰色（非选中项、训练折曲线）改为青或朱红，fig29、fig31 中的灰色改为紫或蓝。换色最初由 `recolor_figs.py` 完成（D25），现由 `redraw_zh_figs.py` 重画（D26）；fig26–fig28 改为 draw.io 绘制，源文件在 `report_build/drawio/`。
+
+**D26 中文版：** 报告用图的文字已改为中文，图内的解释性总标题与注释已去掉（由报告图题说明），本索引中的英文描述对应原英文版；重画脚本为 `_eval_scripts/redraw_zh_figs.py`（取代 `recolor_figs.py`）。fig04 改为一行五个子图，fig29、fig31 的子图标题只保留 (a) / (b) 与检验结果。fig26–fig28 的 draw.io 源文件同步改为中文，fig27 去掉了备注框。
 
 | 文件 | 中文图注（可直接用于报告） | 数据来源表 | 建议位置 |
 |---|---|---|---|| fig01_label_counts.png | 图：清洗前后两类样本数量。删除 36 条空正文（全部为 FAKE）和 241 条重复正文后，剩余 6058 条，两类基本均衡。 | `eda_label_counts` | 附录 |
