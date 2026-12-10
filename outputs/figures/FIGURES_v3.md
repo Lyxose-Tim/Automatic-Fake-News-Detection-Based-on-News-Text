@@ -4,6 +4,8 @@
 
 统一约定：英文标签；误差棒一律为 ±1 SD（5 折 CV 或 3 个种子，图中注明）；模型配色固定为 TF-IDF + LR（FINAL）蓝、LR_matched 紫、DistilBERT T1 红、DistilBERT T3 橙、TextCNN 绿，其他模型灰；类别配色为 FAKE 红、REAL 蓝；V4（去捷径文本）一律用斜线填充。fig19、fig23 的四种输入形式配色固定为 V0 深蓝、Q 浅蓝、M 浅橙、MQ 红。
 
+**D25 配色更新：** 报告用图已改为明亮配色——蓝 #0072BD（原 #4f81bd）、朱红 #D95319（原红 #c0504d）、绿 #77AC30、金黄 #EDB120（原浅橙 #f4b183）、青 #4DBEEE（原浅蓝 #9dc3e6）、紫 #7E2F8E；上文的"红 / 橙 / 浅蓝"分别对应朱红 / 金黄 / 青，含义不变。fig03–fig05 中原来的灰色（非选中项、训练折曲线）改为青或朱红，fig29、fig31 中的灰色改为紫或蓝。换色由 `_eval_scripts/recolor_figs.py` 完成（见 RESULTS D25）；fig26–fig28 改为 draw.io 绘制，源文件在 `report_build/drawio/`。
+
 | 文件 | 中文图注（可直接用于报告） | 数据来源表 | 建议位置 |
 |---|---|---|---|| fig01_label_counts.png | 图：清洗前后两类样本数量。删除 36 条空正文（全部为 FAKE）和 241 条重复正文后，剩余 6058 条，两类基本均衡。 | `eda_label_counts` | 附录 |
 | fig02_length_hist.png | 图：清洗后两类正文长度分布（对数横轴）。FAKE 正文整体更短，且有一批不足 100 词的短文本。 | `eda_length_by_label`（原始数据：`data/news_clean.csv`） | 附录 |
@@ -31,9 +33,9 @@
 | fig23_external_stress.png | 图：跨来源评估（ISOT 外部数据，每类 3000 条，只评估、不训练）。四个模型在四种输入形式上的准确率；detector 为 3 个种子均值（误差棒为 ±1 SD），其余为种子 42。ISOT 的 REAL 中 99% 含 "(Reuters)"，V0 成绩可能受来源捷径影响，结论以 MQ 为准：种子 42 的预注册比较中 detector 显著优于 STD；种子层面二者有重叠（见 fig25）。 | `x1_results`、`x1_mcnemar`、`x1_cues`（`outputs/ext/`） | 正文 |
 | fig24_external_by_group.png | 图：外部数据 MQ 输入上按年份（左）和 ISOT subject（右，subject 与类别一一对应，标注了所属类别）分组的准确率（种子 42）。四个模型都在路透社国际新闻（worldnews，REAL）上最弱，FINAL_LR 只判对 0.3361。 | `x1_by_group` | 正文或附录 |
 | fig25_external_seeds.png | 图：外部数据上的种子层面补充（补充分析，事后、描述性）。四种输入形式下，DETECTOR、STD、ROBUST 各 3 个种子（42 / 43 / 44）的准确率（点）与均值（黑横线），虚线为 FINAL_LR。MQ 上 detector 均值 0.8934、STD 0.8899，二者有重叠；STD 种子 42 是偏低的离群值。 | `x1b_seed_results`、`x1b_seed_mcnemar` | 正文（紧跟 fig23） |
-| fig26_research_framework.png | 图：研究框架。七个步骤依次回答的问题与得出的设计决定，箭头旁为触发下一步的关键发现（报告图 1）。 | 示意图（数字取自 RESULTS） | 正文 |
-| fig27_data_evaluation_flow.png | 图：数据处理与评估流程。清洗、分组、开发集 / 测试集划分；所有选择只用开发集 CV，测试集只在预注册清单下使用（报告图 2）。 | 示意图 | 正文 |
-| fig28_detector_pipeline.png | 图：detector 的训练（逐样本混合原文与去捷径文本）与推理（统一引号、头尾截断、温度校准、拒判）流程（报告图 3）。 | 示意图 | 正文 |
+| fig26_research_framework.png | 图：研究框架。三个阶段（防泄漏基线、审计、抗捷径识别模型）共七个步骤，箭头旁为触发下一步的关键发现（报告图 1；draw.io，源文件 `report_build/drawio/`）。 | 示意图（数字取自 RESULTS） | 正文 |
+| fig27_data_evaluation_flow.png | 图：数据处理与评估流程。清洗、分组、开发集 / 测试集划分；所有选择只用开发集 CV，测试集只在预注册清单下使用（报告图 2；draw.io）。 | 示意图 | 正文 |
+| fig28_detector_pipeline.png | 图：detector 的训练（逐样本混合原文与去捷径文本）与推理（统一引号、头尾截断、温度校准、拒判）流程，虚线为交付的种子 42 权重（报告图 3；draw.io）。 | 示意图 | 正文 |
 | fig29_attr_share.png | 图：逐词归因中捷径 token 的占比（补充分析，P25；开发集第 0 折 972 篇，原文输入）。(a) 每篇文档的占比：LR 基线为线性 SHAP（特征级，参考），STD 与 detector 为积分梯度；(b) STD 与 detector 的逐篇配对，对角线下方为 detector 更低。配对 Wilcoxon p = 0.21，不满足"detector 更少依赖捷径"的预设条件。 | `z1_attr_share`、`z1_attr_test`（`outputs/plan_fill/`） | 附录 |
 | fig30_attr_heatmaps.png | 图：交付 detector 在 6 个开发集示例上的积分梯度热力图（红色指向 FAKE，蓝色指向 REAL，黑框为捷径 token；每例显示归因最大处附近的 60 个 token）。引号示例 A / B 的归因完全相同。示例为训练数据，只用于展示模型行为。含新闻原文片段，不进代码仓库。 | `z1_examples` | 附录 |
 | fig31_topic_split.png | 图：按主题聚类划分的 CV（补充分析，P26）。(a) 各模型在原分组 CV 与主题划分下的准确率；(b) 每个主题簇作为验证集时的准确率（F 为该簇的 FAKE 占比）。 | `z3_folds`、`z3_summary`、`z3_clusters` | 附录 |

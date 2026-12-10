@@ -41,6 +41,22 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v13":
+    # 报告图 draw.io 重绘、数据图明亮配色、公式编号（D25）
+    doc = root.parent
+    fs = sorted((root / "outputs" / "figures").glob("*.png")) + sorted((root / "report_build" / "drawio").glob("*"))
+    fs += [root / n for n in ("RESULTS.md", "outputs/figures/FIGURES_v3.md", "_eval_scripts/recolor_figs.py",
+                              "report_build/make_figs.py", "report_build/number_equations.py", "report_build/build_all.ps1",
+                              "report_build/报告正文_src.md", "report_build/报告初稿.pdf") if (root / n).exists()]
+    fs = [f for f in fs if f.is_file() and "__pycache__" not in f.parts]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in ("报告正文.md", "报告初稿.docx") if (doc / n).exists()]
+    o13 = root / "outputs" / "logs" / "snapshot_v13.txt"
+    head = [f"# milestone snapshot v13 (draw.io figures, bright palette, numbered equations; D25) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root, ../ = document folder"]
+    o13.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v13", len(ls), "files ->", o13)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v12":
     # X2 人工抽查导入（D23）与报告摘要、引导语改写（D24）
     doc = root.parent
@@ -203,7 +219,12 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify":
 elif len(sys.argv) > 2 and sys.argv[2] == "verify-v1-data":
     # 最终交付阶段：v1 的表格与图必须不变；RESULTS.md 按要求新增第 10 节，哈希预期改变（新哈希记入 v2）
     old = [l for l in out.read_text(encoding="utf-8").splitlines() if "  " in l and not l.startswith("#")]
-    keep = lambda ls: [l for l in ls if not l.endswith("  RESULTS.md")]
+    # D25：报告用图换成明亮配色（_eval_scripts/recolor_figs.py；fig03–fig05 按已存表重画，其余像素级换色，几何与数字不变），
+    # 这些 PNG 不再参与比对；换色前的版本在 git 历史（f47cd94）中。表格仍须逐个不变。
+    D25 = {f"outputs/figures/{n}.png" for n in ("fig03_model_comparison", "fig04_feature_ablation", "fig05_validation_curve",
+           "fig07_shortcut_ablation", "fig09_top_coefficients", "fig12_bert_vs_lr", "fig13_transfer_decomposition",
+           "fig15_textcnn_60_epochs", "fig16_bert_truncation_cv")}
+    keep = lambda ls: [l for l in ls if not l.endswith("  RESULTS.md") and l.split("  ", 1)[1] not in D25]
     cur = {l.split("  ", 1)[1]: l for l in lines}
     missing = [l for l in keep(old) if l.split("  ", 1)[1] not in cur or cur[l.split("  ", 1)[1]] != l]
     extra = sorted(set(cur) - {l.split("  ", 1)[1] for l in old})
