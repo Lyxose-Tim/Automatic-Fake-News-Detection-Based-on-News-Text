@@ -1,0 +1,13 @@
+# milestone snapshot v12 (X2 human review imported, abstract and lead-ins rewritten; D23, D24) at 2026-12-10T08:18:00
+# 11 files (SHA256); paths relative to the repository root, ../ = document folder (the filled X2 workbook is recorded by hash only)
+ed40d765d23413b403da2de3de9cbcffb7f3c297550fa925890c0b50c7823d25  RESULTS.md
+7b1f43b83973b47d9eda37157e62399ee1951b4b1391cbd71ebc23e1e4edcc38  outputs/ext/x2_human_review.csv
+1369dbca02548016e48c504376902af7c0607725e7be4df2a7031973c6eb388b  outputs/ext/x2_human_summary.csv
+290e404a771dece4e16615a67ec0bed3b9422e5d58c0749216700e3c4e3d6629  report_build/报告正文_src.md
+afc6acd5d3f83dce1c2d878b66d94a6ef748e4d088bea32357bce256db4fb92d  report_build/build_report.py
+723ab094f2e9929513910db993ec47a038a6835f1219cbb2b611339ccbb49f3d  report_build/make_x2_sheet.py
+4321d13e5fb58319e5848f2840ea0ad120969a20a7636cefdec4d3d889eb9abf  report_build/import_x2_review.py
+b17b3a3c5aebf044a5cda7eb09370a0c0c2d4ffcea0d44a74d0899cc5b407a50  report_build/报告初稿.pdf
+2ebfad459ab383918455781603923ebad668f81b88e4d0e910fd9c3aca41b10a  ../报告正文.md
+5d3cf68a7d2701e2bf9f0398e82bfeaf6315513f4531123855af29758fe40da8  ../报告初稿.docx
+10e277ee204fba2b1cce411e9778d5e1aca11b1bee9bf16bd0b5a2d849abe97c  ../X2_抽查表.xlsx

@@ -1,0 +1,2 @@
+reviewer,n,n_agree,agreement,kappa,human_A,human_B,human_C,human_D,model_A,model_B,model_C,model_D,human_A_with_source,source_file,source_sha256,imported_at
+Tianle Lee,30,29,0.9666666666666667,0.9546827794561934,6,10,8,6,6,10,9,5,2,X2_抽查表.xlsx,10e277ee204fba2b1cce411e9778d5e1aca11b1bee9bf16bd0b5a2d849abe97c,2026-12-10T07:49:15

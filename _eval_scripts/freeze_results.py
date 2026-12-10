@@ -41,6 +41,22 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v12":
+    # X2 人工抽查导入（D23）与报告摘要、引导语改写（D24）
+    doc = root.parent
+    names = ["RESULTS.md", "outputs/ext/x2_human_review.csv", "outputs/ext/x2_human_summary.csv",
+             "report_build/报告正文_src.md", "report_build/build_report.py", "report_build/make_x2_sheet.py",
+             "report_build/import_x2_review.py", "report_build/报告初稿.pdf"]
+    fs = [root / n for n in names if (root / n).exists()]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in ("报告正文.md", "报告初稿.docx", "X2_抽查表.xlsx")
+           if (doc / n).exists()]
+    o12 = root / "outputs" / "logs" / "snapshot_v12.txt"
+    head = [f"# milestone snapshot v12 (X2 human review imported, abstract and lead-ins rewritten; D23, D24) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root, ../ = document folder (the filled X2 workbook is recorded by hash only)"]
+    o12.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v12", len(ls), "files ->", o12)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v11":
     # 图中旧代号改为新编号、报告文字按审读意见修订（D22）
     doc = root.parent
