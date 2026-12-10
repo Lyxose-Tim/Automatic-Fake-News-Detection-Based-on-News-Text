@@ -41,6 +41,23 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v15":
+    # 去掉表注、结论按作业要求重写（D27）
+    doc = root.parent
+    fs = sorted((root / "outputs" / "figures").glob("*.png")) + sorted((root / "report_build" / "drawio").glob("*"))
+    fs += [root / n for n in ("RESULTS.md", "outputs/figures/FIGURES_v3.md", "_eval_scripts/redraw_zh_figs.py",
+                              "report_build/make_figs.py", "report_build/number_equations.py", "report_build/format_docx.py",
+                              "report_build/postprocess.ps1", "report_build/build_all.ps1", "report_build/报告正文_src.md",
+                              "report_build/报告初稿.pdf") if (root / n).exists()]
+    fs = [f for f in fs if f.is_file() and "__pycache__" not in f.parts]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in ("报告正文.md", "报告初稿.docx") if (doc / n).exists()]
+    o15 = root / "outputs" / "logs" / "snapshot_v15.txt"
+    head = [f"# milestone snapshot v15 (table notes removed, conclusion rewritten; D27) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root, ../ = document folder"]
+    o15.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v15", len(ls), "files ->", o15)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v14":
     # 中文版报告图、题注与表格版式、分页调整（D26）
     doc = root.parent
