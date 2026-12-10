@@ -25,7 +25,7 @@ import config
 import common
 import final_lib as fl
 import opt_lib as ol
-from s26_opt import fold_metrics, summarize, accs, selected_o1
+from s26_opt import fold_metrics, summarize, accs, selected_o1, FIG_NAMES
 
 SEED = 42
 
@@ -247,7 +247,7 @@ def job_o3(a):
         ax.set_xlabel("mean confidence in bin"); ax.set_ylabel("accuracy in bin")
         ax.set_title(f"{nm}\nECE = {ol.ece(p, y):.4f}, Brier = {ol.brier(p, y):.4f}", fontsize=9)
         ax.grid(alpha=0.3)
-    fig.suptitle(f"O3 reliability diagram, {sel} ({ol.NAMES[sel]}, {bb}), out-of-fold V0 input, 15 bins (numbers = samples per bin)", fontsize=9, y=1.04)
+    fig.suptitle(f"P18 reliability diagram, {FIG_NAMES[sel]} scheme ({bb}), out-of-fold V0 input, 15 bins (numbers = samples per bin)", fontsize=9, y=1.04)
     common.save_fig(fig, "fig20_reliability")
     # fig21 覆盖率–准确率
     cv = pd.DataFrame(curve)
@@ -258,7 +258,7 @@ def job_o3(a):
     ax.annotate(f"deliver δ = {d_all:.3f}\ncoverage {cov_d:.3f}, acc {acc_d:.4f}", (cov_d, acc_d), textcoords="offset points",
                 xytext=(15, -35), fontsize=8)
     ax.set_xlabel("coverage (share not abstained)"); ax.set_ylabel("accuracy on non-abstained")
-    ax.set_title(f"O3 risk–coverage curve (deliver T = {T_all:.3f}; dashed = target 0.99)", fontsize=9)
+    ax.set_title(f"P18 risk–coverage curve (deliver T = {T_all:.3f}; dashed = target 0.99)", fontsize=9)
     ax.invert_xaxis(); ax.grid(alpha=0.3)
     common.save_fig(fig, "fig21_risk_coverage")
     ol.orun("s26b[o3]", time.perf_counter() - t0)
@@ -323,7 +323,7 @@ def job_o4(a):
         ax.set_title(dname, fontsize=9); ax.grid(axis="y", alpha=0.3)
         ax.set_ylim(0, float(eg.error_rate.max()) * 1.18)
     axes[0].set_ylabel("error rate (out-of-fold, V0 input)")
-    fig.suptitle(f"O4 error breakdown, {sel} ({ol.NAMES[sel]}, {bb}); labels = errors / samples; dashed = overall error rate", fontsize=9)
+    fig.suptitle(f"P19 error breakdown, {FIG_NAMES[sel]} scheme ({bb}); labels = errors / samples; dashed = overall error rate", fontsize=9)
     common.save_fig(fig, "fig22_error_breakdown")
     ol.orun("s26b[o4]", time.perf_counter() - t0)
     with pd.option_context("display.width", 220, "display.max_colwidth", 60):

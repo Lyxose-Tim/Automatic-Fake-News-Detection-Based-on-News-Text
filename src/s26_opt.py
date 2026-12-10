@@ -272,6 +272,9 @@ def select(folds, summ):
     return chosen, pd.DataFrame(dec)
 
 
+FIG_NAMES = {"P1": "STD", "P2": "STD-Q", "P3": "ROB-M", "P4": "ROB-Q", "P5": "QN", "P6": "MIX", "P7": "MIX-M"}   # 图中显示名（D22）
+
+
 def fig19(summ):
     import matplotlib
     matplotlib.use("Agg")
@@ -288,10 +291,10 @@ def fig19(summ):
         ax.bar(x, d["accuracy_mean"], w, yerr=d["accuracy_std"], capsize=2, color=cols[inp], label=f"input {inp}")
         lo = min(lo, float(d["accuracy_mean"].min()))
     ax.set_xticks(range(len(sc)))
-    ax.set_xticklabels([f"{s}\n{ol.NAMES[s]}" for s in sc], fontsize=8)
+    ax.set_xticklabels([FIG_NAMES[s] for s in sc], fontsize=8)
     ax.set_ylim(max(0.5, lo - 0.05), 1.0)
     ax.set_ylabel("5-fold CV accuracy (mean ± SD)")
-    ax.set_title("O1 stress test: each scheme on 4 input forms (V0 original, Q quotes unified, M masked, MQ masked + quotes)",
+    ax.set_title("P16 stress test: each scheme on 4 input forms (V0 original, Q quotes unified, M masked, MQ masked + quotes)",
                  fontsize=9)
     ax.legend(fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.16), frameon=False)
     ax.grid(axis="y", alpha=0.3)

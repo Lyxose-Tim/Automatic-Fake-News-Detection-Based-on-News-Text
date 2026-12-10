@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ["RESULTS.md", "README.md", "README_run.md", "deliver/model_card.md", "实验编号对照.md"]
+DOCS = ["RESULTS.md", "README.md", "README_run.md", "deliver/model_card.md", "outputs/figures/FIGURES_v3.md", "实验编号对照.md"]
 OLD = re.compile(r"(?<![A-Za-z0-9_`-])(F1|F3|O[1-4]|X1b|X1|X2|Y1|Z[1-6])(?![A-Za-z0-9_])")
 AUDIT = re.compile(r"(?<![A-Za-z0-9_])P[0-2]-\d{1,2}(?![0-9])")
 SCHEME = re.compile(r"(?<![A-Za-z0-9_`])P[1-7] (STD|ROB|QN|MIX)")

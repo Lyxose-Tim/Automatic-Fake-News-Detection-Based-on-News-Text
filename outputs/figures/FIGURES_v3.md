@@ -24,8 +24,8 @@
 | fig16_bert_truncation_cv.png | 图：DistilBERT 截断方式的 5 折 CV 对照（事后分析，误差棒为 ±1 SD）。无论是否去掉捷径（斜线为 V4），头 128 + 尾 382 都高于只取开头 510。 | `p4_bert_cv_summary`、`e6_summary` | 正文 |
 | fig17_feature_classes.png | 图：最终模型前 100 个特征按"内容线索 / 引号 / 空格 / 其他"的归类（事后分析）。内容线索主要指向 FAKE，引号类主要指向 REAL。 | `p13_class_counts`、`p13_feature_classes` | 正文 |
 | fig18_reliance_vs_necessity.png | 图："用了线索"与"离不开线索"对比（5 折 CV，事后分析，误差棒为 ±1 SD）。实心为原文训练、去捷径文本验证的下降，斜线为在去捷径文本上重新训练后的下降。 | `p10_reliance_vs_necessity` | 正文 |
-| fig19_o1_stress_test.png | 图：O1 抗捷径训练的压力测试（开发集 5 折 CV，误差棒为 ±1 SD）。每个方案在原文 V0、只统一引号 Q、去捷径 M、去捷径并统一引号 MQ 四种输入上的准确率。STD（P1）换引号或去捷径后明显下降；混合训练 P6 在原文上与 STD 相当，在 MQ 上与只用去捷径文本训练的方案相当，被预注册规则选中。 | `o1_summary`、`o1_decision`（`outputs/opt/`） | 正文 |
-| fig20_reliability.png | 图：detector（P6 MIX）折外预测的可靠性图（V0 输入，15 个置信度分箱，点旁数字为样本数）。左：校准前，ECE 0.0178；右：交叉拟合温度缩放后，ECE 0.0060。 | `o3_calibration` | 正文 |
+| fig19_o1_stress_test.png | 图：P16（原 O1）抗捷径训练的压力测试（开发集 5 折 CV，误差棒为 ±1 SD）。每个方案在原文 V0、只统一引号 Q、去捷径 M、去捷径并统一引号 MQ 四种输入上的准确率。STD 换引号或去捷径后明显下降；混合训练 MIX 在原文上与 STD 相当，在 MQ 上与只用去捷径文本训练的方案相当，被预注册规则选中。 | `o1_summary`、`o1_decision`（`outputs/opt/`） | 正文 |
+| fig20_reliability.png | 图：detector（MIX 方案）折外预测的可靠性图（V0 输入，15 个置信度分箱，点旁数字为样本数）。左：校准前，ECE 0.0178；右：交叉拟合温度缩放后，ECE 0.0060。 | `o3_calibration` | 正文 |
 | fig21_risk_coverage.png | 图：覆盖率–准确率曲线（交付温度 T = 1.445）。横轴为不拒判样本的比例，纵轴为不拒判部分的准确率；红点为交付的 δ = 0.465（覆盖率 0.943，准确率 0.9910），虚线为目标 0.99。 | `o3_abstention` | 正文 |
 | fig22_error_breakdown.png | 图：detector 折外错误按篇幅、真实类别、是否命中掩码规则、是否含弯引号分组的错误率（V0 输入；柱上数字为错误数 / 样本数，虚线为整体错误率 0.0250）。不足 100 词的短文与未命中任何掩码规则的文档错误率最高。 | `o4_errors_by_group` | 附录 |
 | fig23_external_stress.png | 图：跨来源评估（ISOT 外部数据，每类 3000 条，只评估、不训练）。四个模型在四种输入形式上的准确率；detector 为 3 个种子均值（误差棒为 ±1 SD），其余为种子 42。ISOT 的 REAL 中 99% 含 "(Reuters)"，V0 成绩可能受来源捷径影响，结论以 MQ 为准：种子 42 的预注册比较中 detector 显著优于 STD；种子层面二者有重叠（见 fig25）。 | `x1_results`、`x1_mcnemar`、`x1_cues`（`outputs/ext/`） | 正文 |
@@ -34,6 +34,6 @@
 | fig26_research_framework.png | 图：研究框架。七个步骤依次回答的问题与得出的设计决定，箭头旁为触发下一步的关键发现（报告图 1）。 | 示意图（数字取自 RESULTS） | 正文 |
 | fig27_data_evaluation_flow.png | 图：数据处理与评估流程。清洗、分组、开发集 / 测试集划分；所有选择只用开发集 CV，测试集只在预注册清单下使用（报告图 2）。 | 示意图 | 正文 |
 | fig28_detector_pipeline.png | 图：detector 的训练（逐样本混合原文与去捷径文本）与推理（统一引号、头尾截断、温度校准、拒判）流程（报告图 3）。 | 示意图 | 正文 |
-| fig29_attr_share.png | 图：逐词归因中捷径 token 的占比（补充分析，Z1；开发集第 0 折 972 篇，原文输入）。(a) 每篇文档的占比：LR 基线为线性 SHAP（特征级，参考），STD 与 detector 为积分梯度；(b) STD 与 detector 的逐篇配对，对角线下方为 detector 更低。配对 Wilcoxon p = 0.21，不满足"detector 更少依赖捷径"的预设条件。 | `z1_attr_share`、`z1_attr_test`（`outputs/plan_fill/`） | 附录 |
+| fig29_attr_share.png | 图：逐词归因中捷径 token 的占比（补充分析，P25；开发集第 0 折 972 篇，原文输入）。(a) 每篇文档的占比：LR 基线为线性 SHAP（特征级，参考），STD 与 detector 为积分梯度；(b) STD 与 detector 的逐篇配对，对角线下方为 detector 更低。配对 Wilcoxon p = 0.21，不满足"detector 更少依赖捷径"的预设条件。 | `z1_attr_share`、`z1_attr_test`（`outputs/plan_fill/`） | 附录 |
 | fig30_attr_heatmaps.png | 图：交付 detector 在 6 个开发集示例上的积分梯度热力图（红色指向 FAKE，蓝色指向 REAL，黑框为捷径 token；每例显示归因最大处附近的 60 个 token）。引号示例 A / B 的归因完全相同。示例为训练数据，只用于展示模型行为。含新闻原文片段，不进代码仓库。 | `z1_examples` | 附录 |
-| fig31_topic_split.png | 图：按主题聚类划分的 CV（补充分析，Z3）。(a) 各模型在原分组 CV 与主题划分下的准确率；(b) 每个主题簇作为验证集时的准确率（F 为该簇的 FAKE 占比）。 | `z3_folds`、`z3_summary`、`z3_clusters` | 附录 |
+| fig31_topic_split.png | 图：按主题聚类划分的 CV（补充分析，P26）。(a) 各模型在原分组 CV 与主题划分下的准确率；(b) 每个主题簇作为验证集时的准确率（F 为该簇的 FAKE 占比）。 | `z3_folds`、`z3_summary`、`z3_clusters` | 附录 |

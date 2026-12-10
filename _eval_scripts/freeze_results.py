@@ -41,6 +41,23 @@ if len(sys.argv) > 2 and sys.argv[2] == "verify-v4-data":
     assert not bad, f"v4 outputs/ext files changed: {bad[:5]}"
     print("V4 DATA VERIFIED:", len(keep), "outputs/ext files unchanged (documents updated as required)")
     sys.exit(0)
+if len(sys.argv) > 2 and sys.argv[2] == "v11":
+    # 图中旧代号改为新编号、报告文字按审读意见修订（D22）
+    doc = root.parent
+    names = ["RESULTS.md", "src/s26_opt.py", "src/s26b_opt_post.py", "src/s28_ext.py",
+             "_eval_scripts/redraw_relabelled_figs.py", "_eval_scripts/check_old_codes.py", "outputs/figures/FIGURES_v3.md",
+             "outputs/figures/fig19_o1_stress_test.png", "outputs/figures/fig20_reliability.png", "outputs/figures/fig21_risk_coverage.png",
+             "outputs/figures/fig22_error_breakdown.png", "outputs/figures/fig23_external_stress.png", "outputs/figures/fig25_external_seeds.png",
+             "report_build/报告正文_src.md", "report_build/build_report.py", "report_build/报告初稿.pdf"]
+    fs = [root / n for n in names if (root / n).exists()]
+    ls = [f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(root).as_posix()}" for f in fs]
+    ls += [f"{hashlib.sha256((doc / n).read_bytes()).hexdigest()}  ../{n}" for n in ("报告正文.md", "报告初稿.docx") if (doc / n).exists()]
+    o11 = root / "outputs" / "logs" / "snapshot_v11.txt"
+    head = [f"# milestone snapshot v11 (figure relabelling and prose revision, D22) at {datetime.datetime.now().isoformat(timespec='seconds')}",
+            f"# {len(ls)} files (SHA256); paths relative to the repository root, ../ = document folder"]
+    o11.write_text("\n".join(head + ls) + "\n", encoding="utf-8")
+    print("snapshot v11", len(ls), "files ->", o11)
+    sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[2] == "v10":
     # 报告按审计修订（D21）：报告源稿与生成脚本、X2 流程脚本、两张报告示意图、文档；文稿目录中的报告成品与审计文档
     doc = root.parent

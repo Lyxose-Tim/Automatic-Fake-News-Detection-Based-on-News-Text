@@ -323,7 +323,7 @@ def job_assemble():
     ax.set_xticklabels(["DETECTOR\n(mean of 3 seeds)", "STD (seed 42)", "ROBUST (seed 42)", "FINAL_LR"], fontsize=8)
     ax.set_ylim(max(0, lo - 0.1), 1.05)
     ax.set_ylabel("accuracy on ISOT sample (n = 6000)")
-    ax.set_title("X1 cross-source evaluation (ISOT; evaluation only, no training). V0 may be shortcut-driven: (Reuters) in 99% of REAL", fontsize=8.5)
+    ax.set_title("P21 cross-source evaluation (ISOT; evaluation only, no training). V0 may be shortcut-driven: (Reuters) in 99% of REAL", fontsize=8.5)
     ax.legend(fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.16), frameon=False)
     ax.grid(axis="y", alpha=0.3)
     common.save_fig(fig, "fig23_external_stress")
@@ -434,7 +434,7 @@ def job_seeds():
         ax.set_xticks(range(3)); ax.set_xticklabels(list(cols), fontsize=8)
         ax.set_title(f"input {f}", fontsize=9); ax.grid(axis="y", alpha=0.3); ax.set_xlim(-0.5, 2.5)
     axes[0].set_ylabel("accuracy on ISOT sample (n = 6000)")
-    fig.suptitle("Y1 seed-level view of the external evaluation: dots = seeds 42 / 43 / 44, black bar = mean (post hoc, descriptive)", fontsize=9)
+    fig.suptitle("P23 seed-level view of the external evaluation: dots = seeds 42 / 43 / 44, black bar = mean (post hoc, descriptive)", fontsize=9)
     common.save_fig(fig, "fig25_external_seeds")
     with pd.option_context("display.width", 250):
         print(res[res.input.isin(["V0", "MQ"])][["model", "seed", "input", "accuracy", "recall_fake", "recall_real", "roc_auc"]].round(4).to_string(index=False))
